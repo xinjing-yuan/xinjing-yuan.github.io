@@ -1,8 +1,13 @@
 :root {
     color-scheme: dark;
-    --paper: #111d2e;
-    --ink: #f1f5fa;
-    --muted: #acbbcf;
-    --accent: #b0d2f8;
-    --line: #374a63;
+    --paper: #000;
+    --raised: #0d0e12;
+    --ink: #f5f5f7;
+    --muted: #a1a1a6;
+    --faint: #86868b;
+    --accent: #5cb8ff;
+    --line: rgb(255 255 255 / .1);
+    --line-strong: rgb(255 255 255 / .17);
+    /* The app icon's colors, cyan through amber. */
+    --spectrum: linear-gradient(90deg, #4fd6ff 0%, #4b8bff 24%, #8a6bff 46%, #e35bcb 66%, #ff6b7f 83%, #ffad47 100%);
 }

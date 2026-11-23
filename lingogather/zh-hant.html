@@ -4,6 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
   <title>LingoGather 拾語者｜在 Mac 上用影片、筆記和閃卡學外語</title>
   <meta name="description" content="在 Mac 上用喜歡的影片、音訊和文章學外語。看雙語字幕、錄音跟讀、摘錄到 Markdown 筆記，再用閃卡間隔複習。">
   <link rel="canonical" href="https://xinjing.app/lingogather/zh-hant.html">
@@ -22,183 +24,237 @@
   <script src="image-viewer.js" defer></script>
 </head>
 <body>
+  <!--
+    Icons adapted from Lucide (https://lucide.dev), ISC License.
+    Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+    All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+    Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee
+    is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+  -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-player" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="icon-shadowing" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></symbol>
+    <symbol id="icon-notes" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 9h2"/><path d="M8 13h8"/><path d="M8 17h8"/></symbol>
+    <symbol id="icon-flashcards" viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
+    <symbol id="icon-pdf" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="icon-browser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
+    <symbol id="icon-ai" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="icon-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="icon-offline" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.52"/><path d="M2 8.82a15 15 0 0 1 4.18-2.64"/><path d="M22 8.82a15 15 0 0 0-11.29-3.76"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24"><path d="M2.59 17.41A2 2 0 0 0 2 18.83V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.17a2 2 0 0 0 1.42-.59l.81-.81a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+  </svg>
   <a class="skip-link" href="#main">跳到主要內容</a>
-  <header class="site-header wrap">
-    <a class="brand" href="zh-hant.html" aria-label="拾語者首頁">
-      <img src="icon.png" width="40" height="40" alt="">
-      <span>LingoGather</span>
-    </a>
-    <nav class="site-nav" aria-label="主導覽">
-      <details class="features-menu">
-        <summary>功能</summary>
-        <div class="feature-menu-list">
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-player"><span class="feature-icon icon-player" aria-hidden="true"><span></span></span>播放器與字幕</a>
-            <ul>
-              <li><a href="#feature-player-looping">循環與節奏</a></li>
-              <li><a href="#feature-player-views">四種播放檢視</a></li>
-              <li><a href="#feature-player-sense-groups">意群切分與查字</a></li>
-              <li><a href="#feature-player-generate-translate">產生與翻譯字幕</a></li>
-              <li><a href="#feature-player-subtitle-controls">字幕顯示與註記</a></li>
-              <li><a href="#feature-player-media-tracks">媒體格式與音軌</a></li>
-            </ul>
+  <header class="site-header">
+    <div class="site-header-inner wrap">
+      <a class="brand" href="zh-hant.html" aria-label="拾語者首頁">
+        <img src="icon.png" width="30" height="30" alt="">
+        <span>LingoGather</span>
+      </a>
+      <nav class="site-nav" aria-label="主導覽">
+        <details class="features-menu">
+          <summary>功能</summary>
+          <div class="feature-menu-list">
+            <div class="feature-menu-group" data-feature="player">
+              <a class="feature-menu-title" href="#feature-player"><svg class="feature-icon" aria-hidden="true"><use href="#icon-player"></use></svg>播放器與字幕</a>
+              <ul>
+                <li><a href="#feature-player-looping">循環與節奏</a></li>
+                <li><a href="#feature-player-views">四種播放檢視</a></li>
+                <li><a href="#feature-player-sense-groups">意群切分與查字</a></li>
+                <li><a href="#feature-player-generate-translate">產生與翻譯字幕</a></li>
+                <li><a href="#feature-player-subtitle-controls">字幕顯示與註記</a></li>
+                <li><a href="#feature-player-media-tracks">媒體格式與音軌</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="shadowing">
+              <a class="feature-menu-title" href="#feature-shadowing"><svg class="feature-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg>跟讀練習</a>
+              <ul>
+                <li><a href="#feature-shadowing-waveforms">逐句錄音與比對</a></li>
+                <li><a href="#feature-shadowing-practice-grid">格子預覽與跳轉</a></li>
+                <li><a href="#feature-shadowing-sync-highlights">標記與筆記同步</a></li>
+                <li><a href="#feature-shadowing-merged-practice">合併跟讀與全文朗讀</a></li>
+                <li><a href="#feature-shadowing-feedback">評分、分級與 AI 回饋</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="notes">
+              <a class="feature-menu-title" href="#feature-notes"><svg class="feature-icon" aria-hidden="true"><use href="#icon-notes"></use></svg>Markdown 筆記</a>
+              <ul>
+                <li><a href="#feature-notes-local-files">本機 Markdown 檔案</a></li>
+                <li><a href="#feature-notes-blocks-media">豐富的排版與媒體區塊</a></li>
+                <li><a href="#feature-notes-organization">連結與整理</a></li>
+                <li><a href="#feature-notes-media-notes">影片筆記與時間碼</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="flashcards">
+              <a class="feature-menu-title" href="#feature-flashcards"><svg class="feature-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg>閃卡</a>
+              <ul>
+                <li><a href="#feature-flashcards-card-types">卡片類型</a></li>
+                <li><a href="#feature-flashcards-spaced-repetition">間隔複習</a></li>
+                <li><a href="#feature-flashcards-progress">分類與進度</a></li>
+                <li><a href="#feature-flashcards-anki">與 Anki 交換卡片</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="pdf">
+              <a class="feature-menu-title" href="#feature-pdf"><svg class="feature-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg>PDF 閱讀器</a>
+              <ul>
+                <li><a href="#feature-pdf-navigation">閱讀與導覽</a></li>
+                <li><a href="#feature-pdf-annotations">醒目標記、註記與手繪</a></li>
+                <li><a href="#feature-pdf-ocr-translation">OCR 與翻譯對照</a></li>
+                <li><a href="#feature-pdf-make-flashcards">用 PDF 製作閃卡</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="browser">
+              <a class="feature-menu-title" href="#feature-browser"><svg class="feature-icon" aria-hidden="true"><use href="#icon-browser"></use></svg>內建瀏覽器</a>
+              <ul>
+                <li><a href="#feature-browser-tabs-bookmarks">分頁與書籤</a></li>
+                <li><a href="#feature-browser-reader-ad-blocking">閱讀模式與廣告封鎖</a></li>
+                <li><a href="#feature-browser-translation">網頁翻譯與選取翻譯</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="ai">
+              <a class="feature-menu-title" href="#feature-ai"><svg class="feature-icon" aria-hidden="true"><use href="#icon-ai"></use></svg>AI 與語言練習</a>
+              <ul>
+                <li><a href="#feature-ai-material-chat">針對教材提問</a></li>
+                <li><a href="#feature-ai-grammar-speaking">文法與口說</a></li>
+              </ul>
+            </div>
           </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-shadowing"><span class="feature-icon icon-shadowing" aria-hidden="true"><span></span></span>跟讀練習</a>
-            <ul>
-              <li><a href="#feature-shadowing-waveforms">逐句錄音與比對</a></li>
-              <li><a href="#feature-shadowing-practice-grid">格子預覽與跳轉</a></li>
-              <li><a href="#feature-shadowing-sync-highlights">標記與筆記同步</a></li>
-              <li><a href="#feature-shadowing-merged-practice">合併跟讀與全文朗讀</a></li>
-              <li><a href="#feature-shadowing-feedback">評分、分級與 AI 回饋</a></li>
-            </ul>
-          </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-notes"><span class="feature-icon icon-notes" aria-hidden="true"><span></span></span>Markdown 筆記</a>
-            <ul>
-              <li><a href="#feature-notes-local-files">本機 Markdown 檔案</a></li>
-              <li><a href="#feature-notes-blocks-media">豐富的排版與媒體區塊</a></li>
-              <li><a href="#feature-notes-organization">連結與整理</a></li>
-              <li><a href="#feature-notes-media-notes">影片筆記與時間碼</a></li>
-            </ul>
-          </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-pdf"><span class="feature-icon icon-pdf" aria-hidden="true"><span></span></span>PDF 閱讀器</a>
-            <ul>
-              <li><a href="#feature-pdf-navigation">閱讀與導覽</a></li>
-              <li><a href="#feature-pdf-annotations">醒目標記、註記與手繪</a></li>
-              <li><a href="#feature-pdf-ocr-translation">OCR 與翻譯對照</a></li>
-              <li><a href="#feature-pdf-make-flashcards">用 PDF 製作閃卡</a></li>
-            </ul>
-          </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-browser"><span class="feature-icon icon-browser" aria-hidden="true"><span></span></span>內建瀏覽器</a>
-            <ul>
-              <li><a href="#feature-browser-tabs-bookmarks">分頁與書籤</a></li>
-              <li><a href="#feature-browser-reader-ad-blocking">閱讀模式與廣告封鎖</a></li>
-              <li><a href="#feature-browser-translation">網頁翻譯與選取翻譯</a></li>
-            </ul>
-          </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-flashcards"><span class="feature-icon icon-flashcards" aria-hidden="true"><span></span></span>閃卡</a>
-            <ul>
-              <li><a href="#feature-flashcards-card-types">卡片類型</a></li>
-              <li><a href="#feature-flashcards-spaced-repetition">間隔複習</a></li>
-              <li><a href="#feature-flashcards-progress">分類與進度</a></li>
-              <li><a href="#feature-flashcards-anki">與 Anki 交換卡片</a></li>
-            </ul>
-          </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-ai"><span class="feature-icon icon-ai" aria-hidden="true"><span></span></span>AI 與語言練習</a>
-            <ul>
-              <li><a href="#feature-ai-material-chat">針對教材提問</a></li>
-              <li><a href="#feature-ai-grammar-speaking">文法與口說</a></li>
-            </ul>
-          </div>
-        </div>
-      </details>
-      <a href="support.html#zh-hant">支援</a>
-    </nav>
-    <details class="languages">
-      <summary><span class="visually-hidden">語言 </span><span lang="zh-Hant">繁體中文</span></summary>
-      <nav aria-label="語言">
-        <a href="index.html" lang="en" hreflang="en">English</a>
-        <a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
-        <a href="zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a>
+        </details>
+        <a href="support.html#zh-hant">支援</a>
       </nav>
-    </details>
+      <details class="languages">
+        <summary><svg class="ui-icon" aria-hidden="true"><use href="#icon-globe"></use></svg><span class="visually-hidden">語言 </span><span class="language-name" lang="zh-Hant">繁體中文</span></summary>
+        <nav aria-label="語言">
+          <a href="index.html" lang="en" hreflang="en">English</a>
+          <a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+          <a href="zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a>
+        </nav>
+      </details>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-layout wrap">
-        <div class="hero-copy">
-          <p class="platform">適用於 macOS 的語言學習工具</p>
-          <h1 id="hero-title">從看懂一句， <span>到用出一句。</span></h1>
-          <p class="intro">用你喜歡的影片、Podcast 和文章學外語。跟著字幕聽懂原句，把想記住的說法存進筆記，再做成閃卡反覆練習。</p>
-          <div class="actions">
-            <a class="button" href="#features">了解功能 <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="support.html#zh-hant">查看入門指南 <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="requirements">適用於 macOS 15.6 或以上版本</p>
+      <div class="hero-copy wrap">
+        <div class="glow-icon hero-icon" aria-hidden="true"><img class="glow" src="icon.png" alt=""><img src="icon.png" width="144" height="144" alt=""></div>
+        <p class="platform">適用於 macOS 的語言學習工具</p>
+        <h1 id="hero-title"><span class="headline-start">從看懂一句，</span> <span class="headline-end">到用出一句。</span></h1>
+        <p class="intro">用你喜歡的影片、Podcast 和文章學外語。跟著字幕聽懂原句，把想記住的說法存進筆記，再做成閃卡反覆練習。</p>
+        <div class="actions">
+          <a class="button" href="#features">了解功能<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg></a>
+          <a class="button button-secondary" href="support.html#zh-hant">查看入門指南<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <img src="icon.png" width="256" height="256" alt="">
-        </div>
+        <p class="requirements">適用於 macOS 15.6 或以上版本<span aria-hidden="true"> · </span>不用註冊帳號</p>
       </div>
 
     </section>
 
-    <section id="features" class="feature-section" aria-labelledby="feature-title">
-      <h2 id="feature-title" class="visually-hidden">功能分類</h2>
-      <div class="feature-index wrap">
-        <nav class="feature-nav" aria-label="功能分類">
-          <a href="#feature-player"><span class="feature-icon icon-player" aria-hidden="true"><span></span></span><span>播放器與字幕</span></a>
-          <a href="#feature-shadowing"><span class="feature-icon icon-shadowing" aria-hidden="true"><span></span></span><span>跟讀練習</span></a>
-          <a href="#feature-notes"><span class="feature-icon icon-notes" aria-hidden="true"><span></span></span><span>Markdown 筆記</span></a>
-          <a href="#feature-pdf"><span class="feature-icon icon-pdf" aria-hidden="true"><span></span></span><span>PDF 閱讀器</span></a>
-          <a href="#feature-browser"><span class="feature-icon icon-browser" aria-hidden="true"><span></span></span><span>內建瀏覽器</span></a>
-          <a href="#feature-flashcards"><span class="feature-icon icon-flashcards" aria-hidden="true"><span></span></span><span>閃卡</span></a>
-          <a href="#feature-ai"><span class="feature-icon icon-ai" aria-hidden="true"><span></span></span><span>AI 與語言練習</span></a>
-        </nav>
-      </div>
+    <section id="features" class="loop wrap" aria-labelledby="loop-title">
+      <p class="eyebrow">學習流程</p>
+      <h2 id="loop-title">一句外語，四步變成你的</h2>
+      <p class="section-intro">聽懂、跟讀、記下、記住，都在同一個 App 裡完成。</p>
+      <ol class="loop-steps" style="--steps: 4">
+        <li class="loop-step" data-feature="player">
+          <a href="#feature-player">
+            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-player"></use></svg>播放器與字幕</span>
+            <h3>聽懂</h3>
+            <p>雙語字幕、單句循環、意群切分，放慢速度聽清每一句。</p>
+            <span class="loop-more"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+        </li>
+        <li class="loop-step" data-feature="shadowing">
+          <a href="#feature-shadowing">
+            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg>跟讀練習</span>
+            <h3>跟讀</h3>
+            <p>逐句錄下自己的聲音，和原音波形比對，找出下一遍要練的地方。</p>
+            <span class="loop-more"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+        </li>
+        <li class="loop-step" data-feature="notes">
+          <a href="#feature-notes">
+            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-notes"></use></svg>Markdown 筆記</span>
+            <h3>記下</h3>
+            <p>把說法連同影片時間碼存進筆記，點一下就回到原句。</p>
+            <span class="loop-more"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+        </li>
+        <li class="loop-step" data-feature="flashcards">
+          <a href="#feature-flashcards">
+            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg>閃卡</span>
+            <h3>記住</h3>
+            <p>做成閃卡，FSRS 會在你快忘記時安排複習。</p>
+            <span class="loop-more"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+        </li>
+      </ol>
+    </section>
 
-      <section class="feature-chapter wrap" id="feature-player" aria-labelledby="title-player">
+    <section class="feature-section" aria-labelledby="feature-title">
+      <h2 id="feature-title" class="visually-hidden">功能分類</h2>
+      <section class="feature-chapter wrap" id="feature-player" data-feature="player" aria-labelledby="title-player">
         <header class="chapter-heading">
           <div class="chapter-copy">
-            <h3 id="title-player"><span class="feature-icon icon-player" aria-hidden="true"><span></span></span><span>播放器與字幕</span></h3>
-            <p>放慢速度聽清一句，拆開看它怎麼說，再把想用的說法留下。</p>
+            <div>
+              <p class="chapter-step"><span>01</span>聽懂</p>
+              <h3 id="title-player"><span class="chapter-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-player"></use></svg></span><span>播放器與字幕</span></h3>
+            </div>
+            <p class="chapter-intro">放慢速度聽清一句，拆開看它怎麼說，再把想用的說法留下。</p>
           </div>
         </header>
         <div class="chapter-track">
           <div class="chapter-body">
             <nav class="chapter-nav" aria-labelledby="title-player">
-              <a href="#feature-player-looping">循環與節奏</a>
-              <a href="#feature-player-views">四種播放檢視</a>
-              <a href="#feature-player-sense-groups">意群切分與查字</a>
-              <a href="#feature-player-generate-translate">產生與翻譯字幕</a>
-              <a href="#feature-player-subtitle-controls">字幕顯示與註記</a>
-              <a href="#feature-player-media-tracks">媒體格式與音軌</a>
+              <a href="#feature-player-looping"><span class="nav-title">循環與節奏</span><span class="nav-description" aria-hidden="true"><span>可以循環單句、多選字幕或 A–B 時間區間，設定單課重複次數和句間停頓。播放清單支援單曲循環、清單循環和隨機播放。</span></span></a>
+              <a href="#feature-player-views"><span class="nav-title">四種播放檢視</span><span class="nav-description" aria-hidden="true"><span>在預設檢視、隱藏字幕、隱藏畫面和迷你控制之間切換。</span></span></a>
+              <a href="#feature-player-sense-groups"><span class="nav-title">意群切分與查字</span><span class="nav-description" aria-hidden="true"><span>把長句切成意群，邊聽邊看醒目標示。可直接在字幕裡選字查詢。</span></span></a>
+              <a href="#feature-player-generate-translate"><span class="nav-title">產生與翻譯字幕</span><span class="nav-description" aria-hidden="true"><span>用裝置端語音模型產生字幕，macOS 26 也可使用 Apple 語音辨識。用 Apple 翻譯或自選服務翻譯字幕，也可線上搜尋字幕、匯出字幕文字。</span></span></a>
+              <a href="#feature-player-subtitle-controls"><span class="nav-title">字幕顯示與註記</span><span class="nav-description" aria-hidden="true"><span>可調整字幕字級、開關雙語顯示、調換原文與譯文順序、顯示或隱藏時間碼。可標記重點、套用粗體、斜體、底線或刪除線，也可寫備註。</span></span></a>
+              <a href="#feature-player-media-tracks"><span class="nav-title">媒體格式與音軌</span><span class="nav-description" aria-hidden="true"><span>播放本機影片或音訊、載入外掛音軌，並照原樣式顯示 ASS/SSA 字幕。MKV、WebM 等格式可在 Mac 上轉換後播放。</span></span></a>
             </nav>
             <div class="feature-details">
             <article class="feature-detail" id="feature-player-looping" aria-labelledby="feature-player-looping-title" tabindex="-1">
               <h4 id="feature-player-looping-title">循環與節奏</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">可以循環單句、多選字幕或 A–B 時間區間，設定單課重複次數和句間停頓。播放清單支援單曲循環、清單循環和隨機播放。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-views" aria-labelledby="feature-player-views-title" tabindex="-1">
               <h4 id="feature-player-views-title">四種播放檢視</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">在預設檢視、隱藏字幕、隱藏畫面和迷你控制之間切換。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-sense-groups" aria-labelledby="feature-player-sense-groups-title" tabindex="-1">
               <h4 id="feature-player-sense-groups-title">意群切分與查字</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">把長句切成意群，邊聽邊看醒目標示。可直接在字幕裡選字查詢。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-generate-translate" aria-labelledby="feature-player-generate-translate-title" tabindex="-1">
               <h4 id="feature-player-generate-translate-title">產生與翻譯字幕</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">用裝置端語音模型產生字幕，macOS 26 也可使用 Apple 語音辨識。用 Apple 翻譯或自選服務翻譯字幕，也可線上搜尋字幕、匯出字幕文字。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-subtitle-controls" aria-labelledby="feature-player-subtitle-controls-title" tabindex="-1">
               <h4 id="feature-player-subtitle-controls-title">字幕顯示與註記</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">可調整字幕字級、開關雙語顯示、調換原文與譯文順序、顯示或隱藏時間碼。可標記重點、套用粗體、斜體、底線或刪除線，也可寫備註。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-media-tracks" aria-labelledby="feature-player-media-tracks-title" tabindex="-1">
               <h4 id="feature-player-media-tracks-title">媒體格式與音軌</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">播放本機影片或音訊、載入外掛音軌，並照原樣式顯示 ASS/SSA 字幕。MKV、WebM 等格式可在 Mac 上轉換後播放。</p>
               </div>
@@ -208,54 +264,57 @@
         </div>
       </section>
 
-      <section class="feature-chapter wrap nav-on-right" id="feature-shadowing" aria-labelledby="title-shadowing">
+      <section class="feature-chapter wrap nav-on-right" id="feature-shadowing" data-feature="shadowing" aria-labelledby="title-shadowing">
         <header class="chapter-heading">
           <div class="chapter-copy">
-            <h3 id="title-shadowing"><span class="feature-icon icon-shadowing" aria-hidden="true"><span></span></span><span>跟讀練習</span></h3>
-            <p>錄下自己的聲音，與原音比對，找出下一遍值得練的地方。</p>
+            <div>
+              <p class="chapter-step"><span>02</span>跟讀</p>
+              <h3 id="title-shadowing"><span class="chapter-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></span><span>跟讀練習</span></h3>
+            </div>
+            <p class="chapter-intro">錄下自己的聲音，與原音比對，找出下一遍值得練的地方。</p>
           </div>
         </header>
         <div class="chapter-track">
           <div class="chapter-body">
             <nav class="chapter-nav" aria-labelledby="title-shadowing">
-              <a href="#feature-shadowing-waveforms">逐句錄音與比對</a>
-              <a href="#feature-shadowing-practice-grid">格子預覽與跳轉</a>
-              <a href="#feature-shadowing-sync-highlights">標記與筆記同步</a>
-              <a href="#feature-shadowing-merged-practice">合併跟讀與全文朗讀</a>
-              <a href="#feature-shadowing-feedback">評分、分級與 AI 回饋</a>
+              <a href="#feature-shadowing-waveforms"><span class="nav-title">逐句錄音與比對</span><span class="nav-description" aria-hidden="true"><span>按字幕逐句錄音，與原音比對回放。可切換波形樣式，點一下原音或錄音波形上的任一位置即可從該處播放。</span></span></a>
+              <a href="#feature-shadowing-practice-grid"><span class="nav-title">格子預覽與跳轉</span><span class="nav-description" aria-hidden="true"><span>將游標移到格子上即可預覽字幕。開啟相應設定後，按兩下格子可在播放器播放該句，長按可加入醒目標記。</span></span></a>
+              <a href="#feature-shadowing-sync-highlights"><span class="nav-title">標記與筆記同步</span><span class="nav-description" aria-hidden="true"><span>跟讀格子的標記可與播放器字幕清單同步。標記過的句子也會匯入對應影片筆記的「重點句」。</span></span></a>
+              <a href="#feature-shadowing-merged-practice"><span class="nav-title">合併跟讀與全文朗讀</span><span class="nav-description" aria-hidden="true"><span>可將選取的句子或全部字幕合併，一口氣錄製跟讀。AI 文字回饋支援全文朗讀，也可以點一句，從該句開始聽。</span></span></a>
+              <a href="#feature-shadowing-feedback"><span class="nav-title">評分、分級與 AI 回饋</span><span class="nav-description" aria-hidden="true"><span>連接語音服務後，可查看準確度、流暢度等發音分數和等級。設定 AI 服務後，可查看單句回饋或全文總評。</span></span></a>
             </nav>
             <div class="feature-details">
             <article class="feature-detail" id="feature-shadowing-waveforms" aria-labelledby="feature-shadowing-waveforms-title" tabindex="-1">
               <h4 id="feature-shadowing-waveforms-title">逐句錄音與比對</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">按字幕逐句錄音，與原音比對回放。可切換波形樣式，點一下原音或錄音波形上的任一位置即可從該處播放。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-practice-grid" aria-labelledby="feature-shadowing-practice-grid-title" tabindex="-1">
               <h4 id="feature-shadowing-practice-grid-title">格子預覽與跳轉</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">將游標移到格子上即可預覽字幕。開啟相應設定後，按兩下格子可在播放器播放該句，長按可加入醒目標記。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-sync-highlights" aria-labelledby="feature-shadowing-sync-highlights-title" tabindex="-1">
               <h4 id="feature-shadowing-sync-highlights-title">標記與筆記同步</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">跟讀格子的標記可與播放器字幕清單同步。標記過的句子也會匯入對應影片筆記的「重點句」。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-merged-practice" aria-labelledby="feature-shadowing-merged-practice-title" tabindex="-1">
               <h4 id="feature-shadowing-merged-practice-title">合併跟讀與全文朗讀</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">可將選取的句子或全部字幕合併，一口氣錄製跟讀。AI 文字回饋支援全文朗讀，也可以點一句，從該句開始聽。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-feedback" aria-labelledby="feature-shadowing-feedback-title" tabindex="-1">
               <h4 id="feature-shadowing-feedback-title">評分、分級與 AI 回饋</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">連接語音服務後，可查看準確度、流暢度等發音分數和等級。設定 AI 服務後，可查看單句回饋或全文總評。</p>
               </div>
@@ -265,46 +324,49 @@
         </div>
       </section>
 
-      <section class="feature-chapter wrap" id="feature-notes" aria-labelledby="title-notes">
+      <section class="feature-chapter wrap" id="feature-notes" data-feature="notes" aria-labelledby="title-notes">
         <header class="chapter-heading">
           <div class="chapter-copy">
-            <h3 id="title-notes"><span class="feature-icon icon-notes" aria-hidden="true"><span></span></span><span>Markdown 筆記</span></h3>
-            <p>把說法、上下文和影片時間碼放進自己的 Markdown 筆記。</p>
+            <div>
+              <p class="chapter-step"><span>03</span>記下</p>
+              <h3 id="title-notes"><span class="chapter-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-notes"></use></svg></span><span>Markdown 筆記</span></h3>
+            </div>
+            <p class="chapter-intro">把說法、上下文和影片時間碼放進自己的 Markdown 筆記。</p>
           </div>
         </header>
         <div class="chapter-track">
           <div class="chapter-body">
             <nav class="chapter-nav" aria-labelledby="title-notes">
-              <a href="#feature-notes-local-files">本機 Markdown 檔案</a>
-              <a href="#feature-notes-blocks-media">豐富的排版與媒體區塊</a>
-              <a href="#feature-notes-organization">連結與整理</a>
-              <a href="#feature-notes-media-notes">影片筆記與時間碼</a>
+              <a href="#feature-notes-local-files"><span class="nav-title">本機 Markdown 檔案</span><span class="nav-description" aria-hidden="true"><span>筆記以一般 .md 檔儲存在自選檔案夾，其他 Markdown 編輯器也能開啟。</span></span></a>
+              <a href="#feature-notes-blocks-media"><span class="nav-title">豐富的排版與媒體區塊</span><span class="nav-description" aria-hidden="true"><span>支援標題、待辦清單、表格、公式、圖表和提示區塊。在筆記裡嵌入圖片、音訊、影片和書籤。</span></span></a>
+              <a href="#feature-notes-organization"><span class="nav-title">連結與整理</span><span class="nav-description" aria-hidden="true"><span>可連到筆記或指定區塊、查看反向連結、用同步區塊重複使用內容，也能依檔案夾、標籤或大綱整理與搜尋。</span></span></a>
+              <a href="#feature-notes-media-notes"><span class="nav-title">影片筆記與時間碼</span><span class="nav-description" aria-hidden="true"><span>在影片筆記裡集中標記過的字幕，點一下儲存的時間碼即可回到播放器裡的對應位置。</span></span></a>
             </nav>
             <div class="feature-details">
             <article class="feature-detail" id="feature-notes-local-files" aria-labelledby="feature-notes-local-files-title" tabindex="-1">
               <h4 id="feature-notes-local-files-title">本機 Markdown 檔案</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">筆記以一般 .md 檔儲存在自選檔案夾，其他 Markdown 編輯器也能開啟。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-blocks-media" aria-labelledby="feature-notes-blocks-media-title" tabindex="-1">
               <h4 id="feature-notes-blocks-media-title">豐富的排版與媒體區塊</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">支援標題、待辦清單、表格、公式、圖表和提示區塊。在筆記裡嵌入圖片、音訊、影片和書籤。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-organization" aria-labelledby="feature-notes-organization-title" tabindex="-1">
               <h4 id="feature-notes-organization-title">連結與整理</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">可連到筆記或指定區塊、查看反向連結、用同步區塊重複使用內容，也能依檔案夾、標籤或大綱整理與搜尋。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-media-notes" aria-labelledby="feature-notes-media-notes-title" tabindex="-1">
               <h4 id="feature-notes-media-notes-title">影片筆記與時間碼</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">在影片筆記裡集中標記過的字幕，點一下儲存的時間碼即可回到播放器裡的對應位置。</p>
               </div>
@@ -314,136 +376,49 @@
         </div>
       </section>
 
-      <section class="feature-chapter wrap nav-on-right" id="feature-pdf" aria-labelledby="title-pdf">
+      <section class="feature-chapter wrap nav-on-right" id="feature-flashcards" data-feature="flashcards" aria-labelledby="title-flashcards">
         <header class="chapter-heading">
           <div class="chapter-copy">
-            <h3 id="title-pdf"><span class="feature-icon icon-pdf" aria-hidden="true"><span></span></span><span>PDF 閱讀器</span></h3>
-            <p>邊讀邊註記、翻譯，遇到值得記住的段落，當下做成閃卡。</p>
-          </div>
-        </header>
-        <div class="chapter-track">
-          <div class="chapter-body">
-            <nav class="chapter-nav" aria-labelledby="title-pdf">
-              <a href="#feature-pdf-navigation">閱讀與導覽</a>
-              <a href="#feature-pdf-annotations">醒目標記、註記與手繪</a>
-              <a href="#feature-pdf-ocr-translation">OCR 與翻譯對照</a>
-              <a href="#feature-pdf-make-flashcards">用 PDF 製作閃卡</a>
-            </nav>
-            <div class="feature-details">
-            <article class="feature-detail" id="feature-pdf-navigation" aria-labelledby="feature-pdf-navigation-title" tabindex="-1">
-              <h4 id="feature-pdf-navigation-title">閱讀與導覽</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">用頁面縮圖、大綱和書籤定位，在文件中搜尋，也能從註記側欄跳回標記過的位置。</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-pdf-annotations" aria-labelledby="feature-pdf-annotations-title" tabindex="-1">
-              <h4 id="feature-pdf-annotations-title">醒目標記、註記與手繪</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">可以標記或加底線、加入備註，也能用圖形或手繪在頁面上加上標示。</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-pdf-ocr-translation" aria-labelledby="feature-pdf-ocr-translation-title" tabindex="-1">
-              <h4 id="feature-pdf-ocr-translation-title">OCR 與翻譯對照</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">用 OCR 辨識掃描頁面的文字。可翻譯選取的文字，也能在對照模式下並排查看原文與譯文。</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-pdf-make-flashcards" aria-labelledby="feature-pdf-make-flashcards-title" tabindex="-1">
-              <h4 id="feature-pdf-make-flashcards-title">用 PDF 製作閃卡</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">閱讀時可用選取的文字或頁面區域建立閃卡。</p>
-              </div>
-            </article>
+            <div>
+              <p class="chapter-step"><span>04</span>記住</p>
+              <h3 id="title-flashcards"><span class="chapter-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg></span><span>閃卡</span></h3>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="feature-chapter wrap" id="feature-browser" aria-labelledby="title-browser">
-        <header class="chapter-heading">
-          <div class="chapter-copy">
-            <h3 id="title-browser"><span class="feature-icon icon-browser" aria-hidden="true"><span></span></span><span>內建瀏覽器</span></h3>
-            <p>在同一個工作區閱讀網頁，遇到難句就選取翻譯或翻譯整頁。</p>
-          </div>
-        </header>
-        <div class="chapter-track">
-          <div class="chapter-body">
-            <nav class="chapter-nav" aria-labelledby="title-browser">
-              <a href="#feature-browser-tabs-bookmarks">分頁與書籤</a>
-              <a href="#feature-browser-reader-ad-blocking">閱讀模式與廣告封鎖</a>
-              <a href="#feature-browser-translation">網頁翻譯與選取翻譯</a>
-            </nav>
-            <div class="feature-details">
-            <article class="feature-detail" id="feature-browser-tabs-bookmarks" aria-labelledby="feature-browser-tabs-bookmarks-title" tabindex="-1">
-              <h4 id="feature-browser-tabs-bookmarks-title">分頁與書籤</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">在工作區分頁開啟網站、將分頁分組。書籤可按檔案夾管理，也能將整個檔案夾開啟為分頁群組。</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-browser-reader-ad-blocking" aria-labelledby="feature-browser-reader-ad-blocking-title" tabindex="-1">
-              <h4 id="feature-browser-reader-ad-blocking-title">閱讀模式與廣告封鎖</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">用閱讀模式專心查看文章正文，也可在瀏覽時開啟廣告封鎖。</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-browser-translation" aria-labelledby="feature-browser-translation-title" tabindex="-1">
-              <h4 id="feature-browser-translation-title">網頁翻譯與選取翻譯</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">翻譯網頁時可保留原文對照，也可只翻譯選取的一段文字。</p>
-              </div>
-            </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="feature-chapter wrap nav-on-right" id="feature-flashcards" aria-labelledby="title-flashcards">
-        <header class="chapter-heading">
-          <div class="chapter-copy">
-            <h3 id="title-flashcards"><span class="feature-icon icon-flashcards" aria-hidden="true"><span></span></span><span>閃卡</span></h3>
-            <p>把學過的內容做成卡片，在快忘記時再練一遍。</p>
+            <p class="chapter-intro">把學過的內容做成卡片，在快忘記時再練一遍。</p>
           </div>
         </header>
         <div class="chapter-track">
           <div class="chapter-body">
             <nav class="chapter-nav" aria-labelledby="title-flashcards">
-              <a href="#feature-flashcards-card-types">卡片類型</a>
-              <a href="#feature-flashcards-spaced-repetition">間隔複習</a>
-              <a href="#feature-flashcards-progress">分類與進度</a>
-              <a href="#feature-flashcards-anki">與 Anki 交換卡片</a>
+              <a href="#feature-flashcards-card-types"><span class="nav-title">卡片類型</span><span class="nav-description" aria-hidden="true"><span>用筆記或摘錄的句子製卡，支援正反面卡、填空卡、表格卡和圖片遮擋。</span></span></a>
+              <a href="#feature-flashcards-spaced-repetition"><span class="nav-title">間隔複習</span><span class="nav-description" aria-hidden="true"><span>FSRS-7 依練習評級安排複習。可複習到期卡片，並查看每張卡的練習記錄。</span></span></a>
+              <a href="#feature-flashcards-progress"><span class="nav-title">分類與進度</span><span class="nav-description" aria-hidden="true"><span>按筆記或標籤瀏覽卡片、設定每日目標，並在桌面小工具查看練習情況與連續練習天數。</span></span></a>
+              <a href="#feature-flashcards-anki"><span class="nav-title">與 Anki 交換卡片</span><span class="nav-description" aria-hidden="true"><span>支援匯入和匯出 Anki 套件與相容的文字格式。</span></span></a>
             </nav>
             <div class="feature-details">
             <article class="feature-detail" id="feature-flashcards-card-types" aria-labelledby="feature-flashcards-card-types-title" tabindex="-1">
               <h4 id="feature-flashcards-card-types-title">卡片類型</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">用筆記或摘錄的句子製卡，支援正反面卡、填空卡、表格卡和圖片遮擋。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-flashcards-spaced-repetition" aria-labelledby="feature-flashcards-spaced-repetition-title" tabindex="-1">
               <h4 id="feature-flashcards-spaced-repetition-title">間隔複習</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">FSRS-7 依練習評級安排複習。可複習到期卡片，並查看每張卡的練習記錄。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-flashcards-progress" aria-labelledby="feature-flashcards-progress-title" tabindex="-1">
               <h4 id="feature-flashcards-progress-title">分類與進度</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">按筆記或標籤瀏覽卡片、設定每日目標，並在桌面小工具查看練習情況與連續練習天數。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-flashcards-anki" aria-labelledby="feature-flashcards-anki-title" tabindex="-1">
               <h4 id="feature-flashcards-anki-title">與 Anki 交換卡片</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">支援匯入和匯出 Anki 套件與相容的文字格式。</p>
               </div>
@@ -452,67 +427,96 @@
           </div>
         </div>
       </section>
-
-      <section class="feature-chapter wrap" id="feature-ai" aria-labelledby="title-ai">
-        <header class="chapter-heading">
-          <div class="chapter-copy">
-            <h3 id="title-ai"><span class="feature-icon icon-ai" aria-hidden="true"><span></span></span><span>AI 與語言練習</span></h3>
-            <p>針對手上的材料提問、檢查文法，也可以開口練一段。</p>
-          </div>
-        </header>
-        <div class="chapter-track">
-          <div class="chapter-body">
-            <nav class="chapter-nav" aria-labelledby="title-ai">
-              <a href="#feature-ai-material-chat">針對教材提問</a>
-              <a href="#feature-ai-grammar-speaking">文法與口說</a>
-            </nav>
-            <div class="feature-details">
-            <article class="feature-detail" id="feature-ai-material-chat" aria-labelledby="feature-ai-material-chat-title" tabindex="-1">
-              <h4 id="feature-ai-material-chat-title">針對教材提問</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">連接自己的 AI 服務後，即可針對筆記和 PDF 提問。</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-ai-grammar-speaking" aria-labelledby="feature-ai-grammar-speaking-title" tabindex="-1">
-              <h4 id="feature-ai-grammar-speaking-title">文法與口說</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">可檢查文法、聽寫、用 AI 語音對話練口說，也能朗讀文字。雲端功能使用你自行設定的服務。</p>
-              </div>
-            </article>
-            </div>
-          </div>
-        </div>
-      </section>
     </section>
 
-    <section class="offline wrap">
-      <h2>離線也能繼續學</h2>
-      <div>
-        <p>播放本機影音、錄音跟讀、閱讀 PDF、編輯筆記和複習閃卡都可以離線完成。下載語音模型和 Apple 翻譯所需的語言後，還能離線產生和翻譯字幕。</p>
-        <p>筆記是存放在自選檔案夾裡的 Markdown 檔案。雲端翻譯和 AI 服務可按需要啟用，使用你自己的 API 金鑰。</p>
-        <a class="text-link" href="privacy.html#zh-hant">閱讀隱私權政策 <span aria-hidden="true">↗</span></a>
+    <section class="more wrap" aria-labelledby="more-title">
+      <p class="eyebrow">更多學習材料</p>
+      <h2 id="more-title">不只影片</h2>
+      <p class="section-intro">PDF、網頁和 AI 對話也都在同一個工作區裡。</p>
+      <div class="more-grid" style="--columns: 3">
+        <article class="more-card" id="feature-pdf" data-feature="pdf" aria-labelledby="title-pdf">
+          <h3 id="title-pdf"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg></span>PDF 閱讀器</h3>
+          <p class="more-intro">邊讀邊註記、翻譯，遇到值得記住的段落，當下做成閃卡。</p>
+          <ul class="more-items">
+            <li id="feature-pdf-navigation"><h4>閱讀與導覽</h4><p>用頁面縮圖、大綱和書籤定位，在文件中搜尋，也能從註記側欄跳回標記過的位置。</p></li>
+            <li id="feature-pdf-annotations"><h4>醒目標記、註記與手繪</h4><p>可以標記或加底線、加入備註，也能用圖形或手繪在頁面上加上標示。</p></li>
+            <li id="feature-pdf-ocr-translation"><h4>OCR 與翻譯對照</h4><p>用 OCR 辨識掃描頁面的文字。可翻譯選取的文字，也能在對照模式下並排查看原文與譯文。</p></li>
+            <li id="feature-pdf-make-flashcards"><h4>用 PDF 製作閃卡</h4><p>閱讀時可用選取的文字或頁面區域建立閃卡。</p></li>
+          </ul>
+        </article>
+        <article class="more-card" id="feature-browser" data-feature="browser" aria-labelledby="title-browser">
+          <h3 id="title-browser"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-browser"></use></svg></span>內建瀏覽器</h3>
+          <p class="more-intro">在同一個工作區閱讀網頁，遇到難句就選取翻譯或翻譯整頁。</p>
+          <ul class="more-items">
+            <li id="feature-browser-tabs-bookmarks"><h4>分頁與書籤</h4><p>在工作區分頁開啟網站、將分頁分組。書籤可按檔案夾管理，也能將整個檔案夾開啟為分頁群組。</p></li>
+            <li id="feature-browser-reader-ad-blocking"><h4>閱讀模式與廣告封鎖</h4><p>用閱讀模式專心查看文章正文，也可在瀏覽時開啟廣告封鎖。</p></li>
+            <li id="feature-browser-translation"><h4>網頁翻譯與選取翻譯</h4><p>翻譯網頁時可保留原文對照，也可只翻譯選取的一段文字。</p></li>
+          </ul>
+        </article>
+        <article class="more-card" id="feature-ai" data-feature="ai" aria-labelledby="title-ai">
+          <h3 id="title-ai"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-ai"></use></svg></span>AI 與語言練習</h3>
+          <p class="more-intro">針對手上的材料提問、檢查文法，也可以開口練一段。</p>
+          <ul class="more-items">
+            <li id="feature-ai-material-chat"><h4>針對教材提問</h4><p>連接自己的 AI 服務後，即可針對筆記和 PDF 提問。</p></li>
+            <li id="feature-ai-grammar-speaking"><h4>文法與口說</h4><p>可檢查文法、聽寫、用 AI 語音對話練口說，也能朗讀文字。雲端功能使用你自行設定的服務。</p></li>
+          </ul>
+        </article>
       </div>
     </section>
 
-    <section class="help-section">
-      <div class="wrap help">
-        <div>
-          <h2>從一段熟悉的影片開始</h2>
-          <p>選一段熟悉的影片或音訊。入門指南會帶你開啟素材、加入字幕，並存下第一個想記住的說法。</p>
+    <section id="privacy" class="privacy wrap" aria-labelledby="privacy-title">
+      <div class="privacy-panel">
+        <div class="privacy-copy">
+          <p class="eyebrow">隱私與離線</p>
+          <h2 id="privacy-title">你的學習，留在你的 Mac 上</h2>
+          <p class="section-intro">沒有伺服器，也沒有帳號。你建立的內容只留在你的 Mac 和你自己的 iCloud 裡。</p>
+          <a class="text-link" href="privacy.html#zh-hant">閱讀隱私權政策<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
         </div>
-        <a class="button" href="support.html#zh-hant">開啟入門指南 <span aria-hidden="true">↗</span></a>
+        <ul class="privacy-list">
+          <li>
+            <span class="privacy-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-lock"></use></svg></span>
+            <h3>不收集任何資料</h3>
+            <p>App 裡沒有分析、廣告和追蹤的程式碼，也不用註冊帳號。</p>
+          </li>
+          <li>
+            <span class="privacy-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-folder"></use></svg></span>
+            <h3>筆記就是 .md 檔案</h3>
+            <p>存放在你選的檔案夾裡，其他 Markdown 編輯器也能開啟。</p>
+          </li>
+          <li>
+            <span class="privacy-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-offline"></use></svg></span>
+            <h3>離線也能學</h3>
+            <p>播放、跟讀、PDF、筆記和閃卡都不用連網；下載語音模型和 Apple 翻譯的語言後，還能離線產生、翻譯字幕。</p>
+          </li>
+          <li>
+            <span class="privacy-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-key"></use></svg></span>
+            <h3>雲端服務由你決定</h3>
+            <p>雲端翻譯和 AI 按需要啟用，使用你自己的 API 金鑰，內容直接從 Mac 傳給服務供應商。</p>
+          </li>
+        </ul>
       </div>
+    </section>
+
+    <section class="closing wrap" aria-labelledby="closing-title">
+      <div class="glow-icon closing-icon" aria-hidden="true"><img class="glow" src="icon.png" alt=""><img src="icon.png" width="128" height="128" alt=""></div>
+      <h2 id="closing-title">從一段熟悉的影片開始</h2>
+      <p class="section-intro">選一段熟悉的影片或音訊。入門指南會帶你開啟素材、加入字幕，並存下第一個想記住的說法。</p>
+      <div class="actions">
+          <a class="button" href="support.html#zh-hant">開啟入門指南<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+      </div>
+      <p class="requirements">適用於 macOS 15.6 或以上版本</p>
     </section>
   </main>
 
-  <footer class="wrap site-footer">
-    <span>© 2026 xinjing</span>
-    <nav aria-label="頁尾">
-      <a href="support.html#zh-hant">支援</a>
-      <a href="privacy.html#zh-hant">隱私權政策</a>
-    </nav>
+  <footer class="site-footer">
+    <div class="site-footer-inner wrap">
+      <a class="brand" href="zh-hant.html" aria-label="拾語者首頁"><img src="icon.png" width="24" height="24" alt=""><span>LingoGather</span></a>
+      <nav aria-label="頁尾">
+        <a href="support.html#zh-hant">支援</a>
+        <a href="privacy.html#zh-hant">隱私權政策</a>
+      </nav>
+      <span>© 2026 xinjing</span>
+    </div>
   </footer>
   <dialog class="image-viewer" aria-labelledby="image-viewer-title">
     <div class="image-viewer-bar">

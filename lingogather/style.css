@@ -1,67 +1,97 @@
 /* Shared layout for the support and privacy pages. */
 @import url("palette.css");
 
+*, *::before, *::after { box-sizing: border-box; }
+
 body {
+    position: relative;
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang TC", "PingFang SC", sans-serif;
+    font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang TC", "PingFang SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
     -webkit-text-size-adjust: 100%;
+}
+/* The same soft light as the top of the homepage. */
+body::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 30rem;
+    background: radial-gradient(45% 80% at 50% 0%, rgb(67 26 237 / .22), transparent 70%);
+    pointer-events: none;
 }
 
 :lang(zh-Hant) { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif; }
 :lang(zh-Hans) { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
 
 main, .top, footer {
-    width: min(680px, calc(100% - 40px));
+    width: min(46rem, calc(100% - 2.5rem));
     margin-inline: auto;
 }
 
-main { padding-bottom: 36px; }
+main { padding-bottom: 3rem; }
 
 a { color: var(--accent); text-underline-offset: .2em; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 20px;
-    padding-block: 20px 14px;
+    gap: .5rem 1.25rem;
+    padding-block: 1.1rem .95rem;
     border-bottom: 1px solid var(--line);
-    font-size: 15px;
+    font-size: .9rem;
 }
 
 .top .app {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: .6rem;
     color: var(--ink);
-    font-weight: 600;
+    font-size: 1.02rem;
+    font-weight: 650;
+    letter-spacing: -.01em;
     text-decoration: none;
 }
 
-.top .app img { width: 32px; height: 32px; }
+.top .app img { width: 30px; height: 30px; }
 
-.top nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.related { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 24px; }
+.top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
 
-section { padding-top: 28px; }
-section + section { margin-top: 36px; border-top: 1px solid var(--line); }
+.related { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+.related a {
+    padding: .4rem .95rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: .9rem;
+    text-decoration: none;
+}
+.related a:hover { background: rgb(255 255 255 / .07); }
 
-h1 { margin: 0 0 4px; font-size: 32px; line-height: 1.25; }
-h2 { margin: 32px 0 8px; font-size: 21px; }
-h3 { margin: 24px 0 4px; font-size: 17px; }
-p, ul, ol { margin: 0 0 12px; }
+section { padding-top: 2.5rem; }
+section + section { margin-top: 3rem; border-top: 1px solid var(--line); }
+
+h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.2; letter-spacing: -.025em; }
+h2 { margin: 2.25rem 0 .6rem; font-size: 1.35rem; line-height: 1.35; letter-spacing: -.01em; }
+h3 { margin: 1.6rem 0 .3rem; font-size: 1.05rem; line-height: 1.4; }
+p, ul, ol { margin: 0 0 .9rem; }
 ul, ol { padding-left: 1.3em; }
-li + li { margin-top: 6px; }
+li + li { margin-top: .4rem; }
+li::marker { color: var(--faint); }
 
 .date, .lead { color: var(--muted); }
+.lead { font-size: 1.08rem; }
 
 footer {
-    padding-block: 14px 32px;
+    padding-block: 1.25rem 2.5rem;
     border-top: 1px solid var(--line);
     color: var(--muted);
-    font-size: 14px;
+    font-size: .85rem;
 }

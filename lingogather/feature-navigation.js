@@ -2,6 +2,7 @@
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const desktopNavigation = matchMedia("(min-width: 56rem)");
     const stories = [];
+    const header = document.querySelector(".site-header");
     const featureMenu = document.querySelector(".features-menu");
 
     if (featureMenu) {
@@ -142,6 +143,8 @@
     let pending = false;
     function update() {
         pending = false;
+        // Without JS the header keeps its background; at the very top it blends into the hero.
+        header?.classList.toggle("is-top", scrollY < 8);
         if (!stories.length) return;
         const pin = parseFloat(getComputedStyle(stories[0].body).top);
         for (const story of stories) {
@@ -187,6 +190,21 @@
     window.addEventListener("hashchange", scheduleUpdate);
     document.addEventListener("toggle", scheduleUpdate, true);
     reducedMotion.addEventListener("change", scheduleUpdate);
+
+    // Sections fade in the first time they scroll into view.
+    if (!reducedMotion.matches && "IntersectionObserver" in window) {
+        const reveal = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add("is-revealed");
+                reveal.unobserve(entry.target);
+            }
+        }, { rootMargin: "0px 0px -8% 0px" });
+        for (const element of document.querySelectorAll(".loop-steps, .more-card, .privacy-panel, .closing")) {
+            element.classList.add("will-reveal");
+            reveal.observe(element);
+        }
+    }
 
     const startingPoint = document.getElementById(location.hash.slice(1));
     if (startingPoint?.parentElement.classList.contains("chapter-waypoints") &&

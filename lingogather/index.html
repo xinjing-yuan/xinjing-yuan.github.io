@@ -4,6 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
   <title>LingoGather for Mac — Learn languages with videos, notes and flashcards</title>
   <meta name="description" content="Study the videos, audio and texts you love on your Mac. Use dual subtitles, record shadowing practice, collect Markdown notes and review with spaced repetition.">
   <link rel="canonical" href="https://xinjing.app/lingogather/">
@@ -22,183 +24,237 @@
   <script src="image-viewer.js" defer></script>
 </head>
 <body>
+  <!--
+    Icons adapted from Lucide (https://lucide.dev), ISC License.
+    Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+    All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+    Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee
+    is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+  -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-player" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="icon-shadowing" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></symbol>
+    <symbol id="icon-notes" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 9h2"/><path d="M8 13h8"/><path d="M8 17h8"/></symbol>
+    <symbol id="icon-flashcards" viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
+    <symbol id="icon-pdf" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="icon-browser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
+    <symbol id="icon-ai" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="icon-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="icon-offline" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.52"/><path d="M2 8.82a15 15 0 0 1 4.18-2.64"/><path d="M22 8.82a15 15 0 0 0-11.29-3.76"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24"><path d="M2.59 17.41A2 2 0 0 0 2 18.83V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.17a2 2 0 0 0 1.42-.59l.81-.81a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+  </svg>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="brand" href="index.html" aria-label="LingoGather home">
-      <img src="icon.png" width="40" height="40" alt="">
-      <span>LingoGather</span>
-    </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <details class="features-menu">
-        <summary>Features</summary>
-        <div class="feature-menu-list">
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-player"><span class="feature-icon icon-player" aria-hidden="true"><span></span></span>Player &amp; subtitles</a>
-            <ul>
-              <li><a href="#feature-player-looping">Looping and pacing</a></li>
-              <li><a href="#feature-player-views">Four playback views</a></li>
-              <li><a href="#feature-player-sense-groups">Sense groups and lookup</a></li>
-              <li><a href="#feature-player-generate-translate">Generate and translate</a></li>
-              <li><a href="#feature-player-subtitle-controls">Subtitle display and notes</a></li>
-              <li><a href="#feature-player-media-tracks">Media and tracks</a></li>
-            </ul>
+  <header class="site-header">
+    <div class="site-header-inner wrap">
+      <a class="brand" href="index.html" aria-label="LingoGather home">
+        <img src="icon.png" width="30" height="30" alt="">
+        <span>LingoGather</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <details class="features-menu">
+          <summary>Features</summary>
+          <div class="feature-menu-list">
+            <div class="feature-menu-group" data-feature="player">
+              <a class="feature-menu-title" href="#feature-player"><svg class="feature-icon" aria-hidden="true"><use href="#icon-player"></use></svg>Player &amp; subtitles</a>
+              <ul>
+                <li><a href="#feature-player-looping">Looping and pacing</a></li>
+                <li><a href="#feature-player-views">Four playback views</a></li>
+                <li><a href="#feature-player-sense-groups">Sense groups and lookup</a></li>
+                <li><a href="#feature-player-generate-translate">Generate and translate</a></li>
+                <li><a href="#feature-player-subtitle-controls">Subtitle display and notes</a></li>
+                <li><a href="#feature-player-media-tracks">Media and tracks</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="shadowing">
+              <a class="feature-menu-title" href="#feature-shadowing"><svg class="feature-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg>Shadowing</a>
+              <ul>
+                <li><a href="#feature-shadowing-waveforms">Record and compare</a></li>
+                <li><a href="#feature-shadowing-practice-grid">Practice grid</a></li>
+                <li><a href="#feature-shadowing-sync-highlights">Highlights across views</a></li>
+                <li><a href="#feature-shadowing-merged-practice">Merged shadowing and read-aloud</a></li>
+                <li><a href="#feature-shadowing-feedback">Scores, grades and AI feedback</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="notes">
+              <a class="feature-menu-title" href="#feature-notes"><svg class="feature-icon" aria-hidden="true"><use href="#icon-notes"></use></svg>Markdown notes</a>
+              <ul>
+                <li><a href="#feature-notes-local-files">Local files</a></li>
+                <li><a href="#feature-notes-blocks-media">Rich blocks and media</a></li>
+                <li><a href="#feature-notes-organization">Links and organization</a></li>
+                <li><a href="#feature-notes-media-notes">Media notes</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="flashcards">
+              <a class="feature-menu-title" href="#feature-flashcards"><svg class="feature-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg>Flashcards</a>
+              <ul>
+                <li><a href="#feature-flashcards-card-types">Card types</a></li>
+                <li><a href="#feature-flashcards-spaced-repetition">Spaced repetition</a></li>
+                <li><a href="#feature-flashcards-progress">Organization and progress</a></li>
+                <li><a href="#feature-flashcards-anki">Anki exchange</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="pdf">
+              <a class="feature-menu-title" href="#feature-pdf"><svg class="feature-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg>PDF reader</a>
+              <ul>
+                <li><a href="#feature-pdf-navigation">Find your place</a></li>
+                <li><a href="#feature-pdf-annotations">Annotate and draw</a></li>
+                <li><a href="#feature-pdf-ocr-translation">OCR and translation</a></li>
+                <li><a href="#feature-pdf-make-flashcards">Flashcards from PDFs</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="browser">
+              <a class="feature-menu-title" href="#feature-browser"><svg class="feature-icon" aria-hidden="true"><use href="#icon-browser"></use></svg>Built-in browser</a>
+              <ul>
+                <li><a href="#feature-browser-tabs-bookmarks">Tabs and bookmarks</a></li>
+                <li><a href="#feature-browser-reader-ad-blocking">Reader mode and ad blocking</a></li>
+                <li><a href="#feature-browser-translation">Page and selection translation</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="ai">
+              <a class="feature-menu-title" href="#feature-ai"><svg class="feature-icon" aria-hidden="true"><use href="#icon-ai"></use></svg>AI &amp; language practice</a>
+              <ul>
+                <li><a href="#feature-ai-material-chat">Chat with learning material</a></li>
+                <li><a href="#feature-ai-grammar-speaking">Grammar and speaking</a></li>
+              </ul>
+            </div>
           </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-shadowing"><span class="feature-icon icon-shadowing" aria-hidden="true"><span></span></span>Shadowing</a>
-            <ul>
-              <li><a href="#feature-shadowing-waveforms">Record and compare</a></li>
-              <li><a href="#feature-shadowing-practice-grid">Practice grid</a></li>
-              <li><a href="#feature-shadowing-sync-highlights">Highlights across views</a></li>
-              <li><a href="#feature-shadowing-merged-practice">Merged shadowing and read-aloud</a></li>
-              <li><a href="#feature-shadowing-feedback">Scores, grades and AI feedback</a></li>
-            </ul>
-          </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-notes"><span class="feature-icon icon-notes" aria-hidden="true"><span></span></span>Markdown notes</a>
-            <ul>
-              <li><a href="#feature-notes-local-files">Local files</a></li>
-              <li><a href="#feature-notes-blocks-media">Rich blocks and media</a></li>
-              <li><a href="#feature-notes-organization">Links and organization</a></li>
-              <li><a href="#feature-notes-media-notes">Media notes</a></li>
-            </ul>
-          </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-pdf"><span class="feature-icon icon-pdf" aria-hidden="true"><span></span></span>PDF reader</a>
-            <ul>
-              <li><a href="#feature-pdf-navigation">Find your place</a></li>
-              <li><a href="#feature-pdf-annotations">Annotate and draw</a></li>
-              <li><a href="#feature-pdf-ocr-translation">OCR and translation</a></li>
-              <li><a href="#feature-pdf-make-flashcards">Flashcards from PDFs</a></li>
-            </ul>
-          </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-browser"><span class="feature-icon icon-browser" aria-hidden="true"><span></span></span>Built-in browser</a>
-            <ul>
-              <li><a href="#feature-browser-tabs-bookmarks">Tabs and bookmarks</a></li>
-              <li><a href="#feature-browser-reader-ad-blocking">Reader mode and ad blocking</a></li>
-              <li><a href="#feature-browser-translation">Page and selection translation</a></li>
-            </ul>
-          </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-flashcards"><span class="feature-icon icon-flashcards" aria-hidden="true"><span></span></span>Flashcards</a>
-            <ul>
-              <li><a href="#feature-flashcards-card-types">Card types</a></li>
-              <li><a href="#feature-flashcards-spaced-repetition">Spaced repetition</a></li>
-              <li><a href="#feature-flashcards-progress">Organization and progress</a></li>
-              <li><a href="#feature-flashcards-anki">Anki exchange</a></li>
-            </ul>
-          </div>
-          <div class="feature-menu-group">
-            <a class="feature-menu-title" href="#feature-ai"><span class="feature-icon icon-ai" aria-hidden="true"><span></span></span>AI &amp; language practice</a>
-            <ul>
-              <li><a href="#feature-ai-material-chat">Chat with learning material</a></li>
-              <li><a href="#feature-ai-grammar-speaking">Grammar and speaking</a></li>
-            </ul>
-          </div>
-        </div>
-      </details>
-      <a href="support.html#en">Support</a>
-    </nav>
-    <details class="languages">
-      <summary><span class="visually-hidden">Language </span><span lang="en">English</span></summary>
-      <nav aria-label="Language">
-        <a href="index.html" lang="en" hreflang="en" aria-current="page">English</a>
-        <a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
-        <a href="zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+        </details>
+        <a href="support.html#en">Support</a>
       </nav>
-    </details>
+      <details class="languages">
+        <summary><svg class="ui-icon" aria-hidden="true"><use href="#icon-globe"></use></svg><span class="visually-hidden">Language </span><span class="language-name" lang="en">English</span></summary>
+        <nav aria-label="Language">
+          <a href="index.html" lang="en" hreflang="en" aria-current="page">English</a>
+          <a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+          <a href="zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+        </nav>
+      </details>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-layout wrap">
-        <div class="hero-copy">
-          <p class="platform">Language learning for Mac</p>
-          <h1 id="hero-title">Catch a phrase. <span>Make it yours.</span></h1>
-          <p class="intro">Learn with the videos, podcasts, and texts you already enjoy. Follow along with subtitles, save what you want to remember, and come back to it with flashcards.</p>
-          <div class="actions">
-            <a class="button" href="#features">Explore the features <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="support.html#en">Getting started <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="requirements">macOS 15.6 or later</p>
+      <div class="hero-copy wrap">
+        <div class="glow-icon hero-icon" aria-hidden="true"><img class="glow" src="icon.png" alt=""><img src="icon.png" width="144" height="144" alt=""></div>
+        <p class="platform">Language learning for Mac</p>
+        <h1 id="hero-title"><span class="headline-start">Catch a phrase.</span> <span class="headline-end">Make it yours.</span></h1>
+        <p class="intro">Learn with the videos, podcasts, and texts you already enjoy. Follow along with subtitles, save what you want to remember, and come back to it with flashcards.</p>
+        <div class="actions">
+          <a class="button" href="#features">Explore the features<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg></a>
+          <a class="button button-secondary" href="support.html#en">Getting started<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <img src="icon.png" width="256" height="256" alt="">
-        </div>
+        <p class="requirements">macOS 15.6 or later<span aria-hidden="true"> · </span>No account needed</p>
       </div>
 
     </section>
 
-    <section id="features" class="feature-section" aria-labelledby="feature-title">
-      <h2 id="feature-title" class="visually-hidden">Feature categories</h2>
-      <div class="feature-index wrap">
-        <nav class="feature-nav" aria-label="Feature categories">
-          <a href="#feature-player"><span class="feature-icon icon-player" aria-hidden="true"><span></span></span><span>Player &amp; subtitles</span></a>
-          <a href="#feature-shadowing"><span class="feature-icon icon-shadowing" aria-hidden="true"><span></span></span><span>Shadowing</span></a>
-          <a href="#feature-notes"><span class="feature-icon icon-notes" aria-hidden="true"><span></span></span><span>Markdown notes</span></a>
-          <a href="#feature-pdf"><span class="feature-icon icon-pdf" aria-hidden="true"><span></span></span><span>PDF reader</span></a>
-          <a href="#feature-browser"><span class="feature-icon icon-browser" aria-hidden="true"><span></span></span><span>Built-in browser</span></a>
-          <a href="#feature-flashcards"><span class="feature-icon icon-flashcards" aria-hidden="true"><span></span></span><span>Flashcards</span></a>
-          <a href="#feature-ai"><span class="feature-icon icon-ai" aria-hidden="true"><span></span></span><span>AI &amp; language practice</span></a>
-        </nav>
-      </div>
+    <section id="features" class="loop wrap" aria-labelledby="loop-title">
+      <p class="eyebrow">How it works</p>
+      <h2 id="loop-title">Four steps to make a phrase yours.</h2>
+      <p class="section-intro">Listen, shadow, note and review, all in one app.</p>
+      <ol class="loop-steps" style="--steps: 4">
+        <li class="loop-step" data-feature="player">
+          <a href="#feature-player">
+            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-player"></use></svg>Player &amp; subtitles</span>
+            <h3>Listen</h3>
+            <p>Dual subtitles, sentence loops and sense groups help you hear every line clearly.</p>
+            <span class="loop-more"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+        </li>
+        <li class="loop-step" data-feature="shadowing">
+          <a href="#feature-shadowing">
+            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg>Shadowing</span>
+            <h3>Shadow</h3>
+            <p>Record yourself line by line and compare your waveform with the original.</p>
+            <span class="loop-more"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+        </li>
+        <li class="loop-step" data-feature="notes">
+          <a href="#feature-notes">
+            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-notes"></use></svg>Markdown notes</span>
+            <h3>Note</h3>
+            <p>Save expressions with their video timecodes and jump back to the line in one click.</p>
+            <span class="loop-more"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+        </li>
+        <li class="loop-step" data-feature="flashcards">
+          <a href="#feature-flashcards">
+            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg>Flashcards</span>
+            <h3>Review</h3>
+            <p>Turn them into flashcards. FSRS brings each one back just before you forget it.</p>
+            <span class="loop-more"><svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+          </a>
+        </li>
+      </ol>
+    </section>
 
-      <section class="feature-chapter wrap" id="feature-player" aria-labelledby="title-player">
+    <section class="feature-section" aria-labelledby="feature-title">
+      <h2 id="feature-title" class="visually-hidden">Feature categories</h2>
+      <section class="feature-chapter wrap" id="feature-player" data-feature="player" aria-labelledby="title-player">
         <header class="chapter-heading">
           <div class="chapter-copy">
-            <h3 id="title-player"><span class="feature-icon icon-player" aria-hidden="true"><span></span></span><span>Player &amp; subtitles</span></h3>
-            <p>Slow down a line, hear how it fits together, and keep the phrases you want to use.</p>
+            <div>
+              <p class="chapter-step"><span>01</span>Listen</p>
+              <h3 id="title-player"><span class="chapter-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-player"></use></svg></span><span>Player &amp; subtitles</span></h3>
+            </div>
+            <p class="chapter-intro">Slow down a line, hear how it fits together, and keep the phrases you want to use.</p>
           </div>
         </header>
         <div class="chapter-track">
           <div class="chapter-body">
             <nav class="chapter-nav" aria-labelledby="title-player">
-              <a href="#feature-player-looping">Looping and pacing</a>
-              <a href="#feature-player-views">Four playback views</a>
-              <a href="#feature-player-sense-groups">Sense groups and lookup</a>
-              <a href="#feature-player-generate-translate">Generate and translate</a>
-              <a href="#feature-player-subtitle-controls">Subtitle display and notes</a>
-              <a href="#feature-player-media-tracks">Media and tracks</a>
+              <a href="#feature-player-looping"><span class="nav-title">Looping and pacing</span><span class="nav-description" aria-hidden="true"><span>Loop one sentence, several selected sentences, or an A–B time range. Set repetitions per lesson and pauses between sentences. Playlists can repeat one item, repeat all, or shuffle.</span></span></a>
+              <a href="#feature-player-views"><span class="nav-title">Four playback views</span><span class="nav-description" aria-hidden="true"><span>Use the default view, hide subtitles, hide the video, or switch to mini controls.</span></span></a>
+              <a href="#feature-player-sense-groups"><span class="nav-title">Sense groups and lookup</span><span class="nav-description" aria-hidden="true"><span>Split long subtitles into sense groups and highlight them as you listen. Look up words directly in the subtitle text.</span></span></a>
+              <a href="#feature-player-generate-translate"><span class="nav-title">Generate and translate</span><span class="nav-description" aria-hidden="true"><span>Generate subtitles with on-device speech models or Apple speech recognition on macOS 26. Translate with Apple Translation or a service you connect. Search for subtitles online or export the subtitle text.</span></span></a>
+              <a href="#feature-player-subtitle-controls"><span class="nav-title">Subtitle display and notes</span><span class="nav-description" aria-hidden="true"><span>Adjust text size, show or hide the translation, swap the order of both languages, and toggle timecodes. Highlight a line, apply bold, italics, underline or strikethrough, and add a note.</span></span></a>
+              <a href="#feature-player-media-tracks"><span class="nav-title">Media and tracks</span><span class="nav-description" aria-hidden="true"><span>Play local video or audio, add external audio tracks, and display styled ASS/SSA subtitles. MKV and WebM can be converted on your Mac for playback.</span></span></a>
             </nav>
             <div class="feature-details">
             <article class="feature-detail" id="feature-player-looping" aria-labelledby="feature-player-looping-title" tabindex="-1">
               <h4 id="feature-player-looping-title">Looping and pacing</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Loop one sentence, several selected sentences, or an A–B time range. Set repetitions per lesson and pauses between sentences. Playlists can repeat one item, repeat all, or shuffle.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-views" aria-labelledby="feature-player-views-title" tabindex="-1">
               <h4 id="feature-player-views-title">Four playback views</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Use the default view, hide subtitles, hide the video, or switch to mini controls.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-sense-groups" aria-labelledby="feature-player-sense-groups-title" tabindex="-1">
               <h4 id="feature-player-sense-groups-title">Sense groups and lookup</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Split long subtitles into sense groups and highlight them as you listen. Look up words directly in the subtitle text.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-generate-translate" aria-labelledby="feature-player-generate-translate-title" tabindex="-1">
               <h4 id="feature-player-generate-translate-title">Generate and translate</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Generate subtitles with on-device speech models or Apple speech recognition on macOS 26. Translate with Apple Translation or a service you connect. Search for subtitles online or export the subtitle text.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-subtitle-controls" aria-labelledby="feature-player-subtitle-controls-title" tabindex="-1">
               <h4 id="feature-player-subtitle-controls-title">Subtitle display and notes</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Adjust text size, show or hide the translation, swap the order of both languages, and toggle timecodes. Highlight a line, apply bold, italics, underline or strikethrough, and add a note.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-media-tracks" aria-labelledby="feature-player-media-tracks-title" tabindex="-1">
               <h4 id="feature-player-media-tracks-title">Media and tracks</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-player"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Play local video or audio, add external audio tracks, and display styled ASS/SSA subtitles. MKV and WebM can be converted on your Mac for playback.</p>
               </div>
@@ -208,54 +264,57 @@
         </div>
       </section>
 
-      <section class="feature-chapter wrap nav-on-right" id="feature-shadowing" aria-labelledby="title-shadowing">
+      <section class="feature-chapter wrap nav-on-right" id="feature-shadowing" data-feature="shadowing" aria-labelledby="title-shadowing">
         <header class="chapter-heading">
           <div class="chapter-copy">
-            <h3 id="title-shadowing"><span class="feature-icon icon-shadowing" aria-hidden="true"><span></span></span><span>Shadowing</span></h3>
-            <p>Record your own voice, listen back against the original, and find what to practice next.</p>
+            <div>
+              <p class="chapter-step"><span>02</span>Shadow</p>
+              <h3 id="title-shadowing"><span class="chapter-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></span><span>Shadowing</span></h3>
+            </div>
+            <p class="chapter-intro">Record your own voice, listen back against the original, and find what to practice next.</p>
           </div>
         </header>
         <div class="chapter-track">
           <div class="chapter-body">
             <nav class="chapter-nav" aria-labelledby="title-shadowing">
-              <a href="#feature-shadowing-waveforms">Record and compare</a>
-              <a href="#feature-shadowing-practice-grid">Practice grid</a>
-              <a href="#feature-shadowing-sync-highlights">Highlights across views</a>
-              <a href="#feature-shadowing-merged-practice">Merged shadowing and read-aloud</a>
-              <a href="#feature-shadowing-feedback">Scores, grades and AI feedback</a>
+              <a href="#feature-shadowing-waveforms"><span class="nav-title">Record and compare</span><span class="nav-description" aria-hidden="true"><span>Record one subtitle at a time and compare it with the original. Choose a waveform style and click anywhere on the original or recorded waveform to start playback there.</span></span></a>
+              <a href="#feature-shadowing-practice-grid"><span class="nav-title">Practice grid</span><span class="nav-description" aria-hidden="true"><span>Hover over a grid cell to preview the subtitle. Enable double-click to play that line in the player and press and hold a cell to mark it.</span></span></a>
+              <a href="#feature-shadowing-sync-highlights"><span class="nav-title">Highlights across views</span><span class="nav-description" aria-hidden="true"><span>Sync highlighted cells with the player’s subtitle list. Highlighted lines also appear among the key sentences in the video note.</span></span></a>
+              <a href="#feature-shadowing-merged-practice"><span class="nav-title">Merged shadowing and read-aloud</span><span class="nav-description" aria-hidden="true"><span>Combine selected lines or all subtitles for one continuous shadowing recording. In AI feedback read-aloud mode, click a sentence to hear the feedback from that point.</span></span></a>
+              <a href="#feature-shadowing-feedback"><span class="nav-title">Scores, grades and AI feedback</span><span class="nav-description" aria-hidden="true"><span>Connect a speech service for pronunciation scores and grades, including accuracy and fluency. With a configured AI service, get feedback on a line or an overall assessment.</span></span></a>
             </nav>
             <div class="feature-details">
             <article class="feature-detail" id="feature-shadowing-waveforms" aria-labelledby="feature-shadowing-waveforms-title" tabindex="-1">
               <h4 id="feature-shadowing-waveforms-title">Record and compare</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Record one subtitle at a time and compare it with the original. Choose a waveform style and click anywhere on the original or recorded waveform to start playback there.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-practice-grid" aria-labelledby="feature-shadowing-practice-grid-title" tabindex="-1">
               <h4 id="feature-shadowing-practice-grid-title">Practice grid</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Hover over a grid cell to preview the subtitle. Enable double-click to play that line in the player and press and hold a cell to mark it.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-sync-highlights" aria-labelledby="feature-shadowing-sync-highlights-title" tabindex="-1">
               <h4 id="feature-shadowing-sync-highlights-title">Highlights across views</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Sync highlighted cells with the player’s subtitle list. Highlighted lines also appear among the key sentences in the video note.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-merged-practice" aria-labelledby="feature-shadowing-merged-practice-title" tabindex="-1">
               <h4 id="feature-shadowing-merged-practice-title">Merged shadowing and read-aloud</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Combine selected lines or all subtitles for one continuous shadowing recording. In AI feedback read-aloud mode, click a sentence to hear the feedback from that point.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-feedback" aria-labelledby="feature-shadowing-feedback-title" tabindex="-1">
               <h4 id="feature-shadowing-feedback-title">Scores, grades and AI feedback</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Connect a speech service for pronunciation scores and grades, including accuracy and fluency. With a configured AI service, get feedback on a line or an overall assessment.</p>
               </div>
@@ -265,46 +324,49 @@
         </div>
       </section>
 
-      <section class="feature-chapter wrap" id="feature-notes" aria-labelledby="title-notes">
+      <section class="feature-chapter wrap" id="feature-notes" data-feature="notes" aria-labelledby="title-notes">
         <header class="chapter-heading">
           <div class="chapter-copy">
-            <h3 id="title-notes"><span class="feature-icon icon-notes" aria-hidden="true"><span></span></span><span>Markdown notes</span></h3>
-            <p>Keep expressions, context, and video timecodes together in Markdown files you can take with you.</p>
+            <div>
+              <p class="chapter-step"><span>03</span>Note</p>
+              <h3 id="title-notes"><span class="chapter-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-notes"></use></svg></span><span>Markdown notes</span></h3>
+            </div>
+            <p class="chapter-intro">Keep expressions, context, and video timecodes together in Markdown files you can take with you.</p>
           </div>
         </header>
         <div class="chapter-track">
           <div class="chapter-body">
             <nav class="chapter-nav" aria-labelledby="title-notes">
-              <a href="#feature-notes-local-files">Local files</a>
-              <a href="#feature-notes-blocks-media">Rich blocks and media</a>
-              <a href="#feature-notes-organization">Links and organization</a>
-              <a href="#feature-notes-media-notes">Media notes</a>
+              <a href="#feature-notes-local-files"><span class="nav-title">Local files</span><span class="nav-description" aria-hidden="true"><span>Notes are stored as plain .md files in a folder you choose, so you can open them with other Markdown editors.</span></span></a>
+              <a href="#feature-notes-blocks-media"><span class="nav-title">Rich blocks and media</span><span class="nav-description" aria-hidden="true"><span>Write headings, task lists, tables, formulas, diagrams, and callouts. Embed images, audio, video, and bookmarks in a note.</span></span></a>
+              <a href="#feature-notes-organization"><span class="nav-title">Links and organization</span><span class="nav-description" aria-hidden="true"><span>Link to a note or a specific block, view backlinks, and reuse content with synced blocks. Navigate by folders, tags, and the outline.</span></span></a>
+              <a href="#feature-notes-media-notes"><span class="nav-title">Media notes</span><span class="nav-description" aria-hidden="true"><span>Collect the subtitle lines you mark in a video note. Click a saved timecode to return to the corresponding point in the player.</span></span></a>
             </nav>
             <div class="feature-details">
             <article class="feature-detail" id="feature-notes-local-files" aria-labelledby="feature-notes-local-files-title" tabindex="-1">
               <h4 id="feature-notes-local-files-title">Local files</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Notes are stored as plain .md files in a folder you choose, so you can open them with other Markdown editors.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-blocks-media" aria-labelledby="feature-notes-blocks-media-title" tabindex="-1">
               <h4 id="feature-notes-blocks-media-title">Rich blocks and media</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Write headings, task lists, tables, formulas, diagrams, and callouts. Embed images, audio, video, and bookmarks in a note.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-organization" aria-labelledby="feature-notes-organization-title" tabindex="-1">
               <h4 id="feature-notes-organization-title">Links and organization</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Link to a note or a specific block, view backlinks, and reuse content with synced blocks. Navigate by folders, tags, and the outline.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-media-notes" aria-labelledby="feature-notes-media-notes-title" tabindex="-1">
               <h4 id="feature-notes-media-notes-title">Media notes</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-notes"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Collect the subtitle lines you mark in a video note. Click a saved timecode to return to the corresponding point in the player.</p>
               </div>
@@ -314,136 +376,49 @@
         </div>
       </section>
 
-      <section class="feature-chapter wrap nav-on-right" id="feature-pdf" aria-labelledby="title-pdf">
+      <section class="feature-chapter wrap nav-on-right" id="feature-flashcards" data-feature="flashcards" aria-labelledby="title-flashcards">
         <header class="chapter-heading">
           <div class="chapter-copy">
-            <h3 id="title-pdf"><span class="feature-icon icon-pdf" aria-hidden="true"><span></span></span><span>PDF reader</span></h3>
-            <p>Read, mark up, and translate documents as you go. Turn a useful passage into a card while it’s fresh.</p>
-          </div>
-        </header>
-        <div class="chapter-track">
-          <div class="chapter-body">
-            <nav class="chapter-nav" aria-labelledby="title-pdf">
-              <a href="#feature-pdf-navigation">Find your place</a>
-              <a href="#feature-pdf-annotations">Annotate and draw</a>
-              <a href="#feature-pdf-ocr-translation">OCR and translation</a>
-              <a href="#feature-pdf-make-flashcards">Flashcards from PDFs</a>
-            </nav>
-            <div class="feature-details">
-            <article class="feature-detail" id="feature-pdf-navigation" aria-labelledby="feature-pdf-navigation-title" tabindex="-1">
-              <h4 id="feature-pdf-navigation-title">Find your place</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">Navigate via page thumbnails, outlines, and bookmarks. Search the document, and use the annotation sidebar to return to your marks.</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-pdf-annotations" aria-labelledby="feature-pdf-annotations-title" tabindex="-1">
-              <h4 id="feature-pdf-annotations-title">Annotate and draw</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">Highlight or underline text, add comments, and mark up pages with shapes or freehand drawing.</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-pdf-ocr-translation" aria-labelledby="feature-pdf-ocr-translation-title" tabindex="-1">
-              <h4 id="feature-pdf-ocr-translation-title">OCR and translation</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">Recognize text in scanned pages with OCR. Translate selections or use comparison mode to read a translation alongside the source.</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-pdf-make-flashcards" aria-labelledby="feature-pdf-make-flashcards-title" tabindex="-1">
-              <h4 id="feature-pdf-make-flashcards-title">Flashcards from PDFs</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">Create flashcards from selected PDF text or page regions while you read.</p>
-              </div>
-            </article>
+            <div>
+              <p class="chapter-step"><span>04</span>Review</p>
+              <h3 id="title-flashcards"><span class="chapter-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg></span><span>Flashcards</span></h3>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="feature-chapter wrap" id="feature-browser" aria-labelledby="title-browser">
-        <header class="chapter-heading">
-          <div class="chapter-copy">
-            <h3 id="title-browser"><span class="feature-icon icon-browser" aria-hidden="true"><span></span></span><span>Built-in browser</span></h3>
-            <p>Read articles in the same workspace, with the original text and translation side by side in your workflow.</p>
-          </div>
-        </header>
-        <div class="chapter-track">
-          <div class="chapter-body">
-            <nav class="chapter-nav" aria-labelledby="title-browser">
-              <a href="#feature-browser-tabs-bookmarks">Tabs and bookmarks</a>
-              <a href="#feature-browser-reader-ad-blocking">Reader mode and ad blocking</a>
-              <a href="#feature-browser-translation">Page and selection translation</a>
-            </nav>
-            <div class="feature-details">
-            <article class="feature-detail" id="feature-browser-tabs-bookmarks" aria-labelledby="feature-browser-tabs-bookmarks-title" tabindex="-1">
-              <h4 id="feature-browser-tabs-bookmarks-title">Tabs and bookmarks</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">Open sites in workspace tabs and group related tabs. Save bookmarks in folders and open a folder as a tab group.</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-browser-reader-ad-blocking" aria-labelledby="feature-browser-reader-ad-blocking-title" tabindex="-1">
-              <h4 id="feature-browser-reader-ad-blocking-title">Reader mode and ad blocking</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">Use reader mode for a cleaner view of articles and enable ad blocking while browsing.</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-browser-translation" aria-labelledby="feature-browser-translation-title" tabindex="-1">
-              <h4 id="feature-browser-translation-title">Page and selection translation</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">Translate a page with the original text in view, or translate just the text you select.</p>
-              </div>
-            </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="feature-chapter wrap nav-on-right" id="feature-flashcards" aria-labelledby="title-flashcards">
-        <header class="chapter-heading">
-          <div class="chapter-copy">
-            <h3 id="title-flashcards"><span class="feature-icon icon-flashcards" aria-hidden="true"><span></span></span><span>Flashcards</span></h3>
-            <p>Bring useful expressions back before you forget them, with cards drawn from the things you study.</p>
+            <p class="chapter-intro">Bring useful expressions back before you forget them, with cards drawn from the things you study.</p>
           </div>
         </header>
         <div class="chapter-track">
           <div class="chapter-body">
             <nav class="chapter-nav" aria-labelledby="title-flashcards">
-              <a href="#feature-flashcards-card-types">Card types</a>
-              <a href="#feature-flashcards-spaced-repetition">Spaced repetition</a>
-              <a href="#feature-flashcards-progress">Organization and progress</a>
-              <a href="#feature-flashcards-anki">Anki exchange</a>
+              <a href="#feature-flashcards-card-types"><span class="nav-title">Card types</span><span class="nav-description" aria-hidden="true"><span>Create cards from notes and saved phrases, including front-and-back cards, fill-in-the-blank cards, table cards, and image occlusion.</span></span></a>
+              <a href="#feature-flashcards-spaced-repetition"><span class="nav-title">Spaced repetition</span><span class="nav-description" aria-hidden="true"><span>FSRS-7 schedules practice based on your ratings. Review due cards and check each card’s practice history.</span></span></a>
+              <a href="#feature-flashcards-progress"><span class="nav-title">Organization and progress</span><span class="nav-description" aria-hidden="true"><span>Browse cards by note or tag, set a daily goal, and see activity and streaks in desktop widgets.</span></span></a>
+              <a href="#feature-flashcards-anki"><span class="nav-title">Anki exchange</span><span class="nav-description" aria-hidden="true"><span>Import and export Anki packages and supported text formats.</span></span></a>
             </nav>
             <div class="feature-details">
             <article class="feature-detail" id="feature-flashcards-card-types" aria-labelledby="feature-flashcards-card-types-title" tabindex="-1">
               <h4 id="feature-flashcards-card-types-title">Card types</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Create cards from notes and saved phrases, including front-and-back cards, fill-in-the-blank cards, table cards, and image occlusion.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-flashcards-spaced-repetition" aria-labelledby="feature-flashcards-spaced-repetition-title" tabindex="-1">
               <h4 id="feature-flashcards-spaced-repetition-title">Spaced repetition</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">FSRS-7 schedules practice based on your ratings. Review due cards and check each card’s practice history.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-flashcards-progress" aria-labelledby="feature-flashcards-progress-title" tabindex="-1">
               <h4 id="feature-flashcards-progress-title">Organization and progress</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Browse cards by note or tag, set a daily goal, and see activity and streaks in desktop widgets.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-flashcards-anki" aria-labelledby="feature-flashcards-anki-title" tabindex="-1">
               <h4 id="feature-flashcards-anki-title">Anki exchange</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
+              <div class="demo-placeholder stage" aria-hidden="true"><svg class="placeholder-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg></div>
               <div class="detail-caption">
                 <p class="detail-description">Import and export Anki packages and supported text formats.</p>
               </div>
@@ -452,67 +427,96 @@
           </div>
         </div>
       </section>
-
-      <section class="feature-chapter wrap" id="feature-ai" aria-labelledby="title-ai">
-        <header class="chapter-heading">
-          <div class="chapter-copy">
-            <h3 id="title-ai"><span class="feature-icon icon-ai" aria-hidden="true"><span></span></span><span>AI &amp; language practice</span></h3>
-            <p>Ask about a passage, check your grammar, or practice speaking with a service you connect.</p>
-          </div>
-        </header>
-        <div class="chapter-track">
-          <div class="chapter-body">
-            <nav class="chapter-nav" aria-labelledby="title-ai">
-              <a href="#feature-ai-material-chat">Chat with learning material</a>
-              <a href="#feature-ai-grammar-speaking">Grammar and speaking</a>
-            </nav>
-            <div class="feature-details">
-            <article class="feature-detail" id="feature-ai-material-chat" aria-labelledby="feature-ai-material-chat-title" tabindex="-1">
-              <h4 id="feature-ai-material-chat-title">Chat with learning material</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">Connect your own AI service to ask questions about your notes and PDFs.</p>
-              </div>
-            </article>
-            <article class="feature-detail" id="feature-ai-grammar-speaking" aria-labelledby="feature-ai-grammar-speaking-title" tabindex="-1">
-              <h4 id="feature-ai-grammar-speaking-title">Grammar and speaking</h4>
-              <div class="demo-placeholder" aria-hidden="true"><span></span></div>
-              <div class="detail-caption">
-                <p class="detail-description">Check grammar, dictate, practice in AI voice conversations, and listen to text read aloud. Cloud features use the service you set up.</p>
-              </div>
-            </article>
-            </div>
-          </div>
-        </div>
-      </section>
     </section>
 
-    <section class="offline wrap">
-      <h2>Keep studying offline.</h2>
-      <div>
-        <p>Play local media, record shadowing practice, read PDFs, edit notes, and review flashcards without an internet connection. Download speech models and Apple Translation languages to generate and translate subtitles offline.</p>
-        <p>Your notes are plain Markdown files in a folder you choose. Cloud translation and AI services are optional and use your own API keys.</p>
-        <a class="text-link" href="privacy.html#en">Read the privacy policy <span aria-hidden="true">↗</span></a>
+    <section class="more wrap" aria-labelledby="more-title">
+      <p class="eyebrow">More materials</p>
+      <h2 id="more-title">Not just video.</h2>
+      <p class="section-intro">PDFs, web pages and AI conversations live in the same workspace.</p>
+      <div class="more-grid" style="--columns: 3">
+        <article class="more-card" id="feature-pdf" data-feature="pdf" aria-labelledby="title-pdf">
+          <h3 id="title-pdf"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg></span>PDF reader</h3>
+          <p class="more-intro">Read, mark up, and translate documents as you go. Turn a useful passage into a card while it’s fresh.</p>
+          <ul class="more-items">
+            <li id="feature-pdf-navigation"><h4>Find your place</h4><p>Navigate via page thumbnails, outlines, and bookmarks. Search the document, and use the annotation sidebar to return to your marks.</p></li>
+            <li id="feature-pdf-annotations"><h4>Annotate and draw</h4><p>Highlight or underline text, add comments, and mark up pages with shapes or freehand drawing.</p></li>
+            <li id="feature-pdf-ocr-translation"><h4>OCR and translation</h4><p>Recognize text in scanned pages with OCR. Translate selections or use comparison mode to read a translation alongside the source.</p></li>
+            <li id="feature-pdf-make-flashcards"><h4>Flashcards from PDFs</h4><p>Create flashcards from selected PDF text or page regions while you read.</p></li>
+          </ul>
+        </article>
+        <article class="more-card" id="feature-browser" data-feature="browser" aria-labelledby="title-browser">
+          <h3 id="title-browser"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-browser"></use></svg></span>Built-in browser</h3>
+          <p class="more-intro">Read articles in the same workspace, with the original text and translation side by side in your workflow.</p>
+          <ul class="more-items">
+            <li id="feature-browser-tabs-bookmarks"><h4>Tabs and bookmarks</h4><p>Open sites in workspace tabs and group related tabs. Save bookmarks in folders and open a folder as a tab group.</p></li>
+            <li id="feature-browser-reader-ad-blocking"><h4>Reader mode and ad blocking</h4><p>Use reader mode for a cleaner view of articles and enable ad blocking while browsing.</p></li>
+            <li id="feature-browser-translation"><h4>Page and selection translation</h4><p>Translate a page with the original text in view, or translate just the text you select.</p></li>
+          </ul>
+        </article>
+        <article class="more-card" id="feature-ai" data-feature="ai" aria-labelledby="title-ai">
+          <h3 id="title-ai"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-ai"></use></svg></span>AI &amp; language practice</h3>
+          <p class="more-intro">Ask about a passage, check your grammar, or practice speaking with a service you connect.</p>
+          <ul class="more-items">
+            <li id="feature-ai-material-chat"><h4>Chat with learning material</h4><p>Connect your own AI service to ask questions about your notes and PDFs.</p></li>
+            <li id="feature-ai-grammar-speaking"><h4>Grammar and speaking</h4><p>Check grammar, dictate, practice in AI voice conversations, and listen to text read aloud. Cloud features use the service you set up.</p></li>
+          </ul>
+        </article>
       </div>
     </section>
 
-    <section class="help-section">
-      <div class="wrap help">
-        <div>
-          <h2>Ready to try a lesson?</h2>
-          <p>Start with a video or audio file you already know. The support guide walks you through opening it, adding subtitles, and saving your first phrase.</p>
+    <section id="privacy" class="privacy wrap" aria-labelledby="privacy-title">
+      <div class="privacy-panel">
+        <div class="privacy-copy">
+          <p class="eyebrow">Privacy &amp; offline</p>
+          <h2 id="privacy-title">Your learning stays on your Mac.</h2>
+          <p class="section-intro">No servers, no accounts. What you create stays on your Mac and in your own iCloud.</p>
+          <a class="text-link" href="privacy.html#en">Read the privacy policy<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
         </div>
-        <a class="button" href="support.html#en">Open the getting-started guide <span aria-hidden="true">↗</span></a>
+        <ul class="privacy-list">
+          <li>
+            <span class="privacy-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-lock"></use></svg></span>
+            <h3>No data collected</h3>
+            <p>No analytics, advertising or tracking code, and no account to sign up for.</p>
+          </li>
+          <li>
+            <span class="privacy-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-folder"></use></svg></span>
+            <h3>Notes are .md files</h3>
+            <p>They live in a folder you choose and open in any Markdown editor.</p>
+          </li>
+          <li>
+            <span class="privacy-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-offline"></use></svg></span>
+            <h3>Works offline</h3>
+            <p>Playback, shadowing, PDFs, notes and flashcards need no connection. Download speech models and Apple Translation languages to generate and translate subtitles offline, too.</p>
+          </li>
+          <li>
+            <span class="privacy-icon"><svg class="ui-icon" aria-hidden="true"><use href="#icon-key"></use></svg></span>
+            <h3>Cloud services are your call</h3>
+            <p>Cloud translation and AI are optional, use your own API keys, and go straight from your Mac to the provider.</p>
+          </li>
+        </ul>
       </div>
+    </section>
+
+    <section class="closing wrap" aria-labelledby="closing-title">
+      <div class="glow-icon closing-icon" aria-hidden="true"><img class="glow" src="icon.png" alt=""><img src="icon.png" width="128" height="128" alt=""></div>
+      <h2 id="closing-title">Ready to try a lesson?</h2>
+      <p class="section-intro">Start with a video or audio file you already know. The support guide walks you through opening it, adding subtitles, and saving your first phrase.</p>
+      <div class="actions">
+          <a class="button" href="support.html#en">Open the getting-started guide<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+      </div>
+      <p class="requirements">macOS 15.6 or later</p>
     </section>
   </main>
 
-  <footer class="wrap site-footer">
-    <span>© 2026 xinjing</span>
-    <nav aria-label="Footer">
-      <a href="support.html#en">Support</a>
-      <a href="privacy.html#en">Privacy</a>
-    </nav>
+  <footer class="site-footer">
+    <div class="site-footer-inner wrap">
+      <a class="brand" href="index.html" aria-label="LingoGather home"><img src="icon.png" width="24" height="24" alt=""><span>LingoGather</span></a>
+      <nav aria-label="Footer">
+        <a href="support.html#en">Support</a>
+        <a href="privacy.html#en">Privacy</a>
+      </nav>
+      <span>© 2026 xinjing</span>
+    </div>
   </footer>
   <dialog class="image-viewer" aria-labelledby="image-viewer-title">
     <div class="image-viewer-bar">
