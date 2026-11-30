@@ -17,12 +17,13 @@
   <meta property="og:title" content="LingoGather 拾语者｜在 Mac 上用视频、笔记和闪卡学外语">
   <meta property="og:description" content="在 Mac 上用喜欢的视频、音频和文章学外语。看双语字幕、录音跟读、摘录到 Markdown 笔记，再用闪卡间隔复习。">
   <meta property="og:url" content="https://xinjing.app/lingogather/zh-hans.html">
-  <meta property="og:image" content="https://xinjing.app/lingogather/screenshots/zh-hans/social.jpg">
+  <meta property="og:image" content="https://xinjing.app/lingogather/screenshots/zh-hans/social.jpg?v=b3d12721">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="home.css">
-  <script src="feature-navigation.js" defer></script>
-  <script src="image-viewer.js" defer></script>
+  <link rel="icon" href="icon.png?v=be8d25d3">
+  <link rel="stylesheet" href="base.css?v=25b809b0">
+  <link rel="stylesheet" href="home.css?v=150596f7">
+  <script src="feature-navigation.js?v=8b88a2ad" defer></script>
+  <script src="image-viewer.js?v=f134c2e2" defer></script>
 </head>
 <body>
   <!--
@@ -39,7 +40,9 @@
     <symbol id="icon-flashcards" viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
     <symbol id="icon-pdf" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
     <symbol id="icon-browser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
-    <symbol id="icon-ai" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></symbol>
+    <symbol id="icon-assist" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="icon-library" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></symbol>
+    <symbol id="icon-tags" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
     <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
     <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
@@ -54,7 +57,7 @@
   <header class="site-header">
     <div class="site-header-inner wrap">
       <a class="brand" href="zh-hans.html" aria-label="拾语者首页">
-        <img src="icon.png" width="30" height="30" alt="">
+        <img src="icon.png?v=be8d25d3" width="30" height="30" alt="">
         <span>LingoGather</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
@@ -96,32 +99,57 @@
               <ul>
                 <li><a href="#feature-flashcards-card-types">卡片类型</a></li>
                 <li><a href="#feature-flashcards-spaced-repetition">间隔复习</a></li>
-                <li><a href="#feature-flashcards-progress">分类与进度</a></li>
-                <li><a href="#feature-flashcards-anki">与 Anki 交换卡片</a></li>
+                <li><a href="#feature-flashcards-cover-answers">在笔记里自测</a></li>
+                <li><a href="#feature-flashcards-progress">目标与进度</a></li>
+                <li><a href="#feature-flashcards-card-data">闪卡数据</a></li>
+                <li><a href="#feature-flashcards-import-export">导入与导出</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="assist">
+              <a class="feature-menu-title" href="#feature-assist"><svg class="feature-icon" aria-hidden="true"><use href="#icon-assist"></use></svg>翻译、朗读与 AI</a>
+              <ul>
+                <li><a href="#feature-assist-translate">全局翻译面板</a></li>
+                <li><a href="#feature-assist-bilingual">网页与 PDF 对照翻译</a></li>
+                <li><a href="#feature-assist-read-aloud">朗读</a></li>
+                <li><a href="#feature-assist-chat">AI 对话</a></li>
+                <li><a href="#feature-assist-tutor">AI 导师</a></li>
+                <li><a href="#feature-assist-speaking">口语与语法</a></li>
               </ul>
             </div>
             <div class="feature-menu-group" data-feature="pdf">
               <a class="feature-menu-title" href="#feature-pdf"><svg class="feature-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg>PDF 阅读器</a>
               <ul>
                 <li><a href="#feature-pdf-navigation">阅读与导航</a></li>
-                <li><a href="#feature-pdf-annotations">高亮、批注与手绘</a></li>
-                <li><a href="#feature-pdf-ocr-translation">OCR 与翻译对照</a></li>
-                <li><a href="#feature-pdf-make-flashcards">从 PDF 制作闪卡</a></li>
+                <li><a href="#feature-pdf-annotations">批注与重点</a></li>
+                <li><a href="#feature-pdf-ocr">扫描件文字识别</a></li>
+                <li><a href="#feature-pdf-image-occlusion">图片遮挡与遮挡练习</a></li>
               </ul>
             </div>
             <div class="feature-menu-group" data-feature="browser">
               <a class="feature-menu-title" href="#feature-browser"><svg class="feature-icon" aria-hidden="true"><use href="#icon-browser"></use></svg>内置浏览器</a>
               <ul>
                 <li><a href="#feature-browser-tabs-bookmarks">标签页与书签</a></li>
-                <li><a href="#feature-browser-reader-ad-blocking">阅读模式与广告拦截</a></li>
-                <li><a href="#feature-browser-translation">网页翻译与划词翻译</a></li>
+                <li><a href="#feature-browser-reading-mode">阅读模式</a></li>
+                <li><a href="#feature-browser-image-zoom">图片悬浮放大</a></li>
+                <li><a href="#feature-browser-ad-blocking">广告拦截</a></li>
               </ul>
             </div>
-            <div class="feature-menu-group" data-feature="ai">
-              <a class="feature-menu-title" href="#feature-ai"><svg class="feature-icon" aria-hidden="true"><use href="#icon-ai"></use></svg>AI 与语言练习</a>
+            <div class="feature-menu-group" data-feature="library">
+              <a class="feature-menu-title" href="#feature-library"><svg class="feature-icon" aria-hidden="true"><use href="#icon-library"></use></svg>笔记管理</a>
               <ul>
-                <li><a href="#feature-ai-material-chat">围绕材料提问</a></li>
-                <li><a href="#feature-ai-grammar-speaking">语法与口语</a></li>
+                <li><a href="#feature-library-list-table">列表与表格</a></li>
+                <li><a href="#feature-library-board">看板</a></li>
+                <li><a href="#feature-library-calendar">日历</a></li>
+                <li><a href="#feature-library-properties">文档属性</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="tags">
+              <a class="feature-menu-title" href="#feature-tags"><svg class="feature-icon" aria-hidden="true"><use href="#icon-tags"></use></svg>标签管理</a>
+              <ul>
+                <li><a href="#feature-tags-hierarchy">分层整理</a></li>
+                <li><a href="#feature-tags-paragraphs">标记段落和闪卡</a></li>
+                <li><a href="#feature-tags-collection">集中查看</a></li>
+                <li><a href="#feature-tags-practice">按标签练习</a></li>
               </ul>
             </div>
           </div>
@@ -153,7 +181,7 @@
       </div>
       <div class="hero-stage wrap">
         <div class="hero-glow" aria-hidden="true"></div>
-        <div class="demo hero-demo"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/hero-phone.avif" width="1440" height="1680"><img src="screenshots/zh-hans/hero.avif" width="2880" height="1800" alt="LingoGather 拾语者｜在 Mac 上用视频、笔记和闪卡学外语" fetchpriority="high" decoding="async" style="--image-width: 1920px"></picture></div>
+        <div class="demo hero-demo"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/hero-phone.avif?v=581cbd64" width="1440" height="1680"><img src="screenshots/zh-hans/hero.avif?v=64ebc9cd" width="3360" height="2100" alt="LingoGather 拾语者｜在 Mac 上用视频、笔记和闪卡学外语" fetchpriority="high" decoding="async" style="--image-width: 2240px"></picture></div>
       </div>
 
     </section>
@@ -213,9 +241,9 @@
         <div class="chapter-track">
           <div class="chapter-body">
             <nav class="chapter-nav" aria-labelledby="title-player">
-              <a href="#feature-player-looping"><span class="nav-title">循环与节奏</span><span class="nav-description" aria-hidden="true"><span>可以循环单句、多选字幕或 A–B 时间区间，设置单课重复次数和句间停顿。播放列表支持单曲循环、列表循环和随机播放。</span></span></a>
+              <a href="#feature-player-looping"><span class="nav-title">循环与节奏</span><span class="nav-description" aria-hidden="true"><span>可以循环一句、选中的几句或 A–B 区间。在「循环」菜单里，还能设置每句间隔、单句和单课的循环次数。循环模式有单课、列表和随机三种。</span></span></a>
               <a href="#feature-player-views"><span class="nav-title">四种播放视图</span><span class="nav-description" aria-hidden="true"><span>在默认视图、隐藏字幕、隐藏画面和迷你控制之间切换。</span></span></a>
-              <a href="#feature-player-sense-groups"><span class="nav-title">意群划分与查词</span><span class="nav-description" aria-hidden="true"><span>把长句切分成意群，边听边看高亮。可直接在字幕里选词查询。</span></span></a>
+              <a href="#feature-player-sense-groups"><span class="nav-title">意群划分与查词</span><span class="nav-description" aria-hidden="true"><span>把长句切分成意群，边听边看高亮。打开查词后，点一下字幕里的词，就能在系统词典里查看。</span></span></a>
               <a href="#feature-player-generate-translate"><span class="nav-title">生成与翻译字幕</span><span class="nav-description" aria-hidden="true"><span>用本机语音模型生成字幕，macOS 26 也可使用 Apple 语音识别。用 Apple 翻译或自选服务翻译字幕，也可在线搜索字幕、导出字幕文本。</span></span></a>
               <a href="#feature-player-subtitle-controls"><span class="nav-title">字幕显示与批注</span><span class="nav-description" aria-hidden="true"><span>可调字幕字号、开关双语显示、调换原文与译文顺序、显示或隐藏时间码。可以高亮字幕，加粗、斜体、加下划线或删除线，也可写备注。</span></span></a>
               <a href="#feature-player-media-tracks"><span class="nav-title">媒体格式与音轨</span><span class="nav-description" aria-hidden="true"><span>播放本地视频或音频，加载外挂音轨，按样式显示 ASS/SSA 字幕。MKV、WebM 等格式可在 Mac 上转换后播放。</span></span></a>
@@ -223,42 +251,42 @@
             <div class="feature-details">
             <article class="feature-detail" id="feature-player-looping" aria-labelledby="feature-player-looping-title" tabindex="-1">
               <h4 id="feature-player-looping-title">循环与节奏</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/looping.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/looping-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/player/looping.avif" width="2400" height="1500" alt="循环与节奏" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/looping.avif?v=df9dea0c"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/looping-phone.avif?v=c84f16d3" width="1200" height="1200"><img src="screenshots/zh-hans/player/looping.avif?v=df9dea0c" width="2880" height="1800" alt="循环与节奏" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
-                <p class="detail-description">可以循环单句、多选字幕或 A–B 时间区间，设置单课重复次数和句间停顿。播放列表支持单曲循环、列表循环和随机播放。</p>
+                <p class="detail-description">可以循环一句、选中的几句或 A–B 区间。在「循环」菜单里，还能设置每句间隔、单句和单课的循环次数。循环模式有单课、列表和随机三种。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-views" aria-labelledby="feature-player-views-title" tabindex="-1">
               <h4 id="feature-player-views-title">四种播放视图</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/views.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/views-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/player/views.avif" width="2400" height="1500" alt="四种播放视图" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/views.avif?v=61f80612"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/views-phone.avif?v=b95f5e06" width="1200" height="1200"><img src="screenshots/zh-hans/player/views.avif?v=61f80612" width="2880" height="1800" alt="四种播放视图" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">在默认视图、隐藏字幕、隐藏画面和迷你控制之间切换。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-sense-groups" aria-labelledby="feature-player-sense-groups-title" tabindex="-1">
               <h4 id="feature-player-sense-groups-title">意群划分与查词</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/sense-groups.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/sense-groups-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/player/sense-groups.avif" width="2400" height="1500" alt="意群划分与查词" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/sense-groups.avif?v=78181b62"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/sense-groups-phone.avif?v=9170de9a" width="1200" height="1200"><img src="screenshots/zh-hans/player/sense-groups.avif?v=78181b62" width="2880" height="1800" alt="意群划分与查词" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
-                <p class="detail-description">把长句切分成意群，边听边看高亮。可直接在字幕里选词查询。</p>
+                <p class="detail-description">把长句切分成意群，边听边看高亮。打开查词后，点一下字幕里的词，就能在系统词典里查看。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-generate-translate" aria-labelledby="feature-player-generate-translate-title" tabindex="-1">
               <h4 id="feature-player-generate-translate-title">生成与翻译字幕</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/generate-translate.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/generate-translate-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/player/generate-translate.avif" width="2400" height="1500" alt="生成与翻译字幕" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/generate-translate.avif?v=26100b81"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/generate-translate-phone.avif?v=84d5a246" width="1200" height="1200"><img src="screenshots/zh-hans/player/generate-translate.avif?v=26100b81" width="2880" height="1800" alt="生成与翻译字幕" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">用本机语音模型生成字幕，macOS 26 也可使用 Apple 语音识别。用 Apple 翻译或自选服务翻译字幕，也可在线搜索字幕、导出字幕文本。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-subtitle-controls" aria-labelledby="feature-player-subtitle-controls-title" tabindex="-1">
               <h4 id="feature-player-subtitle-controls-title">字幕显示与批注</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/subtitle-controls.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/subtitle-controls-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/player/subtitle-controls.avif" width="2400" height="1500" alt="字幕显示与批注" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/subtitle-controls.avif?v=ab477c71"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/subtitle-controls-phone.avif?v=fd5d2346" width="1200" height="1200"><img src="screenshots/zh-hans/player/subtitle-controls.avif?v=ab477c71" width="2880" height="1800" alt="字幕显示与批注" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">可调字幕字号、开关双语显示、调换原文与译文顺序、显示或隐藏时间码。可以高亮字幕，加粗、斜体、加下划线或删除线，也可写备注。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-media-tracks" aria-labelledby="feature-player-media-tracks-title" tabindex="-1">
               <h4 id="feature-player-media-tracks-title">媒体格式与音轨</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/media-tracks.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/media-tracks-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/player/media-tracks.avif" width="2400" height="1500" alt="媒体格式与音轨" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/player/media-tracks.avif?v=3f4075ba"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/player/media-tracks-phone.avif?v=6f677896" width="1200" height="1200"><img src="screenshots/zh-hans/player/media-tracks.avif?v=3f4075ba" width="2880" height="1800" alt="媒体格式与音轨" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">播放本地视频或音频，加载外挂音轨，按样式显示 ASS/SSA 字幕。MKV、WebM 等格式可在 Mac 上转换后播放。</p>
               </div>
@@ -290,35 +318,35 @@
             <div class="feature-details">
             <article class="feature-detail" id="feature-shadowing-waveforms" aria-labelledby="feature-shadowing-waveforms-title" tabindex="-1">
               <h4 id="feature-shadowing-waveforms-title">逐句录音与对照</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/shadowing/waveforms.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/shadowing/waveforms-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/shadowing/waveforms.avif" width="2400" height="1500" alt="逐句录音与对照" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/shadowing/waveforms.avif?v=49b635e0"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/shadowing/waveforms-phone.avif?v=715f3583" width="1200" height="1200"><img src="screenshots/zh-hans/shadowing/waveforms.avif?v=49b635e0" width="2880" height="1800" alt="逐句录音与对照" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">按字幕逐句录音，与原声对照回放。可切换波形样式，点击原声或录音波形的任意位置，从那里开始播放。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-practice-grid" aria-labelledby="feature-shadowing-practice-grid-title" tabindex="-1">
               <h4 id="feature-shadowing-practice-grid-title">格子预览与跳转</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/shadowing/practice-grid.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/shadowing/practice-grid-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/shadowing/practice-grid.avif" width="2400" height="1500" alt="格子预览与跳转" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/shadowing/practice-grid.avif?v=aae8e8a2"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/shadowing/practice-grid-phone.avif?v=4d42e502" width="1200" height="1200"><img src="screenshots/zh-hans/shadowing/practice-grid.avif?v=aae8e8a2" width="2880" height="1800" alt="格子预览与跳转" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">鼠标移到格子上可预览字幕。开启相应设置后，双击格子可在播放器中播放该句，长按可添加高亮标记。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-sync-highlights" aria-labelledby="feature-shadowing-sync-highlights-title" tabindex="-1">
               <h4 id="feature-shadowing-sync-highlights-title">高亮与笔记同步</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/shadowing/sync-highlights.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/shadowing/sync-highlights-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/shadowing/sync-highlights.avif" width="2400" height="1500" alt="高亮与笔记同步" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/shadowing/sync-highlights.avif?v=bd6e1c9d"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/shadowing/sync-highlights-phone.avif?v=e0ca87bd" width="1200" height="1200"><img src="screenshots/zh-hans/shadowing/sync-highlights.avif?v=bd6e1c9d" width="2880" height="1800" alt="高亮与笔记同步" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">跟读格子的高亮可与播放器字幕列表同步。高亮的句子也会汇入对应视频笔记的「重点句」。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-merged-practice" aria-labelledby="feature-shadowing-merged-practice-title" tabindex="-1">
               <h4 id="feature-shadowing-merged-practice-title">合并跟读与全文朗读</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/shadowing/merged-practice.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/shadowing/merged-practice-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/shadowing/merged-practice.avif" width="2400" height="1500" alt="合并跟读与全文朗读" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/shadowing/merged-practice.avif?v=d7acec87"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/shadowing/merged-practice-phone.avif?v=a6a9a6de" width="1200" height="1200"><img src="screenshots/zh-hans/shadowing/merged-practice.avif?v=d7acec87" width="2880" height="1800" alt="合并跟读与全文朗读" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">可将选中的句子或全部字幕合并，一口气录制跟读。AI 文字反馈支持全文朗读，也可以点一句，从该句开始听。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-feedback" aria-labelledby="feature-shadowing-feedback-title" tabindex="-1">
               <h4 id="feature-shadowing-feedback-title">评分、评级与 AI 反馈</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/shadowing/feedback.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/shadowing/feedback-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/shadowing/feedback.avif" width="2400" height="1500" alt="评分、评级与 AI 反馈" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/shadowing/feedback.avif?v=dbf04a62"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/shadowing/feedback-phone.avif?v=a66876d6" width="1200" height="1200"><img src="screenshots/zh-hans/shadowing/feedback.avif?v=dbf04a62" width="2880" height="1800" alt="评分、评级与 AI 反馈" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">接入语音服务后，可查看准确性、流利性等发音评分和等级。配置 AI 服务后，可查看单句反馈或全文总评。</p>
               </div>
@@ -349,28 +377,28 @@
             <div class="feature-details">
             <article class="feature-detail" id="feature-notes-local-files" aria-labelledby="feature-notes-local-files-title" tabindex="-1">
               <h4 id="feature-notes-local-files-title">本地 Markdown 文件</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/notes/local-files.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/notes/local-files-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/notes/local-files.avif" width="2400" height="1500" alt="本地 Markdown 文件" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/notes/local-files.avif?v=f76d977c"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/notes/local-files-phone.avif?v=8616466a" width="1200" height="1200"><img src="screenshots/zh-hans/notes/local-files.avif?v=f76d977c" width="2880" height="1800" alt="本地 Markdown 文件" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">笔记以普通 .md 文件保存在你选择的文件夹，其他 Markdown 编辑器也能打开。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-blocks-media" aria-labelledby="feature-notes-blocks-media-title" tabindex="-1">
               <h4 id="feature-notes-blocks-media-title">丰富的排版与媒体块</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/notes/blocks-media.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/notes/blocks-media-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/notes/blocks-media.avif" width="2400" height="1500" alt="丰富的排版与媒体块" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/notes/blocks-media.avif?v=a2b7428b"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/notes/blocks-media-phone.avif?v=32d4b7d5" width="1200" height="1200"><img src="screenshots/zh-hans/notes/blocks-media.avif?v=a2b7428b" width="2880" height="1800" alt="丰富的排版与媒体块" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">支持标题、待办列表、表格、公式、图表与提示块。在笔记里嵌入图片、音频、视频和书签。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-organization" aria-labelledby="feature-notes-organization-title" tabindex="-1">
               <h4 id="feature-notes-organization-title">链接与整理</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/notes/organization.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/notes/organization-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/notes/organization.avif" width="2400" height="1500" alt="链接与整理" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/notes/organization.avif?v=48fe2fe7"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/notes/organization-phone.avif?v=d6b4def0" width="1200" height="1200"><img src="screenshots/zh-hans/notes/organization.avif?v=48fe2fe7" width="2880" height="1800" alt="链接与整理" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">可以链接到笔记或指定块，查看反向链接，用同步块复用内容，并按文件夹、标签或大纲整理和查找。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-media-notes" aria-labelledby="feature-notes-media-notes-title" tabindex="-1">
               <h4 id="feature-notes-media-notes-title">视频笔记与时间码</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/notes/media-notes.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/notes/media-notes-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/notes/media-notes.avif" width="2400" height="1500" alt="视频笔记与时间码" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/notes/media-notes.avif?v=1f5552f3"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/notes/media-notes-phone.avif?v=05824891" width="1200" height="1200"><img src="screenshots/zh-hans/notes/media-notes.avif?v=1f5552f3" width="2880" height="1800" alt="视频笔记与时间码" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">在视频笔记里汇集标记过的字幕，点一下保存的时间码就能回到播放器里的对应位置。</p>
               </div>
@@ -395,36 +423,120 @@
             <nav class="chapter-nav" aria-labelledby="title-flashcards">
               <a href="#feature-flashcards-card-types"><span class="nav-title">卡片类型</span><span class="nav-description" aria-hidden="true"><span>从笔记和摘录的句子制卡，支持正反面卡、填空卡、表格卡和图片遮挡。</span></span></a>
               <a href="#feature-flashcards-spaced-repetition"><span class="nav-title">间隔复习</span><span class="nav-description" aria-hidden="true"><span>FSRS-7 根据练习评级安排复习。可复习到期卡片，并查看每张卡的练习历史。</span></span></a>
-              <a href="#feature-flashcards-progress"><span class="nav-title">分类与进度</span><span class="nav-description" aria-hidden="true"><span>按笔记或标签浏览卡片，设置每日目标，在桌面小组件查看练习情况和连续练习天数。</span></span></a>
-              <a href="#feature-flashcards-anki"><span class="nav-title">与 Anki 交换卡片</span><span class="nav-description" aria-hidden="true"><span>支持导入和导出 Anki 包及兼容的文本格式。</span></span></a>
+              <a href="#feature-flashcards-cover-answers"><span class="nav-title">在笔记里自测</span><span class="nav-description" aria-hidden="true"><span>点一下笔记右上角的眼睛，就会遮住所有闪卡的答案。想看哪个就点哪个，不用进入练习也能自测。</span></span></a>
+              <a href="#feature-flashcards-progress"><span class="nav-title">目标与进度</span><span class="nav-description" aria-hidden="true"><span>设置每日目标，查看复习记录、最近七天的表现和预计复习量。桌面小组件会显示连续完成目标的天数。</span></span></a>
+              <a href="#feature-flashcards-card-data"><span class="nav-title">闪卡数据</span><span class="nav-description" aria-hidden="true"><span>在一张表格里查看所有卡片的记忆阶段、难度、稳定度和练习历史。筛选后，可以直接练习列出来的卡片。</span></span></a>
+              <a href="#feature-flashcards-import-export"><span class="nav-title">导入与导出</span><span class="nav-description" aria-hidden="true"><span>可以从 Anki 和 RemNote 导入卡片和复习记录，也可以导入 Notion 页面和 Markdown 文件。闪卡可以导出为 APKG、CSV 或 TSV。</span></span></a>
             </nav>
             <div class="feature-details">
             <article class="feature-detail" id="feature-flashcards-card-types" aria-labelledby="feature-flashcards-card-types-title" tabindex="-1">
               <h4 id="feature-flashcards-card-types-title">卡片类型</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/flashcards/card-types.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/flashcards/card-types-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/flashcards/card-types.avif" width="2400" height="1500" alt="卡片类型" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/flashcards/card-types.avif?v=21411d2b"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/flashcards/card-types-phone.avif?v=678521c7" width="1200" height="1200"><img src="screenshots/zh-hans/flashcards/card-types.avif?v=21411d2b" width="2880" height="1800" alt="卡片类型" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">从笔记和摘录的句子制卡，支持正反面卡、填空卡、表格卡和图片遮挡。</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-flashcards-spaced-repetition" aria-labelledby="feature-flashcards-spaced-repetition-title" tabindex="-1">
               <h4 id="feature-flashcards-spaced-repetition-title">间隔复习</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/flashcards/spaced-repetition.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/flashcards/spaced-repetition-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/flashcards/spaced-repetition.avif" width="2400" height="1500" alt="间隔复习" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/flashcards/spaced-repetition.avif?v=8b1a926a"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/flashcards/spaced-repetition-phone.avif?v=83262a2d" width="1200" height="1200"><img src="screenshots/zh-hans/flashcards/spaced-repetition.avif?v=8b1a926a" width="2880" height="1800" alt="间隔复习" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">FSRS-7 根据练习评级安排复习。可复习到期卡片，并查看每张卡的练习历史。</p>
               </div>
             </article>
-            <article class="feature-detail" id="feature-flashcards-progress" aria-labelledby="feature-flashcards-progress-title" tabindex="-1">
-              <h4 id="feature-flashcards-progress-title">分类与进度</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/flashcards/progress.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/flashcards/progress-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/flashcards/progress.avif" width="2400" height="1500" alt="分类与进度" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+            <article class="feature-detail" id="feature-flashcards-cover-answers" aria-labelledby="feature-flashcards-cover-answers-title" tabindex="-1">
+              <h4 id="feature-flashcards-cover-answers-title">在笔记里自测</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/flashcards/cover-answers.avif?v=91cd2b0a"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/flashcards/cover-answers-phone.avif?v=b371fc91" width="1200" height="1200"><img src="screenshots/zh-hans/flashcards/cover-answers.avif?v=91cd2b0a" width="2880" height="1800" alt="在笔记里自测" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
-                <p class="detail-description">按笔记或标签浏览卡片，设置每日目标，在桌面小组件查看练习情况和连续练习天数。</p>
+                <p class="detail-description">点一下笔记右上角的眼睛，就会遮住所有闪卡的答案。想看哪个就点哪个，不用进入练习也能自测。</p>
               </div>
             </article>
-            <article class="feature-detail" id="feature-flashcards-anki" aria-labelledby="feature-flashcards-anki-title" tabindex="-1">
-              <h4 id="feature-flashcards-anki-title">与 Anki 交换卡片</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/flashcards/anki.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/flashcards/anki-phone.avif" width="960" height="960"><img src="screenshots/zh-hans/flashcards/anki.avif" width="2400" height="1500" alt="与 Anki 交换卡片" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+            <article class="feature-detail" id="feature-flashcards-progress" aria-labelledby="feature-flashcards-progress-title" tabindex="-1">
+              <h4 id="feature-flashcards-progress-title">目标与进度</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/flashcards/progress.avif?v=6207bbe3"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/flashcards/progress-phone.avif?v=ebdcdad6" width="1200" height="1200"><img src="screenshots/zh-hans/flashcards/progress.avif?v=6207bbe3" width="2880" height="1800" alt="目标与进度" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
-                <p class="detail-description">支持导入和导出 Anki 包及兼容的文本格式。</p>
+                <p class="detail-description">设置每日目标，查看复习记录、最近七天的表现和预计复习量。桌面小组件会显示连续完成目标的天数。</p>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-flashcards-card-data" aria-labelledby="feature-flashcards-card-data-title" tabindex="-1">
+              <h4 id="feature-flashcards-card-data-title">闪卡数据</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/flashcards/card-data.avif?v=aee02db9"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/flashcards/card-data-phone.avif?v=b169b27b" width="1200" height="1200"><img src="screenshots/zh-hans/flashcards/card-data.avif?v=aee02db9" width="2880" height="1800" alt="闪卡数据" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">在一张表格里查看所有卡片的记忆阶段、难度、稳定度和练习历史。筛选后，可以直接练习列出来的卡片。</p>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-flashcards-import-export" aria-labelledby="feature-flashcards-import-export-title" tabindex="-1">
+              <h4 id="feature-flashcards-import-export-title">导入与导出</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/flashcards/import-export.avif?v=947d2e27"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/flashcards/import-export-phone.avif?v=6612eb5c" width="1200" height="1200"><img src="screenshots/zh-hans/flashcards/import-export.avif?v=947d2e27" width="2880" height="1800" alt="导入与导出" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">可以从 Anki 和 RemNote 导入卡片和复习记录，也可以导入 Notion 页面和 Markdown 文件。闪卡可以导出为 APKG、CSV 或 TSV。</p>
+              </div>
+            </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-chapter wrap" id="feature-assist" data-feature="assist" aria-labelledby="title-assist">
+        <header class="chapter-heading">
+          <div class="chapter-copy">
+            <div>
+              <p class="chapter-step">随处可用</p>
+              <h3 id="title-assist"><span class="chapter-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-assist"></use></svg></span><span>翻译、朗读与 AI</span></h3>
+            </div>
+            <p class="chapter-intro">看到哪里，就用到哪里。Apple 翻译可以离线使用，云端服务使用你自己的 API 密钥。</p>
+          </div>
+        </header>
+        <div class="chapter-track">
+          <div class="chapter-body">
+            <nav class="chapter-nav" aria-labelledby="title-assist">
+              <a href="#feature-assist-translate"><span class="nav-title">全局翻译面板</span><span class="nav-description" aria-hidden="true"><span>选中文字就能翻译，不同引擎的译文还能放在一起比较。在其他 App 里，选中文字后连按两次 ⌘C 就能翻译，也可以用快捷键翻译剪贴板或截图。还支持边说边译。<span class="places"><b>可以在这些地方使用：</b><span>笔记</span><span>网页</span><span>PDF</span><span>AI 对话</span><span>其他 App</span></span></span></span></a>
+              <a href="#feature-assist-bilingual"><span class="nav-title">网页与 PDF 对照翻译</span><span class="nav-description" aria-hidden="true"><span>网页的每段原文下方都会显示译文。PDF 左边是原文，右边是译文，排版位置保持一致。扫描的页面先识别文字，再翻译。<span class="places"><b>可以在这些地方使用：</b><span>网页</span><span>PDF</span></span></span></span></a>
+              <a href="#feature-assist-read-aloud"><span class="nav-title">朗读</span><span class="nav-description" aria-hidden="true"><span>每种语言都可以选喜欢的音色。在网页阅读模式里，点哪一句，就从哪一句开始读，读到的句子会高亮。练习闪卡时，也能听发音。<span class="places"><b>可以在这些地方使用：</b><span>笔记</span><span>网页</span><span>PDF</span><span>AI 对话</span><span>闪卡练习</span></span></span></span></a>
+              <a href="#feature-assist-chat"><span class="nav-title">AI 对话</span><span class="nav-description" aria-hidden="true"><span>可以针对正在看的笔记、网页、PDF 或闪卡提问。在笔记和 PDF 里，也能选中一句话直接问。支持联网搜索，还可以添加图片和文档。<span class="places"><b>可以在这些地方使用：</b><span>笔记</span><span>网页</span><span>PDF</span><span>闪卡练习</span></span></span></span></a>
+              <a href="#feature-assist-tutor"><span class="nav-title">AI 导师</span><span class="nav-description" aria-hidden="true"><span>选好页码或章节，AI 会拆分知识点来讲解，再出选择、填空、改错、排序和配对题。学完后，可以把讲解、错题卡和总结写进学习笔记。<span class="places"><b>可以在这些地方使用：</b><span>PDF</span></span></span></span></a>
+              <a href="#feature-assist-speaking"><span class="nav-title">口语与语法</span><span class="nav-description" aria-hidden="true"><span>像打电话一样和 AI 练口语，对话内容会保存成文字。也可以用听写输入，或在翻译面板里检查语法。<span class="places"><b>可以在这些地方使用：</b><span>AI 对话</span><span>翻译面板</span></span></span></span></a>
+            </nav>
+            <div class="feature-details">
+            <article class="feature-detail" id="feature-assist-translate" aria-labelledby="feature-assist-translate-title" tabindex="-1">
+              <h4 id="feature-assist-translate-title">全局翻译面板</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/assist/translate.avif?v=11fd97f0"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/assist/translate-phone.avif?v=27ebd7bf" width="1200" height="1200"><img src="screenshots/zh-hans/assist/translate.avif?v=11fd97f0" width="2880" height="1800" alt="全局翻译面板" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">选中文字就能翻译，不同引擎的译文还能放在一起比较。在其他 App 里，选中文字后连按两次 ⌘C 就能翻译，也可以用快捷键翻译剪贴板或截图。还支持边说边译。</p><span class="places"><b>可以在这些地方使用：</b><span>笔记</span><span>网页</span><span>PDF</span><span>AI 对话</span><span>其他 App</span></span>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-assist-bilingual" aria-labelledby="feature-assist-bilingual-title" tabindex="-1">
+              <h4 id="feature-assist-bilingual-title">网页与 PDF 对照翻译</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/assist/bilingual.avif?v=676e6336"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/assist/bilingual-phone.avif?v=5b0fe446" width="1200" height="1200"><img src="screenshots/zh-hans/assist/bilingual.avif?v=676e6336" width="2880" height="1800" alt="网页与 PDF 对照翻译" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">网页的每段原文下方都会显示译文。PDF 左边是原文，右边是译文，排版位置保持一致。扫描的页面先识别文字，再翻译。</p><span class="places"><b>可以在这些地方使用：</b><span>网页</span><span>PDF</span></span>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-assist-read-aloud" aria-labelledby="feature-assist-read-aloud-title" tabindex="-1">
+              <h4 id="feature-assist-read-aloud-title">朗读</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/assist/read-aloud.avif?v=ca4698e3"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/assist/read-aloud-phone.avif?v=560437fd" width="1200" height="1200"><img src="screenshots/zh-hans/assist/read-aloud.avif?v=ca4698e3" width="2880" height="1800" alt="朗读" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">每种语言都可以选喜欢的音色。在网页阅读模式里，点哪一句，就从哪一句开始读，读到的句子会高亮。练习闪卡时，也能听发音。</p><span class="places"><b>可以在这些地方使用：</b><span>笔记</span><span>网页</span><span>PDF</span><span>AI 对话</span><span>闪卡练习</span></span>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-assist-chat" aria-labelledby="feature-assist-chat-title" tabindex="-1">
+              <h4 id="feature-assist-chat-title">AI 对话</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/assist/chat.avif?v=3e75daed"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/assist/chat-phone.avif?v=b15cc400" width="1200" height="1200"><img src="screenshots/zh-hans/assist/chat.avif?v=3e75daed" width="2880" height="1800" alt="AI 对话" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">可以针对正在看的笔记、网页、PDF 或闪卡提问。在笔记和 PDF 里，也能选中一句话直接问。支持联网搜索，还可以添加图片和文档。</p><span class="places"><b>可以在这些地方使用：</b><span>笔记</span><span>网页</span><span>PDF</span><span>闪卡练习</span></span>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-assist-tutor" aria-labelledby="feature-assist-tutor-title" tabindex="-1">
+              <h4 id="feature-assist-tutor-title">AI 导师</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/assist/tutor.avif?v=78345850"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/assist/tutor-phone.avif?v=e673eaff" width="1200" height="1200"><img src="screenshots/zh-hans/assist/tutor.avif?v=78345850" width="2880" height="1800" alt="AI 导师" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">选好页码或章节，AI 会拆分知识点来讲解，再出选择、填空、改错、排序和配对题。学完后，可以把讲解、错题卡和总结写进学习笔记。</p><span class="places"><b>可以在这些地方使用：</b><span>PDF</span></span>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-assist-speaking" aria-labelledby="feature-assist-speaking-title" tabindex="-1">
+              <h4 id="feature-assist-speaking-title">口语与语法</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/assist/speaking.avif?v=8eac676e"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/assist/speaking-phone.avif?v=15e90c1a" width="1200" height="1200"><img src="screenshots/zh-hans/assist/speaking.avif?v=8eac676e" width="2880" height="1800" alt="口语与语法" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">像打电话一样和 AI 练口语，对话内容会保存成文字。也可以用听写输入，或在翻译面板里检查语法。</p><span class="places"><b>可以在这些地方使用：</b><span>AI 对话</span><span>翻译面板</span></span>
               </div>
             </article>
             </div>
@@ -434,39 +546,61 @@
     </section>
 
     <section class="more wrap" aria-labelledby="more-title">
-      <p class="eyebrow">更多学习材料</p>
+      <p class="eyebrow">更多功能</p>
       <h2 id="more-title">不止视频</h2>
-      <p class="section-intro">PDF、网页和 AI 对话也都在同一个工作区里。</p>
-      <div class="more-grid" style="--columns: 3">
+      <p class="section-intro">PDF、网页、笔记和标签，都在同一个工作区里。</p>
+      <div class="more-grid">
         <article class="more-card" id="feature-pdf" data-feature="pdf" aria-labelledby="title-pdf">
-          <div class="demo stage more-art is-full"><a class="image-demo" href="screenshots/zh-hans/pdf/cover.avif"><img src="screenshots/zh-hans/pdf/cover.avif" width="1280" height="800" alt="PDF 阅读器" loading="lazy" decoding="async" style="--image-width: 853px"><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
-          <h3 id="title-pdf"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg></span>PDF 阅读器</h3>
-          <p class="more-intro">边读边批注、翻译，遇到值得记的段落，当场做成闪卡。</p>
-          <ul class="more-items">
-            <li id="feature-pdf-navigation"><h4>阅读与导航</h4><p>用页面缩略图、大纲和书签定位，在文档内查找内容，也可以从批注侧栏跳回做过标记的位置。</p></li>
-            <li id="feature-pdf-annotations"><h4>高亮、批注与手绘</h4><p>可高亮或给文字加下划线、添加备注，也可用形状和手绘在页面上标记。</p></li>
-            <li id="feature-pdf-ocr-translation"><h4>OCR 与翻译对照</h4><p>用 OCR 识别扫描页面中的文字。可翻译选中文本，也可以在对照模式下并排查看原文与译文。</p></li>
-            <li id="feature-pdf-make-flashcards"><h4>从 PDF 制作闪卡</h4><p>阅读时可用选中的文字或页面区域创建闪卡。</p></li>
-          </ul>
+          <div class="demo stage more-art is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/pdf/cover.avif?v=2286633b"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/pdf/cover-phone.avif?v=b4f7bb47" width="1200" height="1200"><img src="screenshots/zh-hans/pdf/cover.avif?v=2286633b" width="2640" height="1650" alt="PDF 阅读器" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+          <div class="more-copy">
+            <h3 id="title-pdf"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg></span>PDF 阅读器</h3>
+            <p class="more-intro">边读边批注，把值得记住的内容标为重点，以后再回来复习。</p>
+            <ul class="more-items">
+              <li id="feature-pdf-navigation"><h4>阅读与导航</h4><p>用页面缩略图、大纲和书签定位，也可以搜索文档，或从批注侧栏跳回做过标记的位置。</p></li>
+              <li id="feature-pdf-annotations"><h4>批注与重点</h4><p>可以高亮文字、加下划线、写备注，也能用形状和手绘标记。标为重点的内容会出现在每日回顾里。</p></li>
+              <li id="feature-pdf-ocr"><h4>扫描件文字识别</h4><p>在 Mac 上识别扫描页里的文字，然后就能选中、搜索和翻译。</p></li>
+              <li id="feature-pdf-image-occlusion"><h4>图片遮挡与遮挡练习</h4><p>框选一块页面，遮住要记的内容，做成图片遮挡卡。还可以盖住高亮和下划线，点一下再揭开。</p></li>
+            </ul>
+          </div>
         </article>
         <article class="more-card" id="feature-browser" data-feature="browser" aria-labelledby="title-browser">
-          <div class="demo stage more-art is-full"><a class="image-demo" href="screenshots/zh-hans/browser/cover.avif"><img src="screenshots/zh-hans/browser/cover.avif" width="1280" height="800" alt="内置浏览器" loading="lazy" decoding="async" style="--image-width: 853px"><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
-          <h3 id="title-browser"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-browser"></use></svg></span>内置浏览器</h3>
-          <p class="more-intro">在同一个工作区阅读网页，遇到难句就划词或翻译整页。</p>
-          <ul class="more-items">
-            <li id="feature-browser-tabs-bookmarks"><h4>标签页与书签</h4><p>在工作区标签页打开网站、给标签页分组。书签可按文件夹管理，也能把一个文件夹作为标签页组打开。</p></li>
-            <li id="feature-browser-reader-ad-blocking"><h4>阅读模式与广告拦截</h4><p>用阅读模式专注查看文章正文，也可在浏览时开启广告拦截。</p></li>
-            <li id="feature-browser-translation"><h4>网页翻译与划词翻译</h4><p>翻译网页时可保留原文对照，也可只翻译选中的一段文字。</p></li>
-          </ul>
+          <div class="demo stage more-art is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/browser/cover.avif?v=d0b912d1"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/browser/cover-phone.avif?v=45905610" width="1200" height="1200"><img src="screenshots/zh-hans/browser/cover.avif?v=d0b912d1" width="2640" height="1650" alt="内置浏览器" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+          <div class="more-copy">
+            <h3 id="title-browser"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-browser"></use></svg></span>内置浏览器</h3>
+            <p class="more-intro">在同一个工作区里看网页，遇到生词和难句，随时翻译或提问。</p>
+            <ul class="more-items">
+              <li id="feature-browser-tabs-bookmarks"><h4>标签页与书签</h4><p>在工作区标签页打开网站、给标签页分组。书签可按文件夹管理，也能把一个文件夹作为标签页组打开。</p></li>
+              <li id="feature-browser-reading-mode"><h4>阅读模式</h4><p>只显示文章正文，还可以调整字体、字号和背景颜色，逐句朗读。</p></li>
+              <li id="feature-browser-image-zoom"><h4>图片悬浮放大</h4><p>把鼠标停在图片上，就能看到大图，不用打开新页面。</p></li>
+              <li id="feature-browser-ad-blocking"><h4>广告拦截</h4><p>浏览时拦截网页广告，可以在地址栏旁边随时开关。</p></li>
+            </ul>
+          </div>
         </article>
-        <article class="more-card" id="feature-ai" data-feature="ai" aria-labelledby="title-ai">
-          <div class="demo stage more-art is-full"><a class="image-demo" href="screenshots/zh-hans/ai/cover.avif"><img src="screenshots/zh-hans/ai/cover.avif" width="1280" height="800" alt="AI 与语言练习" loading="lazy" decoding="async" style="--image-width: 853px"><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
-          <h3 id="title-ai"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-ai"></use></svg></span>AI 与语言练习</h3>
-          <p class="more-intro">围绕手头的材料提问、检查语法，也可以开口练一段。</p>
-          <ul class="more-items">
-            <li id="feature-ai-material-chat"><h4>围绕材料提问</h4><p>接入自己的 AI 服务，就能围绕笔记和 PDF 提问。</p></li>
-            <li id="feature-ai-grammar-speaking"><h4>语法与口语</h4><p>可检查语法、听写、用 AI 语音对话练口语，也能朗读文本。云端功能使用你自己配置的服务。</p></li>
-          </ul>
+        <article class="more-card" id="feature-library" data-feature="library" aria-labelledby="title-library">
+          <div class="demo stage more-art is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/library/cover.avif?v=ac5e66a3"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/library/cover-phone.avif?v=7f8fc2bd" width="1200" height="1200"><img src="screenshots/zh-hans/library/cover.avif?v=ac5e66a3" width="2640" height="1650" alt="笔记管理" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+          <div class="more-copy">
+            <h3 id="title-library"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-library"></use></svg></span>笔记管理</h3>
+            <p class="more-intro">换个方式看笔记，更容易找到接下来要学什么。</p>
+            <ul class="more-items">
+              <li id="feature-library-list-table"><h4>列表与表格</h4><p>在列表里按文件夹浏览，或用表格一起查看状态、回顾日期和闪卡数量。</p></li>
+              <li id="feature-library-board"><h4>看板</h4><p>笔记按状态分列，把卡片拖到另一列，就能修改状态。</p></li>
+              <li id="feature-library-calendar"><h4>日历</h4><p>笔记按回顾日期排在月历上，拖到另一天就能改日期。想收到提醒，就再加上时间。</p></li>
+              <li id="feature-library-properties"><h4>文档属性</h4><p>除了状态和回顾日期，还可以添加自己的选项和复选框。</p></li>
+            </ul>
+          </div>
+        </article>
+        <article class="more-card" id="feature-tags" data-feature="tags" aria-labelledby="title-tags">
+          <div class="demo stage more-art is-full has-phone"><a class="image-demo" href="screenshots/zh-hans/tags/cover.avif?v=7ed6936b"><picture><source media="(max-width: 40rem)" srcset="screenshots/zh-hans/tags/cover-phone.avif?v=1c8aedb0" width="1200" height="1200"><img src="screenshots/zh-hans/tags/cover.avif?v=7ed6936b" width="2640" height="1650" alt="标签管理" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+          <div class="more-copy">
+            <h3 id="title-tags"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-tags"></use></svg></span>标签管理</h3>
+            <p class="more-intro">不同笔记里的相关内容，都可以按标签汇总在一起。</p>
+            <ul class="more-items">
+              <li id="feature-tags-hierarchy"><h4>分层整理</h4><p>标签可以分层级、换颜色，拖动就能调整位置。</p></li>
+              <li id="feature-tags-paragraphs"><h4>标记段落和闪卡</h4><p>段落和闪卡都能加标签，而且可以加好几个。</p></li>
+              <li id="feature-tags-collection"><h4>集中查看</h4><p>打开标签，就能看到所有相关段落，也能在旁边打开原文修改。</p></li>
+              <li id="feature-tags-practice"><h4>按标签练习</h4><p>直接练习这个标签下到期的闪卡，集中复习一个主题。</p></li>
+            </ul>
+          </div>
         </article>
       </div>
     </section>
@@ -505,7 +639,7 @@
     </section>
 
     <section class="closing wrap" aria-labelledby="closing-title">
-      <div class="glow-icon closing-icon" aria-hidden="true"><img class="glow" src="icon.png" alt=""><img src="icon.png" width="128" height="128" alt=""></div>
+      <div class="glow-icon closing-icon" aria-hidden="true"><img class="glow" src="icon.png?v=be8d25d3" alt=""><img src="icon.png?v=be8d25d3" width="128" height="128" alt=""></div>
       <h2 id="closing-title">从一段熟悉的视频开始</h2>
       <p class="section-intro">选一段熟悉的视频或音频。入门指南会带你打开素材、添加字幕，并存下第一个想记住的表达。</p>
       <div class="actions">
@@ -517,7 +651,7 @@
 
   <footer class="site-footer">
     <div class="site-footer-inner wrap">
-      <a class="brand" href="zh-hans.html" aria-label="拾语者首页"><img src="icon.png" width="24" height="24" alt=""><span>LingoGather</span></a>
+      <a class="brand" href="zh-hans.html" aria-label="拾语者首页"><img src="icon.png?v=be8d25d3" width="24" height="24" alt=""><span>LingoGather</span></a>
       <nav aria-label="页脚">
         <a href="support.html#zh-hans">支持</a>
         <a href="privacy.html#zh-hans">隐私政策</a>

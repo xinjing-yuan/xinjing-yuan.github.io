@@ -17,12 +17,13 @@
   <meta property="og:title" content="LingoGather for Mac — Learn languages with videos, notes and flashcards">
   <meta property="og:description" content="Study the videos, audio and texts you love on your Mac. Use dual subtitles, record shadowing practice, collect Markdown notes and review with spaced repetition.">
   <meta property="og:url" content="https://xinjing.app/lingogather/">
-  <meta property="og:image" content="https://xinjing.app/lingogather/screenshots/en/social.jpg">
+  <meta property="og:image" content="https://xinjing.app/lingogather/screenshots/en/social.jpg?v=b66cb577">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="home.css">
-  <script src="feature-navigation.js" defer></script>
-  <script src="image-viewer.js" defer></script>
+  <link rel="icon" href="icon.png?v=be8d25d3">
+  <link rel="stylesheet" href="base.css?v=25b809b0">
+  <link rel="stylesheet" href="home.css?v=150596f7">
+  <script src="feature-navigation.js?v=8b88a2ad" defer></script>
+  <script src="image-viewer.js?v=f134c2e2" defer></script>
 </head>
 <body>
   <!--
@@ -39,7 +40,9 @@
     <symbol id="icon-flashcards" viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
     <symbol id="icon-pdf" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
     <symbol id="icon-browser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
-    <symbol id="icon-ai" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></symbol>
+    <symbol id="icon-assist" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="icon-library" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></symbol>
+    <symbol id="icon-tags" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
     <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
     <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
@@ -54,7 +57,7 @@
   <header class="site-header">
     <div class="site-header-inner wrap">
       <a class="brand" href="index.html" aria-label="LingoGather home">
-        <img src="icon.png" width="30" height="30" alt="">
+        <img src="icon.png?v=be8d25d3" width="30" height="30" alt="">
         <span>LingoGather</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -96,32 +99,57 @@
               <ul>
                 <li><a href="#feature-flashcards-card-types">Card types</a></li>
                 <li><a href="#feature-flashcards-spaced-repetition">Spaced repetition</a></li>
-                <li><a href="#feature-flashcards-progress">Organization and progress</a></li>
-                <li><a href="#feature-flashcards-anki">Anki exchange</a></li>
+                <li><a href="#feature-flashcards-cover-answers">Test yourself in a note</a></li>
+                <li><a href="#feature-flashcards-progress">Goals and progress</a></li>
+                <li><a href="#feature-flashcards-card-data">Flashcard data</a></li>
+                <li><a href="#feature-flashcards-import-export">Import and export</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="assist">
+              <a class="feature-menu-title" href="#feature-assist"><svg class="feature-icon" aria-hidden="true"><use href="#icon-assist"></use></svg>Translate, listen &amp; ask AI</a>
+              <ul>
+                <li><a href="#feature-assist-translate">Translate anywhere</a></li>
+                <li><a href="#feature-assist-bilingual">Bilingual pages</a></li>
+                <li><a href="#feature-assist-read-aloud">Read aloud</a></li>
+                <li><a href="#feature-assist-chat">AI chat</a></li>
+                <li><a href="#feature-assist-tutor">AI tutor</a></li>
+                <li><a href="#feature-assist-speaking">Speaking and grammar</a></li>
               </ul>
             </div>
             <div class="feature-menu-group" data-feature="pdf">
               <a class="feature-menu-title" href="#feature-pdf"><svg class="feature-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg>PDF reader</a>
               <ul>
                 <li><a href="#feature-pdf-navigation">Find your place</a></li>
-                <li><a href="#feature-pdf-annotations">Annotate and draw</a></li>
-                <li><a href="#feature-pdf-ocr-translation">OCR and translation</a></li>
-                <li><a href="#feature-pdf-make-flashcards">Flashcards from PDFs</a></li>
+                <li><a href="#feature-pdf-annotations">Annotations and key highlights</a></li>
+                <li><a href="#feature-pdf-ocr">Text recognition</a></li>
+                <li><a href="#feature-pdf-image-occlusion">Image occlusion and cover practice</a></li>
               </ul>
             </div>
             <div class="feature-menu-group" data-feature="browser">
               <a class="feature-menu-title" href="#feature-browser"><svg class="feature-icon" aria-hidden="true"><use href="#icon-browser"></use></svg>Built-in browser</a>
               <ul>
                 <li><a href="#feature-browser-tabs-bookmarks">Tabs and bookmarks</a></li>
-                <li><a href="#feature-browser-reader-ad-blocking">Reader mode and ad blocking</a></li>
-                <li><a href="#feature-browser-translation">Page and selection translation</a></li>
+                <li><a href="#feature-browser-reading-mode">Reading mode</a></li>
+                <li><a href="#feature-browser-image-zoom">Image hover zoom</a></li>
+                <li><a href="#feature-browser-ad-blocking">Ad blocking</a></li>
               </ul>
             </div>
-            <div class="feature-menu-group" data-feature="ai">
-              <a class="feature-menu-title" href="#feature-ai"><svg class="feature-icon" aria-hidden="true"><use href="#icon-ai"></use></svg>AI &amp; language practice</a>
+            <div class="feature-menu-group" data-feature="library">
+              <a class="feature-menu-title" href="#feature-library"><svg class="feature-icon" aria-hidden="true"><use href="#icon-library"></use></svg>Note management</a>
               <ul>
-                <li><a href="#feature-ai-material-chat">Chat with learning material</a></li>
-                <li><a href="#feature-ai-grammar-speaking">Grammar and speaking</a></li>
+                <li><a href="#feature-library-list-table">List and table</a></li>
+                <li><a href="#feature-library-board">Board</a></li>
+                <li><a href="#feature-library-calendar">Calendar</a></li>
+                <li><a href="#feature-library-properties">Note properties</a></li>
+              </ul>
+            </div>
+            <div class="feature-menu-group" data-feature="tags">
+              <a class="feature-menu-title" href="#feature-tags"><svg class="feature-icon" aria-hidden="true"><use href="#icon-tags"></use></svg>Tag management</a>
+              <ul>
+                <li><a href="#feature-tags-hierarchy">Nested tags</a></li>
+                <li><a href="#feature-tags-paragraphs">Tag paragraphs and cards</a></li>
+                <li><a href="#feature-tags-collection">See it all together</a></li>
+                <li><a href="#feature-tags-practice">Practice by tag</a></li>
               </ul>
             </div>
           </div>
@@ -153,7 +181,7 @@
       </div>
       <div class="hero-stage wrap">
         <div class="hero-glow" aria-hidden="true"></div>
-        <div class="demo hero-demo"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/hero-phone.avif" width="1440" height="1680"><img src="screenshots/en/hero.avif" width="2880" height="1800" alt="LingoGather for Mac — Learn languages with videos, notes and flashcards" fetchpriority="high" decoding="async" style="--image-width: 1920px"></picture></div>
+        <div class="demo hero-demo"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/hero-phone.avif?v=73f9730d" width="1440" height="1680"><img src="screenshots/en/hero.avif?v=47ef5153" width="3360" height="2100" alt="LingoGather for Mac — Learn languages with videos, notes and flashcards" fetchpriority="high" decoding="async" style="--image-width: 2240px"></picture></div>
       </div>
 
     </section>
@@ -213,9 +241,9 @@
         <div class="chapter-track">
           <div class="chapter-body">
             <nav class="chapter-nav" aria-labelledby="title-player">
-              <a href="#feature-player-looping"><span class="nav-title">Looping and pacing</span><span class="nav-description" aria-hidden="true"><span>Loop one sentence, several selected sentences, or an A–B time range. Set repetitions per lesson and pauses between sentences. Playlists can repeat one item, repeat all, or shuffle.</span></span></a>
+              <a href="#feature-player-looping"><span class="nav-title">Looping and pacing</span><span class="nav-description" aria-hidden="true"><span>Loop one sentence, several selected sentences, or an A–B range. In the Loop menu, set the pause between sentences and how many times each sentence or lesson repeats. You can also loop the playlist or shuffle it.</span></span></a>
               <a href="#feature-player-views"><span class="nav-title">Four playback views</span><span class="nav-description" aria-hidden="true"><span>Use the default view, hide subtitles, hide the video, or switch to mini controls.</span></span></a>
-              <a href="#feature-player-sense-groups"><span class="nav-title">Sense groups and lookup</span><span class="nav-description" aria-hidden="true"><span>Split long subtitles into sense groups and highlight them as you listen. Look up words directly in the subtitle text.</span></span></a>
+              <a href="#feature-player-sense-groups"><span class="nav-title">Sense groups and lookup</span><span class="nav-description" aria-hidden="true"><span>Split long subtitles into sense groups and follow the highlight as you listen. Turn on word lookup, then click a word to open it in Dictionary.</span></span></a>
               <a href="#feature-player-generate-translate"><span class="nav-title">Generate and translate</span><span class="nav-description" aria-hidden="true"><span>Generate subtitles with on-device speech models or Apple speech recognition on macOS 26. Translate with Apple Translation or a service you connect. Search for subtitles online or export the subtitle text.</span></span></a>
               <a href="#feature-player-subtitle-controls"><span class="nav-title">Subtitle display and notes</span><span class="nav-description" aria-hidden="true"><span>Adjust text size, show or hide the translation, swap the order of both languages, and toggle timecodes. Highlight a line, apply bold, italics, underline or strikethrough, and add a note.</span></span></a>
               <a href="#feature-player-media-tracks"><span class="nav-title">Media and tracks</span><span class="nav-description" aria-hidden="true"><span>Play local video or audio, add external audio tracks, and display styled ASS/SSA subtitles. MKV and WebM can be converted on your Mac for playback.</span></span></a>
@@ -223,42 +251,42 @@
             <div class="feature-details">
             <article class="feature-detail" id="feature-player-looping" aria-labelledby="feature-player-looping-title" tabindex="-1">
               <h4 id="feature-player-looping-title">Looping and pacing</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/looping.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/looping-phone.avif" width="960" height="960"><img src="screenshots/en/player/looping.avif" width="2400" height="1500" alt="Looping and pacing" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/looping.avif?v=344c0d8f"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/looping-phone.avif?v=910c61fb" width="1200" height="1200"><img src="screenshots/en/player/looping.avif?v=344c0d8f" width="2880" height="1800" alt="Looping and pacing" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
-                <p class="detail-description">Loop one sentence, several selected sentences, or an A–B time range. Set repetitions per lesson and pauses between sentences. Playlists can repeat one item, repeat all, or shuffle.</p>
+                <p class="detail-description">Loop one sentence, several selected sentences, or an A–B range. In the Loop menu, set the pause between sentences and how many times each sentence or lesson repeats. You can also loop the playlist or shuffle it.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-views" aria-labelledby="feature-player-views-title" tabindex="-1">
               <h4 id="feature-player-views-title">Four playback views</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/views.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/views-phone.avif" width="960" height="960"><img src="screenshots/en/player/views.avif" width="2400" height="1500" alt="Four playback views" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/views.avif?v=35d87b9a"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/views-phone.avif?v=a511e851" width="1200" height="1200"><img src="screenshots/en/player/views.avif?v=35d87b9a" width="2880" height="1800" alt="Four playback views" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Use the default view, hide subtitles, hide the video, or switch to mini controls.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-sense-groups" aria-labelledby="feature-player-sense-groups-title" tabindex="-1">
               <h4 id="feature-player-sense-groups-title">Sense groups and lookup</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/sense-groups.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/sense-groups-phone.avif" width="960" height="960"><img src="screenshots/en/player/sense-groups.avif" width="2400" height="1500" alt="Sense groups and lookup" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/sense-groups.avif?v=f16e2282"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/sense-groups-phone.avif?v=8ed2ae9b" width="1200" height="1200"><img src="screenshots/en/player/sense-groups.avif?v=f16e2282" width="2880" height="1800" alt="Sense groups and lookup" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
-                <p class="detail-description">Split long subtitles into sense groups and highlight them as you listen. Look up words directly in the subtitle text.</p>
+                <p class="detail-description">Split long subtitles into sense groups and follow the highlight as you listen. Turn on word lookup, then click a word to open it in Dictionary.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-generate-translate" aria-labelledby="feature-player-generate-translate-title" tabindex="-1">
               <h4 id="feature-player-generate-translate-title">Generate and translate</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/generate-translate.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/generate-translate-phone.avif" width="960" height="960"><img src="screenshots/en/player/generate-translate.avif" width="2400" height="1500" alt="Generate and translate" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/generate-translate.avif?v=1451cde8"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/generate-translate-phone.avif?v=38533da1" width="1200" height="1200"><img src="screenshots/en/player/generate-translate.avif?v=1451cde8" width="2880" height="1800" alt="Generate and translate" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Generate subtitles with on-device speech models or Apple speech recognition on macOS 26. Translate with Apple Translation or a service you connect. Search for subtitles online or export the subtitle text.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-subtitle-controls" aria-labelledby="feature-player-subtitle-controls-title" tabindex="-1">
               <h4 id="feature-player-subtitle-controls-title">Subtitle display and notes</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/subtitle-controls.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/subtitle-controls-phone.avif" width="960" height="960"><img src="screenshots/en/player/subtitle-controls.avif" width="2400" height="1500" alt="Subtitle display and notes" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/subtitle-controls.avif?v=607bf51c"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/subtitle-controls-phone.avif?v=821131be" width="1200" height="1200"><img src="screenshots/en/player/subtitle-controls.avif?v=607bf51c" width="2880" height="1800" alt="Subtitle display and notes" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Adjust text size, show or hide the translation, swap the order of both languages, and toggle timecodes. Highlight a line, apply bold, italics, underline or strikethrough, and add a note.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-player-media-tracks" aria-labelledby="feature-player-media-tracks-title" tabindex="-1">
               <h4 id="feature-player-media-tracks-title">Media and tracks</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/media-tracks.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/media-tracks-phone.avif" width="960" height="960"><img src="screenshots/en/player/media-tracks.avif" width="2400" height="1500" alt="Media and tracks" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/player/media-tracks.avif?v=8efff77f"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/media-tracks-phone.avif?v=e5d97b4e" width="1200" height="1200"><img src="screenshots/en/player/media-tracks.avif?v=8efff77f" width="2880" height="1800" alt="Media and tracks" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Play local video or audio, add external audio tracks, and display styled ASS/SSA subtitles. MKV and WebM can be converted on your Mac for playback.</p>
               </div>
@@ -290,35 +318,35 @@
             <div class="feature-details">
             <article class="feature-detail" id="feature-shadowing-waveforms" aria-labelledby="feature-shadowing-waveforms-title" tabindex="-1">
               <h4 id="feature-shadowing-waveforms-title">Record and compare</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/shadowing/waveforms.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/waveforms-phone.avif" width="960" height="960"><img src="screenshots/en/shadowing/waveforms.avif" width="2400" height="1500" alt="Record and compare" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/shadowing/waveforms.avif?v=aeb8865e"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/waveforms-phone.avif?v=b6d998c7" width="1200" height="1200"><img src="screenshots/en/shadowing/waveforms.avif?v=aeb8865e" width="2880" height="1800" alt="Record and compare" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Record one subtitle at a time and compare it with the original. Choose a waveform style and click anywhere on the original or recorded waveform to start playback there.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-practice-grid" aria-labelledby="feature-shadowing-practice-grid-title" tabindex="-1">
               <h4 id="feature-shadowing-practice-grid-title">Practice grid</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/shadowing/practice-grid.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/practice-grid-phone.avif" width="960" height="960"><img src="screenshots/en/shadowing/practice-grid.avif" width="2400" height="1500" alt="Practice grid" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/shadowing/practice-grid.avif?v=ee8441c4"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/practice-grid-phone.avif?v=b085924a" width="1200" height="1200"><img src="screenshots/en/shadowing/practice-grid.avif?v=ee8441c4" width="2880" height="1800" alt="Practice grid" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Hover over a grid cell to preview the subtitle. Enable double-click to play that line in the player and press and hold a cell to mark it.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-sync-highlights" aria-labelledby="feature-shadowing-sync-highlights-title" tabindex="-1">
               <h4 id="feature-shadowing-sync-highlights-title">Highlights across views</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/shadowing/sync-highlights.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/sync-highlights-phone.avif" width="960" height="960"><img src="screenshots/en/shadowing/sync-highlights.avif" width="2400" height="1500" alt="Highlights across views" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/shadowing/sync-highlights.avif?v=a875f46c"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/sync-highlights-phone.avif?v=2f1ec488" width="1200" height="1200"><img src="screenshots/en/shadowing/sync-highlights.avif?v=a875f46c" width="2880" height="1800" alt="Highlights across views" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Sync highlighted cells with the player’s subtitle list. Highlighted lines also appear among the key sentences in the video note.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-merged-practice" aria-labelledby="feature-shadowing-merged-practice-title" tabindex="-1">
               <h4 id="feature-shadowing-merged-practice-title">Merged shadowing and read-aloud</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/shadowing/merged-practice.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/merged-practice-phone.avif" width="960" height="960"><img src="screenshots/en/shadowing/merged-practice.avif" width="2400" height="1500" alt="Merged shadowing and read-aloud" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/shadowing/merged-practice.avif?v=e71b13aa"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/merged-practice-phone.avif?v=c6459755" width="1200" height="1200"><img src="screenshots/en/shadowing/merged-practice.avif?v=e71b13aa" width="2880" height="1800" alt="Merged shadowing and read-aloud" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Combine selected lines or all subtitles for one continuous shadowing recording. In AI feedback read-aloud mode, click a sentence to hear the feedback from that point.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-shadowing-feedback" aria-labelledby="feature-shadowing-feedback-title" tabindex="-1">
               <h4 id="feature-shadowing-feedback-title">Scores, grades and AI feedback</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/shadowing/feedback.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/feedback-phone.avif" width="960" height="960"><img src="screenshots/en/shadowing/feedback.avif" width="2400" height="1500" alt="Scores, grades and AI feedback" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/shadowing/feedback.avif?v=5ac2d3e7"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/feedback-phone.avif?v=cbe18d31" width="1200" height="1200"><img src="screenshots/en/shadowing/feedback.avif?v=5ac2d3e7" width="2880" height="1800" alt="Scores, grades and AI feedback" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Connect a speech service for pronunciation scores and grades, including accuracy and fluency. With a configured AI service, get feedback on a line or an overall assessment.</p>
               </div>
@@ -349,28 +377,28 @@
             <div class="feature-details">
             <article class="feature-detail" id="feature-notes-local-files" aria-labelledby="feature-notes-local-files-title" tabindex="-1">
               <h4 id="feature-notes-local-files-title">Local files</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/notes/local-files.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/local-files-phone.avif" width="960" height="960"><img src="screenshots/en/notes/local-files.avif" width="2400" height="1500" alt="Local files" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/notes/local-files.avif?v=d2d64b1a"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/local-files-phone.avif?v=6cbb0e6e" width="1200" height="1200"><img src="screenshots/en/notes/local-files.avif?v=d2d64b1a" width="2880" height="1800" alt="Local files" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Notes are stored as plain .md files in a folder you choose, so you can open them with other Markdown editors.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-blocks-media" aria-labelledby="feature-notes-blocks-media-title" tabindex="-1">
               <h4 id="feature-notes-blocks-media-title">Rich blocks and media</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/notes/blocks-media.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/blocks-media-phone.avif" width="960" height="960"><img src="screenshots/en/notes/blocks-media.avif" width="2400" height="1500" alt="Rich blocks and media" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/notes/blocks-media.avif?v=427863bc"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/blocks-media-phone.avif?v=8bd39d6f" width="1200" height="1200"><img src="screenshots/en/notes/blocks-media.avif?v=427863bc" width="2880" height="1800" alt="Rich blocks and media" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Write headings, task lists, tables, formulas, diagrams, and callouts. Embed images, audio, video, and bookmarks in a note.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-organization" aria-labelledby="feature-notes-organization-title" tabindex="-1">
               <h4 id="feature-notes-organization-title">Links and organization</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/notes/organization.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/organization-phone.avif" width="960" height="960"><img src="screenshots/en/notes/organization.avif" width="2400" height="1500" alt="Links and organization" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/notes/organization.avif?v=fa96f63a"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/organization-phone.avif?v=e6ec6c70" width="1200" height="1200"><img src="screenshots/en/notes/organization.avif?v=fa96f63a" width="2880" height="1800" alt="Links and organization" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Link to a note or a specific block, view backlinks, and reuse content with synced blocks. Navigate by folders, tags, and the outline.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-notes-media-notes" aria-labelledby="feature-notes-media-notes-title" tabindex="-1">
               <h4 id="feature-notes-media-notes-title">Media notes</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/notes/media-notes.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/media-notes-phone.avif" width="960" height="960"><img src="screenshots/en/notes/media-notes.avif" width="2400" height="1500" alt="Media notes" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/notes/media-notes.avif?v=444e4163"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/media-notes-phone.avif?v=c3da4da3" width="1200" height="1200"><img src="screenshots/en/notes/media-notes.avif?v=444e4163" width="2880" height="1800" alt="Media notes" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Collect the subtitle lines you mark in a video note. Click a saved timecode to return to the corresponding point in the player.</p>
               </div>
@@ -395,36 +423,120 @@
             <nav class="chapter-nav" aria-labelledby="title-flashcards">
               <a href="#feature-flashcards-card-types"><span class="nav-title">Card types</span><span class="nav-description" aria-hidden="true"><span>Create cards from notes and saved phrases, including front-and-back cards, fill-in-the-blank cards, table cards, and image occlusion.</span></span></a>
               <a href="#feature-flashcards-spaced-repetition"><span class="nav-title">Spaced repetition</span><span class="nav-description" aria-hidden="true"><span>FSRS-7 schedules practice based on your ratings. Review due cards and check each card’s practice history.</span></span></a>
-              <a href="#feature-flashcards-progress"><span class="nav-title">Organization and progress</span><span class="nav-description" aria-hidden="true"><span>Browse cards by note or tag, set a daily goal, and see activity and streaks in desktop widgets.</span></span></a>
-              <a href="#feature-flashcards-anki"><span class="nav-title">Anki exchange</span><span class="nav-description" aria-hidden="true"><span>Import and export Anki packages and supported text formats.</span></span></a>
+              <a href="#feature-flashcards-cover-answers"><span class="nav-title">Test yourself in a note</span><span class="nav-description" aria-hidden="true"><span>Click the eye at the top right of a note to hide every flashcard answer in it. Click one to reveal it. You can test yourself without starting a practice session.</span></span></a>
+              <a href="#feature-flashcards-progress"><span class="nav-title">Goals and progress</span><span class="nav-description" aria-hidden="true"><span>Set a daily goal, then check your review history, the last seven days and upcoming reviews. A desktop widget shows how many days in a row you’ve met your goal.</span></span></a>
+              <a href="#feature-flashcards-card-data"><span class="nav-title">Flashcard data</span><span class="nav-description" aria-hidden="true"><span>See the memory stage, difficulty, stability and practice history of every card in one table. Filter the list, then practice the cards it shows.</span></span></a>
+              <a href="#feature-flashcards-import-export"><span class="nav-title">Import and export</span><span class="nav-description" aria-hidden="true"><span>Import cards and their review history from Anki and RemNote, along with Notion pages and Markdown files. Export flashcards as APKG, CSV or TSV.</span></span></a>
             </nav>
             <div class="feature-details">
             <article class="feature-detail" id="feature-flashcards-card-types" aria-labelledby="feature-flashcards-card-types-title" tabindex="-1">
               <h4 id="feature-flashcards-card-types-title">Card types</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/flashcards/card-types.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/card-types-phone.avif" width="960" height="960"><img src="screenshots/en/flashcards/card-types.avif" width="2400" height="1500" alt="Card types" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/flashcards/card-types.avif?v=aa3cba6b"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/card-types-phone.avif?v=6e999c71" width="1200" height="1200"><img src="screenshots/en/flashcards/card-types.avif?v=aa3cba6b" width="2880" height="1800" alt="Card types" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">Create cards from notes and saved phrases, including front-and-back cards, fill-in-the-blank cards, table cards, and image occlusion.</p>
               </div>
             </article>
             <article class="feature-detail" id="feature-flashcards-spaced-repetition" aria-labelledby="feature-flashcards-spaced-repetition-title" tabindex="-1">
               <h4 id="feature-flashcards-spaced-repetition-title">Spaced repetition</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/flashcards/spaced-repetition.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/spaced-repetition-phone.avif" width="960" height="960"><img src="screenshots/en/flashcards/spaced-repetition.avif" width="2400" height="1500" alt="Spaced repetition" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/flashcards/spaced-repetition.avif?v=9f3c5e42"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/spaced-repetition-phone.avif?v=33ad47e4" width="1200" height="1200"><img src="screenshots/en/flashcards/spaced-repetition.avif?v=9f3c5e42" width="2880" height="1800" alt="Spaced repetition" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <p class="detail-description">FSRS-7 schedules practice based on your ratings. Review due cards and check each card’s practice history.</p>
               </div>
             </article>
-            <article class="feature-detail" id="feature-flashcards-progress" aria-labelledby="feature-flashcards-progress-title" tabindex="-1">
-              <h4 id="feature-flashcards-progress-title">Organization and progress</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/flashcards/progress.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/progress-phone.avif" width="960" height="960"><img src="screenshots/en/flashcards/progress.avif" width="2400" height="1500" alt="Organization and progress" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+            <article class="feature-detail" id="feature-flashcards-cover-answers" aria-labelledby="feature-flashcards-cover-answers-title" tabindex="-1">
+              <h4 id="feature-flashcards-cover-answers-title">Test yourself in a note</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/flashcards/cover-answers.avif?v=449ecfaa"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/cover-answers-phone.avif?v=ad275f7a" width="1200" height="1200"><img src="screenshots/en/flashcards/cover-answers.avif?v=449ecfaa" width="2880" height="1800" alt="Test yourself in a note" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
-                <p class="detail-description">Browse cards by note or tag, set a daily goal, and see activity and streaks in desktop widgets.</p>
+                <p class="detail-description">Click the eye at the top right of a note to hide every flashcard answer in it. Click one to reveal it. You can test yourself without starting a practice session.</p>
               </div>
             </article>
-            <article class="feature-detail" id="feature-flashcards-anki" aria-labelledby="feature-flashcards-anki-title" tabindex="-1">
-              <h4 id="feature-flashcards-anki-title">Anki exchange</h4>
-              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/flashcards/anki.avif"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/anki-phone.avif" width="960" height="960"><img src="screenshots/en/flashcards/anki.avif" width="2400" height="1500" alt="Anki exchange" loading="lazy" decoding="async" style="--image-width: 1600px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+            <article class="feature-detail" id="feature-flashcards-progress" aria-labelledby="feature-flashcards-progress-title" tabindex="-1">
+              <h4 id="feature-flashcards-progress-title">Goals and progress</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/flashcards/progress.avif?v=d7ebb581"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/progress-phone.avif?v=d1dc3de5" width="1200" height="1200"><img src="screenshots/en/flashcards/progress.avif?v=d7ebb581" width="2880" height="1800" alt="Goals and progress" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
-                <p class="detail-description">Import and export Anki packages and supported text formats.</p>
+                <p class="detail-description">Set a daily goal, then check your review history, the last seven days and upcoming reviews. A desktop widget shows how many days in a row you’ve met your goal.</p>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-flashcards-card-data" aria-labelledby="feature-flashcards-card-data-title" tabindex="-1">
+              <h4 id="feature-flashcards-card-data-title">Flashcard data</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/flashcards/card-data.avif?v=b1152643"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/card-data-phone.avif?v=ff7342d4" width="1200" height="1200"><img src="screenshots/en/flashcards/card-data.avif?v=b1152643" width="2880" height="1800" alt="Flashcard data" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">See the memory stage, difficulty, stability and practice history of every card in one table. Filter the list, then practice the cards it shows.</p>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-flashcards-import-export" aria-labelledby="feature-flashcards-import-export-title" tabindex="-1">
+              <h4 id="feature-flashcards-import-export-title">Import and export</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/flashcards/import-export.avif?v=ee8ada80"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/import-export-phone.avif?v=28f20e6c" width="1200" height="1200"><img src="screenshots/en/flashcards/import-export.avif?v=ee8ada80" width="2880" height="1800" alt="Import and export" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">Import cards and their review history from Anki and RemNote, along with Notion pages and Markdown files. Export flashcards as APKG, CSV or TSV.</p>
+              </div>
+            </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-chapter wrap" id="feature-assist" data-feature="assist" aria-labelledby="title-assist">
+        <header class="chapter-heading">
+          <div class="chapter-copy">
+            <div>
+              <p class="chapter-step">Everywhere you learn</p>
+              <h3 id="title-assist"><span class="chapter-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-assist"></use></svg></span><span>Translate, listen &amp; ask AI</span></h3>
+            </div>
+            <p class="chapter-intro">Help is there wherever you’re reading. Apple Translation works offline, and cloud services use your own API keys.</p>
+          </div>
+        </header>
+        <div class="chapter-track">
+          <div class="chapter-body">
+            <nav class="chapter-nav" aria-labelledby="title-assist">
+              <a href="#feature-assist-translate"><span class="nav-title">Translate anywhere</span><span class="nav-description" aria-hidden="true"><span>Select text to translate it and compare results from different services. In other apps, select text and press ⌘C twice. You can also use shortcuts to translate the clipboard or a screenshot, or translate as you speak.<span class="places"><b>Available in:</b><span>Notes</span><span>Web pages</span><span>PDFs</span><span>AI chat</span><span>Other apps</span></span></span></span></a>
+              <a href="#feature-assist-bilingual"><span class="nav-title">Bilingual pages</span><span class="nav-description" aria-hidden="true"><span>On web pages, each translation appears below its original paragraph. For PDFs, the original is on the left and the translation is on the right, in the same layout. Scanned pages need text recognition first.<span class="places"><b>Available in:</b><span>Web pages</span><span>PDFs</span></span></span></span></a>
+              <a href="#feature-assist-read-aloud"><span class="nav-title">Read aloud</span><span class="nav-description" aria-hidden="true"><span>Choose a voice for each language. In the browser’s reading mode, click a sentence to start there and follow the highlight. You can also hear your flashcards while you practice.<span class="places"><b>Available in:</b><span>Notes</span><span>Web pages</span><span>PDFs</span><span>AI chat</span><span>Flashcard practice</span></span></span></span></a>
+              <a href="#feature-assist-chat"><span class="nav-title">AI chat</span><span class="nav-description" aria-hidden="true"><span>Ask about the note, web page, PDF or flashcard you’re looking at. In notes and PDFs, you can also select a sentence and ask about it. Search the web, or add images and documents.<span class="places"><b>Available in:</b><span>Notes</span><span>Web pages</span><span>PDFs</span><span>Flashcard practice</span></span></span></span></a>
+              <a href="#feature-assist-tutor"><span class="nav-title">AI tutor</span><span class="nav-description" aria-hidden="true"><span>Choose pages or chapters. The tutor explains them point by point, then gives you multiple-choice, fill-in, correction, ordering and matching exercises. Add the explanations, cards for your mistakes and your summary to a study note.<span class="places"><b>Available in:</b><span>PDFs</span></span></span></span></a>
+              <a href="#feature-assist-speaking"><span class="nav-title">Speaking and grammar</span><span class="nav-description" aria-hidden="true"><span>Practice speaking with AI as if you were on a call, and keep the conversation as text. You can also type by dictation or check your grammar in the translation panel.<span class="places"><b>Available in:</b><span>AI chat</span><span>Translation panel</span></span></span></span></a>
+            </nav>
+            <div class="feature-details">
+            <article class="feature-detail" id="feature-assist-translate" aria-labelledby="feature-assist-translate-title" tabindex="-1">
+              <h4 id="feature-assist-translate-title">Translate anywhere</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/assist/translate.avif?v=043531ab"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/translate-phone.avif?v=2734af04" width="1200" height="1200"><img src="screenshots/en/assist/translate.avif?v=043531ab" width="2880" height="1800" alt="Translate anywhere" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">Select text to translate it and compare results from different services. In other apps, select text and press ⌘C twice. You can also use shortcuts to translate the clipboard or a screenshot, or translate as you speak.</p><span class="places"><b>Available in:</b><span>Notes</span><span>Web pages</span><span>PDFs</span><span>AI chat</span><span>Other apps</span></span>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-assist-bilingual" aria-labelledby="feature-assist-bilingual-title" tabindex="-1">
+              <h4 id="feature-assist-bilingual-title">Bilingual pages</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/assist/bilingual.avif?v=d45e6a4f"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/bilingual-phone.avif?v=8b8699f3" width="1200" height="1200"><img src="screenshots/en/assist/bilingual.avif?v=d45e6a4f" width="2880" height="1800" alt="Bilingual pages" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">On web pages, each translation appears below its original paragraph. For PDFs, the original is on the left and the translation is on the right, in the same layout. Scanned pages need text recognition first.</p><span class="places"><b>Available in:</b><span>Web pages</span><span>PDFs</span></span>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-assist-read-aloud" aria-labelledby="feature-assist-read-aloud-title" tabindex="-1">
+              <h4 id="feature-assist-read-aloud-title">Read aloud</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/assist/read-aloud.avif?v=61882bf2"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/read-aloud-phone.avif?v=fc18ffc3" width="1200" height="1200"><img src="screenshots/en/assist/read-aloud.avif?v=61882bf2" width="2880" height="1800" alt="Read aloud" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">Choose a voice for each language. In the browser’s reading mode, click a sentence to start there and follow the highlight. You can also hear your flashcards while you practice.</p><span class="places"><b>Available in:</b><span>Notes</span><span>Web pages</span><span>PDFs</span><span>AI chat</span><span>Flashcard practice</span></span>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-assist-chat" aria-labelledby="feature-assist-chat-title" tabindex="-1">
+              <h4 id="feature-assist-chat-title">AI chat</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/assist/chat.avif?v=85761376"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/chat-phone.avif?v=b0507e0e" width="1200" height="1200"><img src="screenshots/en/assist/chat.avif?v=85761376" width="2880" height="1800" alt="AI chat" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">Ask about the note, web page, PDF or flashcard you’re looking at. In notes and PDFs, you can also select a sentence and ask about it. Search the web, or add images and documents.</p><span class="places"><b>Available in:</b><span>Notes</span><span>Web pages</span><span>PDFs</span><span>Flashcard practice</span></span>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-assist-tutor" aria-labelledby="feature-assist-tutor-title" tabindex="-1">
+              <h4 id="feature-assist-tutor-title">AI tutor</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/assist/tutor.avif?v=7fbf5211"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/tutor-phone.avif?v=ea491677" width="1200" height="1200"><img src="screenshots/en/assist/tutor.avif?v=7fbf5211" width="2880" height="1800" alt="AI tutor" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">Choose pages or chapters. The tutor explains them point by point, then gives you multiple-choice, fill-in, correction, ordering and matching exercises. Add the explanations, cards for your mistakes and your summary to a study note.</p><span class="places"><b>Available in:</b><span>PDFs</span></span>
+              </div>
+            </article>
+            <article class="feature-detail" id="feature-assist-speaking" aria-labelledby="feature-assist-speaking-title" tabindex="-1">
+              <h4 id="feature-assist-speaking-title">Speaking and grammar</h4>
+              <div class="demo stage is-full has-phone"><a class="image-demo" href="screenshots/en/assist/speaking.avif?v=e095fd8f"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/speaking-phone.avif?v=d0e1bec5" width="1200" height="1200"><img src="screenshots/en/assist/speaking.avif?v=e095fd8f" width="2880" height="1800" alt="Speaking and grammar" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="detail-caption">
+                <p class="detail-description">Practice speaking with AI as if you were on a call, and keep the conversation as text. You can also type by dictation or check your grammar in the translation panel.</p><span class="places"><b>Available in:</b><span>AI chat</span><span>Translation panel</span></span>
               </div>
             </article>
             </div>
@@ -434,39 +546,61 @@
     </section>
 
     <section class="more wrap" aria-labelledby="more-title">
-      <p class="eyebrow">More materials</p>
+      <p class="eyebrow">More features</p>
       <h2 id="more-title">Not just video.</h2>
-      <p class="section-intro">PDFs, web pages and AI conversations live in the same workspace.</p>
-      <div class="more-grid" style="--columns: 3">
+      <p class="section-intro">PDFs, web pages, notes and tags live in the same workspace.</p>
+      <div class="more-grid">
         <article class="more-card" id="feature-pdf" data-feature="pdf" aria-labelledby="title-pdf">
-          <div class="demo stage more-art is-full"><a class="image-demo" href="screenshots/en/pdf/cover.avif"><img src="screenshots/en/pdf/cover.avif" width="1280" height="800" alt="PDF reader" loading="lazy" decoding="async" style="--image-width: 853px"><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
-          <h3 id="title-pdf"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg></span>PDF reader</h3>
-          <p class="more-intro">Read, mark up, and translate documents as you go. Turn a useful passage into a card while it’s fresh.</p>
-          <ul class="more-items">
-            <li id="feature-pdf-navigation"><h4>Find your place</h4><p>Navigate via page thumbnails, outlines, and bookmarks. Search the document, and use the annotation sidebar to return to your marks.</p></li>
-            <li id="feature-pdf-annotations"><h4>Annotate and draw</h4><p>Highlight or underline text, add comments, and mark up pages with shapes or freehand drawing.</p></li>
-            <li id="feature-pdf-ocr-translation"><h4>OCR and translation</h4><p>Recognize text in scanned pages with OCR. Translate selections or use comparison mode to read a translation alongside the source.</p></li>
-            <li id="feature-pdf-make-flashcards"><h4>Flashcards from PDFs</h4><p>Create flashcards from selected PDF text or page regions while you read.</p></li>
-          </ul>
+          <div class="demo stage more-art is-full has-phone"><a class="image-demo" href="screenshots/en/pdf/cover.avif?v=a6767c28"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/pdf/cover-phone.avif?v=b2580c9c" width="1200" height="1200"><img src="screenshots/en/pdf/cover.avif?v=a6767c28" width="2640" height="1650" alt="PDF reader" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+          <div class="more-copy">
+            <h3 id="title-pdf"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-pdf"></use></svg></span>PDF reader</h3>
+            <p class="more-intro">Mark up documents as you read, and come back to the parts worth remembering.</p>
+            <ul class="more-items">
+              <li id="feature-pdf-navigation"><h4>Find your place</h4><p>Use page thumbnails, the outline and bookmarks, search the document, or jump to your marks from the annotation sidebar.</p></li>
+              <li id="feature-pdf-annotations"><h4>Annotations and key highlights</h4><p>Highlight or underline text, add comments, and mark up pages with shapes or drawing. Key highlights come back in your Daily Review.</p></li>
+              <li id="feature-pdf-ocr"><h4>Text recognition</h4><p>Recognize the text in scanned pages on your Mac, then select, search and translate it.</p></li>
+              <li id="feature-pdf-image-occlusion"><h4>Image occlusion and cover practice</h4><p>Select part of a page and cover what you want to learn to make image occlusion cards. Or cover your highlights and underlines, then click to reveal them.</p></li>
+            </ul>
+          </div>
         </article>
         <article class="more-card" id="feature-browser" data-feature="browser" aria-labelledby="title-browser">
-          <div class="demo stage more-art is-full"><a class="image-demo" href="screenshots/en/browser/cover.avif"><img src="screenshots/en/browser/cover.avif" width="1280" height="800" alt="Built-in browser" loading="lazy" decoding="async" style="--image-width: 853px"><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
-          <h3 id="title-browser"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-browser"></use></svg></span>Built-in browser</h3>
-          <p class="more-intro">Read articles in the same workspace, with the original text and translation side by side in your workflow.</p>
-          <ul class="more-items">
-            <li id="feature-browser-tabs-bookmarks"><h4>Tabs and bookmarks</h4><p>Open sites in workspace tabs and group related tabs. Save bookmarks in folders and open a folder as a tab group.</p></li>
-            <li id="feature-browser-reader-ad-blocking"><h4>Reader mode and ad blocking</h4><p>Use reader mode for a cleaner view of articles and enable ad blocking while browsing.</p></li>
-            <li id="feature-browser-translation"><h4>Page and selection translation</h4><p>Translate a page with the original text in view, or translate just the text you select.</p></li>
-          </ul>
+          <div class="demo stage more-art is-full has-phone"><a class="image-demo" href="screenshots/en/browser/cover.avif?v=9b5f4c58"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/browser/cover-phone.avif?v=a125affc" width="1200" height="1200"><img src="screenshots/en/browser/cover.avif?v=9b5f4c58" width="2640" height="1650" alt="Built-in browser" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+          <div class="more-copy">
+            <h3 id="title-browser"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-browser"></use></svg></span>Built-in browser</h3>
+            <p class="more-intro">Read the web in the same workspace, and translate or ask about anything you don’t understand.</p>
+            <ul class="more-items">
+              <li id="feature-browser-tabs-bookmarks"><h4>Tabs and bookmarks</h4><p>Open sites in workspace tabs and group related tabs. Save bookmarks in folders and open a folder as a tab group.</p></li>
+              <li id="feature-browser-reading-mode"><h4>Reading mode</h4><p>Show only the article. Change its font, text size and background color, or have it read aloud sentence by sentence.</p></li>
+              <li id="feature-browser-image-zoom"><h4>Image hover zoom</h4><p>Point at a picture to see a larger version without opening another page.</p></li>
+              <li id="feature-browser-ad-blocking"><h4>Ad blocking</h4><p>Block ads while you browse, and turn blocking on or off next to the address bar.</p></li>
+            </ul>
+          </div>
         </article>
-        <article class="more-card" id="feature-ai" data-feature="ai" aria-labelledby="title-ai">
-          <div class="demo stage more-art is-full"><a class="image-demo" href="screenshots/en/ai/cover.avif"><img src="screenshots/en/ai/cover.avif" width="1280" height="800" alt="AI &amp; language practice" loading="lazy" decoding="async" style="--image-width: 853px"><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
-          <h3 id="title-ai"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-ai"></use></svg></span>AI &amp; language practice</h3>
-          <p class="more-intro">Ask about a passage, check your grammar, or practice speaking with a service you connect.</p>
-          <ul class="more-items">
-            <li id="feature-ai-material-chat"><h4>Chat with learning material</h4><p>Connect your own AI service to ask questions about your notes and PDFs.</p></li>
-            <li id="feature-ai-grammar-speaking"><h4>Grammar and speaking</h4><p>Check grammar, dictate, practice in AI voice conversations, and listen to text read aloud. Cloud features use the service you set up.</p></li>
-          </ul>
+        <article class="more-card" id="feature-library" data-feature="library" aria-labelledby="title-library">
+          <div class="demo stage more-art is-full has-phone"><a class="image-demo" href="screenshots/en/library/cover.avif?v=313d2f85"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/library/cover-phone.avif?v=c995b5a5" width="1200" height="1200"><img src="screenshots/en/library/cover.avif?v=313d2f85" width="2640" height="1650" alt="Note management" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+          <div class="more-copy">
+            <h3 id="title-library"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-library"></use></svg></span>Note management</h3>
+            <p class="more-intro">See your notes in a different way to find what to study next.</p>
+            <ul class="more-items">
+              <li id="feature-library-list-table"><h4>List and table</h4><p>Browse folders in a list, or compare status, revisit dates and flashcard counts in a table.</p></li>
+              <li id="feature-library-board"><h4>Board</h4><p>Notes are grouped by status. Drag one to another column to change its status.</p></li>
+              <li id="feature-library-calendar"><h4>Calendar</h4><p>See notes on their revisit dates and drag them to another day to reschedule. Add a time to get a reminder.</p></li>
+              <li id="feature-library-properties"><h4>Note properties</h4><p>Besides status and revisit date, add your own options and checkboxes.</p></li>
+            </ul>
+          </div>
+        </article>
+        <article class="more-card" id="feature-tags" data-feature="tags" aria-labelledby="title-tags">
+          <div class="demo stage more-art is-full has-phone"><a class="image-demo" href="screenshots/en/tags/cover.avif?v=6d94e124"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/tags/cover-phone.avif?v=9d6cd895" width="1200" height="1200"><img src="screenshots/en/tags/cover.avif?v=6d94e124" width="2640" height="1650" alt="Tag management" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+          <div class="more-copy">
+            <h3 id="title-tags"><span class="more-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-tags"></use></svg></span>Tag management</h3>
+            <p class="more-intro">Bring related parts of different notes together with tags.</p>
+            <ul class="more-items">
+              <li id="feature-tags-hierarchy"><h4>Nested tags</h4><p>Nest tags, choose their colors, and drag them to rearrange them.</p></li>
+              <li id="feature-tags-paragraphs"><h4>Tag paragraphs and cards</h4><p>Add one or more tags to a paragraph or flashcard.</p></li>
+              <li id="feature-tags-collection"><h4>See it all together</h4><p>Open a tag to see every paragraph that uses it, and edit the original note alongside.</p></li>
+              <li id="feature-tags-practice"><h4>Practice by tag</h4><p>Practice a tag’s due flashcards to focus on one topic.</p></li>
+            </ul>
+          </div>
         </article>
       </div>
     </section>
@@ -505,7 +639,7 @@
     </section>
 
     <section class="closing wrap" aria-labelledby="closing-title">
-      <div class="glow-icon closing-icon" aria-hidden="true"><img class="glow" src="icon.png" alt=""><img src="icon.png" width="128" height="128" alt=""></div>
+      <div class="glow-icon closing-icon" aria-hidden="true"><img class="glow" src="icon.png?v=be8d25d3" alt=""><img src="icon.png?v=be8d25d3" width="128" height="128" alt=""></div>
       <h2 id="closing-title">Ready to try a lesson?</h2>
       <p class="section-intro">Start with a video or audio file you already know. The support guide walks you through opening it, adding subtitles, and saving your first phrase.</p>
       <div class="actions">
@@ -517,7 +651,7 @@
 
   <footer class="site-footer">
     <div class="site-footer-inner wrap">
-      <a class="brand" href="index.html" aria-label="LingoGather home"><img src="icon.png" width="24" height="24" alt=""><span>LingoGather</span></a>
+      <a class="brand" href="index.html" aria-label="LingoGather home"><img src="icon.png?v=be8d25d3" width="24" height="24" alt=""><span>LingoGather</span></a>
       <nav aria-label="Footer">
         <a href="support.html#en">Support</a>
         <a href="privacy.html#en">Privacy</a>
