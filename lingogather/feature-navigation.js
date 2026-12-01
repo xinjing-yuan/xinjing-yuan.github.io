@@ -1,6 +1,7 @@
 (() => {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const desktopNavigation = matchMedia("(min-width: 56rem)");
+    // Matches the side-by-side layout in home.css.
+    const desktopNavigation = matchMedia("(min-width: 56rem) and (min-aspect-ratio: 7/5)");
     const stories = [];
     const header = document.querySelector(".site-header");
     const featureMenu = document.querySelector(".features-menu");
@@ -104,6 +105,7 @@
         panel.classList.add("is-current");
         link.setAttribute("aria-current", "location");
         story.active = index;
+        document.dispatchEvent(new Event("featurechange"));
 
         // Keep the current link in view in the narrow layout's navigation strip.
         const bounds = story.nav.getBoundingClientRect();
@@ -138,6 +140,21 @@
         const strength = 1 - Math.min(entering, leaving);
         heading.style.setProperty("--heading-opacity", 1 - strength * 0.86);
         heading.style.setProperty("--heading-progress", strength);
+    }
+
+    // Above and below the pictures, a chapter's longest text decides how much height is left for them.
+    function fitPictures() {
+        if (desktopNavigation.matches) return;
+        for (const { body, panels } of stories) {
+            const style = getComputedStyle(body);
+            const text = panels.map((panel) => {
+                const picture = panel.querySelector(".demo, .demo-placeholder");
+                const caption = panel.querySelector(".detail-caption");
+                return panel.offsetTop + caption.offsetTop + caption.offsetHeight - picture.offsetHeight;
+            });
+            const room = parseFloat(style.top) + Math.max(...text) + parseFloat(style.paddingBottom);
+            body.parentElement.style.setProperty("--room", `${Math.ceil(room)}px`);
+        }
     }
 
     let pending = false;
@@ -185,7 +202,10 @@
         }
         scheduleUpdate();
     }, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("resize", () => {
+        fitPictures();
+        scheduleUpdate();
+    });
     window.addEventListener("pageshow", scheduleUpdate);
     window.addEventListener("hashchange", scheduleUpdate);
     document.addEventListener("toggle", scheduleUpdate, true);
@@ -206,6 +226,7 @@
         }
     }
 
+    fitPictures();
     const startingPoint = document.getElementById(location.hash.slice(1));
     if (startingPoint?.parentElement.classList.contains("chapter-waypoints") &&
         performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
