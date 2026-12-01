@@ -202,10 +202,7 @@
         }
         scheduleUpdate();
     }, { passive: true });
-    window.addEventListener("resize", () => {
-        fitPictures();
-        scheduleUpdate();
-    });
+    window.addEventListener("resize", layOut);
     window.addEventListener("pageshow", scheduleUpdate);
     window.addEventListener("hashchange", scheduleUpdate);
     document.addEventListener("toggle", scheduleUpdate, true);
@@ -226,11 +223,25 @@
         }
     }
 
-    fitPictures();
-    const startingPoint = document.getElementById(location.hash.slice(1));
-    if (startingPoint?.parentElement.classList.contains("chapter-waypoints") &&
-        performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
-        startingPoint.scrollIntoView({ block: "start", behavior: "instant" });
+    // Safari can run this script before the styles have loaded. Their arrival changes the text's size,
+    // so the layout and the jump to a link's feature can wait for that. Nothing has been shown yet.
+    let hasStarted = false;
+    function layOut() {
+        if (!stories.length || getComputedStyle(stories[0].body).position !== "sticky") return;
+        fitPictures();
+        scheduleUpdate();
+        if (hasStarted) return;
+        hasStarted = true;
+        const startingPoint = document.getElementById(location.hash.slice(1));
+        if (startingPoint?.parentElement.classList.contains("chapter-waypoints") &&
+            performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
+            startingPoint.scrollIntoView({ block: "start", behavior: "instant" });
+        }
     }
+    const textSizes = new ResizeObserver(layOut);
+    for (const { panels } of stories) {
+        for (const panel of panels) textSizes.observe(panel.querySelector(".detail-caption"));
+    }
+    layOut();
     update();
 })();
