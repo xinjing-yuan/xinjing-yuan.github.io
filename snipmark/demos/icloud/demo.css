@@ -1,0 +1,158 @@
+/* iCloud (D-1165, not shown yet): two Macs with iCloud between them and the four things that can go
+   through it, each with its switch. While the demo plays, little cards of what is on go back and forth;
+   a switch turned off stops its cards. Without JavaScript all four are on and nothing moves. */
+
+.icloud-demo { align-self: center; }
+.icloud-visual {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding: 24px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+/* MARK: The Macs and the lane between them */
+
+.icloud-route { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.icloud-mac { display: grid; justify-items: center; gap: 6px; min-width: 76px; font-size: 14px; font-weight: 650; }
+.icloud-mac .icon { width: 52px; height: 52px; color: var(--accent); stroke-width: 1.3; }
+.icloud-lane { position: relative; height: 48px; overflow: hidden; }
+.icloud-lane::before { content: ""; position: absolute; top: 50%; right: 0; left: 0; border-top: 2px dashed var(--line-strong); }
+.icloud-cloud {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-1);
+  color: var(--accent);
+}
+.icloud-cloud .icon { width: 24px; height: 24px; }
+
+/* A card going across: the wrapper is as wide as the lane, so translateX(100%) is the whole way. */
+.icloud-packet {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  animation: icloud-go 3.6s linear infinite;
+  animation-play-state: paused;
+}
+[data-demo-state="playing"] .icloud-packet { visibility: visible; animation-play-state: running; }
+.icloud-packet.is-back { animation-direction: reverse; }
+.icloud-packet i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 8px;
+  background: var(--tint);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  color: #fff;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.icloud-packet i .icon { width: 14px; height: 14px; }
+.icloud-packet.is-off i { opacity: 0; transform: scale(0.6); }
+/* Evenly spaced: a quarter of the way apart each way, the cards back offset by an eighth. */
+.icloud-packet[data-kind="settings"] { animation-delay: 0.05s; }
+.icloud-packet[data-kind="gallery"] { animation-delay: 0.95s; }
+.icloud-packet[data-kind="pins"] { animation-delay: 1.85s; }
+.icloud-packet[data-kind="clipboard"] { animation-delay: 2.75s; }
+.icloud-packet.is-back[data-kind="settings"] { animation-delay: 2.3s; }
+.icloud-packet.is-back[data-kind="gallery"] { animation-delay: 0.5s; }
+.icloud-packet.is-back[data-kind="pins"] { animation-delay: 3.2s; }
+.icloud-packet.is-back[data-kind="clipboard"] { animation-delay: 1.4s; }
+@keyframes icloud-go {
+  0% { transform: translateX(0); opacity: 0; }
+  10%, 90% { opacity: 1; }
+  100% { transform: translateX(calc(100% - 26px)); opacity: 0; }
+}
+
+/* MARK: The switches, like the rows of Settings › iCloud */
+
+.icloud-switches { display: grid; padding-bottom: 4px; border-radius: 16px; background: var(--surface-2); }
+.icloud-heading { margin: 0; padding: 10px 16px 4px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.icloud-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.icloud-heading + .icloud-switch { border-top: 0; }
+.icloud-switch:focus-visible { border-radius: 10px; outline: 2px solid var(--focus); outline-offset: -2px; }
+.icloud-switch > .icon { flex: none; width: 18px; height: 18px; color: var(--accent); }
+.icloud-name { transition: opacity 0.2s ease; }
+.icloud-switch[aria-checked="false"] .icloud-name { opacity: 0.55; }
+.icloud-toggle { position: relative; flex: none; width: 38px; height: 22px; margin-left: auto; border-radius: 99px; background: rgba(120, 120, 128, 0.28); }
+.icloud-toggle::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #34c759; transition: opacity 0.2s ease; }
+.icloud-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transform: translateX(16px);
+  transition: transform 0.2s ease;
+}
+.icloud-switch[aria-checked="false"] .icloud-toggle::before { opacity: 0; }
+.icloud-switch[aria-checked="false"] .icloud-toggle::after { transform: none; }
+.icloud-note { max-width: calc(100% - 52px); margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+/* MARK: The pointer */
+
+.icloud-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
+  opacity: 0;
+  transform: translate(calc(var(--px, 300) * 1px - 5.7px), calc(var(--py, 200) * 1px - 2.6px));
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.25, 1), opacity 0.2s ease;
+  pointer-events: none;
+}
+.icloud-pointer .icon { width: 100%; height: 100%; }
+.icloud-visual.is-pointing .icloud-pointer { opacity: 1; }
+.icloud-click {
+  position: absolute;
+  top: 2.6px;
+  left: 5.7px;
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border: 2px solid var(--focus);
+  border-radius: 50%;
+  opacity: 0;
+}
+.icloud-visual.is-instant *,
+.icloud-visual.is-instant *::before,
+.icloud-visual.is-instant *::after { transition: none !important; }

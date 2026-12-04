@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>xinjing</title>
+  <defs>
+    <linearGradient id="t" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2B3140"/><stop offset="1" stop-color="#11141B"/></linearGradient>
+    <linearGradient id="s0" x1="31" y1="31" x2="69" y2="69" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4FD6FF"/><stop offset="1" stop-color="#8A6BFF"/></linearGradient>
+    <linearGradient id="s1" x1="69" y1="31" x2="31" y2="69" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF2D55"/><stop offset="1" stop-color="#FF9500"/></linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="23" fill="url(#t)"/>
+  <path d="M31 31 L69 69" stroke="url(#s0)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M59.81 40.19 L40.19 59.81" stroke="#1D2230" stroke-width="20" stroke-linecap="round"/>
+  <path d="M69 31 L31 69" stroke="url(#s1)" stroke-width="13" stroke-linecap="round"/>
+</svg>

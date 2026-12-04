@@ -1,0 +1,63 @@
+/* The first screen's picture when there's no real capture in snipmark/hero/: SnipMark's capture screen
+   over a made-up trip plan, drawn in HTML. */
+
+.hero-stage { --design-width: 1120; --design-height: 680; }
+.hero-stage .m-toolbar { --x: 356; --y: 512; }
+.hero-stage .m-props { --x: 522; --y: 554; }
+
+.trip-day { margin: 0; color: var(--m-ink); font-size: calc(22 * var(--u)); font-weight: 750; }
+
+.trip-stops { display: grid; gap: calc(13 * var(--u)); }
+.trip-stop {
+  display: grid;
+  grid-template-columns: calc(56 * var(--u)) 1fr;
+  align-content: center;
+  column-gap: calc(8 * var(--u));
+  height: calc(64 * var(--u));
+  padding: 0 calc(16 * var(--u)) 0 calc(30 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: var(--m-placeholder-2);
+}
+.trip-time { grid-row: span 2; align-self: center; color: var(--m-ink-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+.trip-name { overflow: hidden; font-size: calc(15 * var(--u)); font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.trip-detail { overflow: hidden; color: var(--m-ink-3); font-size: calc(12 * var(--u)); text-overflow: ellipsis; white-space: nowrap; }
+
+.trip-contact { display: flex; gap: calc(12 * var(--u)); margin: 0; color: var(--m-ink-3); }
+.trip-contact span:first-child { width: calc(58 * var(--u)); }
+.trip-email { color: var(--m-ink); }
+
+.trip-map { overflow: hidden; border-radius: calc(14 * var(--u)); background: linear-gradient(135deg, #e2f4e6, #dbeeff); }
+.trip-map svg { width: 100%; height: 100%; }
+.trip-street { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 7; }
+.trip-route { fill: none; stroke: var(--m-blue); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 9; }
+.trip-map circle { fill: #fff; stroke: var(--m-blue); stroke-width: 3; }
+
+.trip-total {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  column-gap: calc(12 * var(--u));
+  padding: 0 calc(18 * var(--u));
+  border-radius: calc(14 * var(--u));
+  background: var(--m-placeholder-2);
+}
+.trip-total-label { grid-column: 1; color: var(--m-ink-3); font-size: calc(12 * var(--u)); }
+.trip-total-value { grid-column: 1; font-size: calc(28 * var(--u)); font-weight: 750; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.trip-book {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  padding: calc(8 * var(--u)) calc(16 * var(--u));
+  border-radius: 999px;
+  background: var(--m-blue);
+  color: #fff;
+  font-weight: 650;
+}
+
+.trip-lines { display: grid; gap: calc(10 * var(--u)); }
+
+@media (prefers-color-scheme: dark) {
+  .trip-map { background: linear-gradient(135deg, #1d3a2c, #1b2e4a); }
+  .trip-street { stroke: rgba(255, 255, 255, 0.12); }
+  .trip-map circle { fill: #1f2027; }
+}

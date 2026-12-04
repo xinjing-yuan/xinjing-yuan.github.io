@@ -1,0 +1,151 @@
+/*
+  xinjing.app's own page: the list of apps. A short introduction, a big card for each app (from
+  src/content/apps.json), and a card for the ones still being made. Each card takes its app's look:
+  SnipMark's is light, LingoGather's dark in both appearances, like their own pages.
+*/
+
+.intro {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: clamp(56px, 9vw, 120px) 0 clamp(40px, 6vw, 64px);
+  text-align: center;
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  /* Not wider than the page: a glow past its right edge made the page scroll sideways. */
+  inset: -140px 0 auto;
+  z-index: -1;
+  height: 620px;
+  background:
+    radial-gradient(36% 46% at 32% 34%, rgba(79, 214, 255, 0.13), transparent 70%),
+    radial-gradient(36% 46% at 68% 30%, rgba(255, 45, 85, 0.12), transparent 70%),
+    radial-gradient(40% 40% at 50% 70%, rgba(255, 149, 0, 0.08), transparent 70%);
+  pointer-events: none;
+}
+.intro-mark { width: 88px; height: 88px; border-radius: 22px; box-shadow: var(--shadow-1); }
+.intro h1 { font-size: clamp(44px, 6.4vw, 72px); letter-spacing: -0.04em; }
+.intro-lead {
+  max-width: 600px;
+  color: var(--text-2);
+  font-size: clamp(18px, 1.9vw, 21px);
+  line-height: 1.55;
+}
+
+.app-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.app-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 520px;
+  padding: clamp(28px, 4vw, 48px);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--line);
+  border-radius: 36px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.app-card-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.app-card.theme-light .app-card-glow {
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(255, 45, 85, 0.13), transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, rgba(240, 104, 15, 0.1), transparent 70%);
+}
+.app-card.theme-dark {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: #111318;
+  color: #f3f4f6;
+}
+.app-card.theme-dark .app-card-glow {
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(79, 214, 255, 0.2), transparent 70%),
+    radial-gradient(60% 55% at 0% 100%, rgba(238, 123, 208, 0.16), transparent 70%),
+    linear-gradient(160deg, #1c212c 0%, #0c0f15 100%);
+}
+.app-card.theme-dark h2 { color: #fff; }
+.app-card.theme-dark .app-card-summary,
+.app-card.theme-dark .app-card-points { color: #c3c8d1; }
+.app-card.theme-dark .app-card-points .icon { color: #4fd6ff; }
+.app-card.theme-dark .app-card-note { color: #8d93a0; }
+.app-card.theme-dark .button-secondary { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+.app-card-icon { width: 104px; height: 104px; margin-bottom: 8px; }
+.app-card h2 { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -0.03em; }
+.app-card-summary { max-width: 30em; color: var(--text-2); font-size: 18px; line-height: 1.55; }
+.app-card-points {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  color: var(--text-2);
+  list-style: none;
+}
+.app-card-points li { display: flex; align-items: flex-start; gap: 10px; }
+.app-card-points .icon { flex: none; width: 18px; height: 18px; margin-top: 4px; color: var(--accent); }
+.app-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 18px; }
+.app-card-note { color: var(--muted); font-size: 14px; }
+
+.app-card-next {
+  grid-column: 1 / -1;
+  min-height: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  padding: 28px clamp(28px, 4vw, 48px);
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: transparent;
+  box-shadow: none;
+}
+.app-card-next h2 { font-size: 22px; letter-spacing: -0.01em; }
+.app-card-next .app-card-summary { flex: 1 1 320px; color: var(--muted); font-size: 16px; }
+.app-card-next-mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--chip-bg);
+  color: var(--muted);
+}
+.app-card-next-mark .icon { width: 24px; height: 24px; }
+
+@media (max-width: 900px) {
+  .app-cards { grid-template-columns: minmax(0, 1fr); }
+  .app-card { min-height: 0; }
+}
+
+/* The footer lists each app with its support page and privacy policy. */
+.footer-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 56px;
+  padding: 0 0 24px;
+}
+.footer-app { display: grid; gap: 6px; }
+.footer-app a { color: var(--muted); }
+.footer-app a:hover { color: var(--text); }
+.footer-app .footer-app-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+  color: var(--text);
+  font-weight: 650;
+}
+.footer-app-name img { width: 24px; height: 24px; }

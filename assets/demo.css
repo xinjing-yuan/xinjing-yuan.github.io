@@ -1,0 +1,623 @@
+/*
+  The demos: a stage, and the pieces of a Mac screen and of SnipMark they're drawn with.
+
+  A stage is a picture drawn in HTML. It keeps its proportions and everything inside scales with it:
+  inside .stage-screen, sizes are design pixels, written calc(N * var(--u)), and the stage is
+  --design-width of them wide (880 unless a demo sets another). Text in it is real text, so it's right in
+  every language and appearance. Each section's own pieces are in snipmark/demos/<section>/demo.css.
+
+  The pieces copy how SnipMark looks on macOS 26 (glass toolbar, property bar, the selection's corners);
+  the windows being captured are made up.
+*/
+
+.stage {
+  --design-width: 880;
+  --design-height: 560;
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgba(16, 18, 24, 0.06), 0 18px 50px rgba(16, 18, 24, 0.14);
+  background: #20232c;
+
+  /* What the made-up Mac screen is drawn in. */
+  --m-window: #ffffff;
+  --m-window-bar: #f6f6f8;
+  --m-sidebar: #f1f1f5;
+  --m-ink: #1d1d1f;
+  --m-ink-2: #55575e;
+  --m-ink-3: #8b8e95;
+  --m-line: rgba(0, 0, 0, 0.09);
+  --m-placeholder: rgba(0, 0, 0, 0.075);
+  --m-placeholder-2: rgba(0, 0, 0, 0.045);
+  --m-blue: #007aff;
+  --m-selection-blue: #1e7cf2;
+  --m-red: #ff3b30;
+  --m-orange: #ff9500;
+  --m-yellow: #ffcc00;
+  --m-green: #34c759;
+  --m-purple: #af52de;
+  --m-glass: rgba(248, 248, 251, 0.72);
+  --m-glass-line: rgba(255, 255, 255, 0.8);
+  --m-glass-ink: #2a2b30;
+  --m-control: rgba(0, 0, 0, 0.06);
+  --m-window-shadow: 0 calc(14 * var(--u)) calc(44 * var(--u)) rgba(0, 0, 0, 0.24),
+    0 0 0 calc(0.6 * var(--u)) rgba(0, 0, 0, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  .stage {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 50px rgba(0, 0, 0, 0.45);
+    --m-window: #1f2027;
+    --m-window-bar: #2a2b32;
+    --m-sidebar: #25262d;
+    --m-ink: #f2f2f4;
+    --m-ink-2: #c5c7cd;
+    --m-ink-3: #8f929a;
+    --m-line: rgba(255, 255, 255, 0.1);
+    --m-placeholder: rgba(255, 255, 255, 0.11);
+    --m-placeholder-2: rgba(255, 255, 255, 0.06);
+    --m-blue: #0a84ff;
+    --m-selection-blue: #2f8cff;
+    --m-red: #ff453a;
+    --m-orange: #ff9f0a;
+    --m-yellow: #ffd60a;
+    --m-green: #30d158;
+    --m-purple: #bf5af2;
+    --m-glass: rgba(44, 46, 54, 0.7);
+    --m-glass-line: rgba(255, 255, 255, 0.14);
+    --m-glass-ink: #eceef2;
+    --m-control: rgba(255, 255, 255, 0.1);
+    --m-window-shadow: 0 calc(14 * var(--u)) calc(44 * var(--u)) rgba(0, 0, 0, 0.5),
+      0 0 0 calc(0.6 * var(--u)) rgba(255, 255, 255, 0.12);
+  }
+}
+
+.stage-screen {
+  --u: calc(100cqw / var(--design-width));
+  position: relative;
+  aspect-ratio: var(--design-width) / var(--design-height);
+  color: var(--m-ink);
+  font-size: calc(13 * var(--u));
+  line-height: 1.35;
+  letter-spacing: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage-screen .icon { stroke-width: 1.9; }
+
+/* MARK: Wallpapers: made-up desktops, from the icon's colors */
+
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 90% at 12% 18%, #ffd2c2 0%, transparent 62%),
+    radial-gradient(60% 80% at 88% 12%, #ffb8cf 0%, transparent 60%),
+    radial-gradient(80% 90% at 70% 100%, #c9c3ff 0%, transparent 62%),
+    linear-gradient(160deg, #ffe3d6 0%, #f6d5ef 50%, #d8d7ff 100%);
+}
+.wallpaper-cool {
+  background:
+    radial-gradient(70% 90% at 15% 15%, #cfe6ff 0%, transparent 60%),
+    radial-gradient(60% 80% at 90% 20%, #e3d4ff 0%, transparent 60%),
+    radial-gradient(90% 90% at 50% 110%, #ffd0de 0%, transparent 65%),
+    linear-gradient(160deg, #dfeeff 0%, #e8e1ff 55%, #f8dbe8 100%);
+}
+.wallpaper-dark {
+  background:
+    radial-gradient(70% 90% at 15% 20%, #3a2d5c 0%, transparent 60%),
+    radial-gradient(60% 70% at 90% 10%, #5a2340 0%, transparent 60%),
+    radial-gradient(90% 90% at 60% 110%, #1d3a5f 0%, transparent 65%),
+    linear-gradient(160deg, #1b1d2b 0%, #241a2e 50%, #13202f 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .wallpaper {
+    background:
+      radial-gradient(70% 90% at 12% 18%, #5b2a35 0%, transparent 62%),
+      radial-gradient(60% 80% at 88% 12%, #57243f 0%, transparent 60%),
+      radial-gradient(80% 90% at 70% 100%, #2c2a5e 0%, transparent 62%),
+      linear-gradient(160deg, #2a1c22 0%, #2a1a2c 50%, #1b1d36 100%);
+  }
+  .wallpaper-cool {
+    background:
+      radial-gradient(70% 90% at 15% 15%, #1d3557 0%, transparent 60%),
+      radial-gradient(60% 80% at 90% 20%, #33285a 0%, transparent 60%),
+      radial-gradient(90% 90% at 50% 110%, #4a2036 0%, transparent 65%),
+      linear-gradient(160deg, #141d2c 0%, #1d1a30 55%, #2a1824 100%);
+  }
+}
+
+/* Placing things: style="--x: 120; --y: 80; --w: 300; --h: 200" in design pixels (--w and --h optional). */
+.at {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+/* MARK: A made-up Mac window */
+
+.mwin {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: calc(14 * var(--u));
+  background: var(--m-window);
+  box-shadow: var(--m-window-shadow);
+  color: var(--m-ink);
+}
+.mwin-bar {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  height: calc(38 * var(--u));
+  padding: 0 calc(14 * var(--u));
+  border-bottom: calc(0.6 * var(--u)) solid var(--m-line);
+  background: var(--m-window-bar);
+  font-size: calc(12.5 * var(--u));
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* Centered, like a document window's title (and clear of the frame bar above a selection). */
+.mwin-title {
+  position: absolute;
+  left: 50%;
+  max-width: 56%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateX(-50%);
+}
+.mwin-body { position: relative; flex: 1; min-height: 0; }
+
+.lights { display: flex; flex: none; gap: calc(7.5 * var(--u)); }
+.lights i {
+  width: calc(11.5 * var(--u));
+  height: calc(11.5 * var(--u));
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 calc(0.5 * var(--u)) rgba(0, 0, 0, 0.12);
+}
+.lights i:nth-child(2) { background: #febc2e; }
+.lights i:nth-child(3) { background: #28c840; }
+
+/* Placeholder text and pictures inside made-up windows. */
+.m-line {
+  display: block;
+  height: calc(7 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: var(--m-placeholder);
+}
+.m-line.short { width: 40%; }
+.m-line.mid { width: 64%; }
+.m-line.long { width: 88%; }
+.m-dot {
+  display: block;
+  flex: none;
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  border-radius: 50%;
+  background: var(--m-placeholder);
+}
+
+/* MARK: Made-up apps' icons (D-1176)
+
+   A rounded square with a gradient and a white symbol, so it reads as an app without being anybody's:
+   Apple's and other makers' icons are their trademarks. Write <i class="m-app app-browser">{{ icon app-browser }}</i>;
+   the class names the app and its color, the symbol is src/icons/app-<name>.svg. Whoever uses it sets the size. */
+
+.m-app {
+  --app: #8e8e93;
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  border-radius: 23%;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--app), #fff 30%) 0%, var(--app) 62%, color-mix(in oklab, var(--app), #000 12%) 100%);
+  box-shadow: inset 0 0 0 calc(0.5 * var(--u)) rgba(255, 255, 255, 0.22), 0 calc(0.4 * var(--u)) calc(1.2 * var(--u)) rgba(0, 0, 0, 0.22);
+  vertical-align: middle;
+}
+.stage .m-app > svg.icon { width: 64%; height: 64%; color: #fff; opacity: 1; stroke-width: 2.1; }
+.m-app.app-browser { --app: #2f7cf6; }
+.m-app.app-mail { --app: #34a3ff; }
+.m-app.app-chat { --app: #34c759; }
+.m-app.app-editor { --app: #8a5cf5; }
+.m-app.app-design { --app: #ff7a45; }
+.m-app.app-reports { --app: #f2416b; }
+.m-app.app-timer { --app: #f5a524; }
+
+/* MARK: SnipMark on top: glass, the toolbar, the property bar */
+
+.glass {
+  border: calc(0.6 * var(--u)) solid var(--m-glass-line);
+  background: var(--m-glass);
+  -webkit-backdrop-filter: blur(calc(16 * var(--u))) saturate(1.7);
+  backdrop-filter: blur(calc(16 * var(--u))) saturate(1.7);
+  box-shadow: 0 calc(6 * var(--u)) calc(22 * var(--u)) rgba(0, 0, 0, 0.18),
+    inset 0 calc(0.6 * var(--u)) 0 rgba(255, 255, 255, 0.55);
+  color: var(--m-glass-ink);
+}
+
+.m-toolbar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: calc(1 * var(--u));
+  height: calc(34 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  border-radius: 999px;
+}
+.m-tool {
+  display: grid;
+  place-items: center;
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  border-radius: 50%;
+}
+.m-tool .icon { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+.m-tool.is-on { background: var(--m-blue); color: #fff; }
+.m-sep {
+  flex: none;
+  width: calc(1 * var(--u));
+  height: calc(16 * var(--u));
+  margin: 0 calc(4 * var(--u));
+  background: currentColor;
+  opacity: 0.18;
+}
+
+.m-props {
+  position: absolute;
+  display: flex;
+  align-items: stretch;
+  gap: calc(10 * var(--u));
+  padding: calc(8 * var(--u)) calc(10 * var(--u));
+  border-radius: calc(16 * var(--u));
+  font-size: calc(10.5 * var(--u));
+  font-weight: 600;
+}
+.m-props-column {
+  display: grid;
+  align-content: center;
+  gap: calc(8 * var(--u));
+}
+.m-props-column + .m-props-column {
+  padding-left: calc(10 * var(--u));
+  border-left: calc(0.8 * var(--u)) solid color-mix(in srgb, currentColor 16%, transparent);
+}
+.m-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, calc(15 * var(--u)));
+  gap: calc(7 * var(--u)) calc(6 * var(--u));
+}
+.m-swatch {
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+  border-radius: 50%;
+  background: var(--swatch, var(--m-red));
+  box-shadow: inset 0 0 0 calc(0.6 * var(--u)) rgba(0, 0, 0, 0.18);
+}
+.m-swatch.is-on { outline: calc(1.6 * var(--u)) solid var(--m-blue); outline-offset: calc(1.6 * var(--u)); }
+.m-swatch.wheel { background: conic-gradient(#ff3b30, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55, #ff3b30); }
+
+.m-slider {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  white-space: nowrap;
+}
+.m-slider .icon { width: calc(11 * var(--u)); height: calc(11 * var(--u)); opacity: 0.6; }
+.m-track {
+  position: relative;
+  width: calc(64 * var(--u));
+  height: calc(4 * var(--u));
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.m-track::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--value, 50%);
+  border-radius: inherit;
+  background: var(--m-blue);
+}
+.m-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--value, 50%);
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 calc(1 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%);
+}
+.m-value { min-width: calc(26 * var(--u)); text-align: right; font-variant-numeric: tabular-nums; }
+
+.m-options {
+  display: flex;
+  gap: calc(2 * var(--u));
+  padding: calc(2 * var(--u));
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.m-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(4 * var(--u));
+  min-width: calc(30 * var(--u));
+  height: calc(20 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.m-option .icon { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
+.m-option.is-on { background: var(--m-blue); color: #fff; }
+.m-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(5 * var(--u));
+  height: calc(22 * var(--u));
+  padding: 0 calc(8 * var(--u));
+  border-radius: calc(7 * var(--u));
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  white-space: nowrap;
+}
+.m-button .icon { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+.m-check { display: inline-flex; align-items: center; gap: calc(5 * var(--u)); font-size: calc(11 * var(--u)); }
+.m-check::before {
+  content: "";
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border: calc(0.8 * var(--u)) solid var(--m-ink-3);
+  border-radius: calc(3.5 * var(--u));
+}
+.m-check.is-on::before {
+  border-color: var(--m-blue);
+  background: var(--m-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2 5 8.2 9 3.8' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+.m-popup {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  height: calc(20 * var(--u));
+  padding: 0 calc(6 * var(--u)) 0 calc(8 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background: var(--m-control);
+  font-size: calc(11 * var(--u));
+  font-weight: 550;
+  white-space: nowrap;
+}
+.m-popup .icon { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+
+/* MARK: The selection */
+
+/* The rest of the screen dims around it; its corners are the 「」 marks. */
+.m-selection {
+  position: absolute;
+  box-shadow: 0 0 0 calc(2000 * var(--u)) rgba(10, 12, 20, 0.34);
+  outline: calc(1 * var(--u)) solid var(--m-selection-blue);
+}
+.m-corner {
+  position: absolute;
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  border: 0 solid #fff;
+  filter: drop-shadow(0 0 calc(1 * var(--u)) rgba(0, 0, 0, 0.45));
+}
+.m-corner.tl { top: calc(-4 * var(--u)); left: calc(-4 * var(--u)); border-top-width: calc(3 * var(--u)); border-left-width: calc(3 * var(--u)); }
+.m-corner.tr { top: calc(-4 * var(--u)); right: calc(-4 * var(--u)); border-top-width: calc(3 * var(--u)); border-right-width: calc(3 * var(--u)); }
+.m-corner.bl { bottom: calc(-4 * var(--u)); left: calc(-4 * var(--u)); border-bottom-width: calc(3 * var(--u)); border-left-width: calc(3 * var(--u)); }
+.m-corner.br { bottom: calc(-4 * var(--u)); right: calc(-4 * var(--u)); border-bottom-width: calc(3 * var(--u)); border-right-width: calc(3 * var(--u)); }
+
+/* The frame bar above the selection: its size, then the capture's corners, shadow and watermark. */
+.m-framebar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  height: calc(24 * var(--u));
+  padding: 0 calc(5 * var(--u)) 0 calc(10 * var(--u));
+  border-radius: 999px;
+  font-size: calc(10.5 * var(--u));
+  font-weight: 650;
+  white-space: nowrap;
+}
+.m-framebar .m-track { width: calc(46 * var(--u)); }
+.m-framebar .m-track::after { width: calc(11 * var(--u)); height: calc(11 * var(--u)); }
+.m-size { font-variant-numeric: tabular-nums; }
+.m-size small { margin-left: calc(2 * var(--u)); font-size: 0.82em; opacity: 0.55; }
+.m-chip {
+  display: inline-flex;
+  align-items: center;
+  height: calc(17 * var(--u));
+  padding: 0 calc(7 * var(--u));
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: calc(9.5 * var(--u));
+}
+.m-chip.is-on { background: var(--m-blue); color: #fff; }
+
+/* A selected shape's handles. */
+.m-handle {
+  position: absolute;
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  margin: calc(-4 * var(--u)) 0 0 calc(-4 * var(--u));
+  border: calc(1.2 * var(--u)) solid var(--m-selection-blue);
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* The pointer, drawn like the Mac's. */
+.m-pointer {
+  position: absolute;
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  filter: drop-shadow(0 calc(1 * var(--u)) calc(1.5 * var(--u)) rgba(0, 0, 0, 0.35));
+}
+.m-pointer .icon { width: 100%; height: 100%; }
+
+/* A text cursor. */
+.m-caret {
+  display: inline-block;
+  width: calc(1.6 * var(--u));
+  height: 1.2em;
+  margin-left: calc(1 * var(--u));
+  vertical-align: text-bottom;
+  background: var(--m-ink);
+}
+
+/* MARK: What a demo shows only while it plays */
+
+[data-demo]:not([data-demo-ready]) .demo-live-only { display: none !important; }
+
+/* The stage and its pause/play button. The button sits under the stage's bottom right corner, on the page:
+   on the stage it covered the demos' own windows and read as one of their buttons. The stage keeps that row
+   free; a caption right under the stage moves up into it and leaves the right end to the button. */
+.demo-frame { position: relative; margin-bottom: 42px; }
+.demo-frame + .demo-caption {
+  min-height: 32px;
+  margin-top: -32px;
+  padding: 6px 46px 6px 0;
+  line-height: 20px;
+}
+
+.demo-toggle {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.demo-toggle:hover, .demo-toggle:focus-visible { background: var(--surface-2); color: var(--text); }
+.demo-toggle .icon { width: 13px; height: 13px; }
+.demo-toggle .demo-icon-play,
+[data-demo-state="stopped"] .demo-toggle .demo-icon-pause { display: none; }
+[data-demo-state="stopped"] .demo-toggle .demo-icon-play { display: block; }
+
+.demo-caption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+/* A progress bar that fills over the current step: put it inside the demo, then restart it each step
+   with Demo.restart(element). */
+.demo-progress {
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+.demo-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--accent-from), var(--accent-to));
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: demo-progress var(--demo-duration, 4s) linear forwards;
+}
+[data-demo-state="paused"] .demo-progress::after { animation-play-state: paused; }
+[data-demo-state="stopped"] .demo-progress::after { animation: none; transform: scaleX(1); }
+@keyframes demo-progress { to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-progress::after { animation: none; transform: scaleX(1); }
+}
+
+/* MARK: Annotations, drawn as SnipMark draws them (red by default, with the soft annotation shadow) */
+
+.a-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.a-layer .a-stroke {
+  fill: none;
+  stroke: var(--m-red);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
+}
+.a-layer .a-head { fill: var(--m-red); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28)); }
+
+.a-rect {
+  position: absolute;
+  border: calc(3 * var(--u)) solid var(--m-red);
+  border-radius: calc(7 * var(--u));
+  box-shadow: 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.22),
+    inset 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.12);
+}
+.a-rect.round { border-radius: 50%; }
+
+.a-badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+  margin: calc(-13 * var(--u)) 0 0 calc(-13 * var(--u));
+  border-radius: 50%;
+  background: var(--m-red);
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: calc(14 * var(--u));
+  font-weight: 700;
+  box-shadow: 0 calc(2 * var(--u)) calc(5 * var(--u)) rgba(0, 0, 0, 0.28);
+}
+
+.a-text {
+  position: absolute;
+  color: var(--m-red);
+  font-size: calc(18 * var(--u));
+  font-weight: 750;
+  line-height: 1.1;
+  white-space: nowrap;
+  /* The outline style: a white edge around the letters. */
+  text-shadow:
+    calc(1.5 * var(--u)) 0 0 #fff, calc(-1.5 * var(--u)) 0 0 #fff, 0 calc(1.5 * var(--u)) 0 #fff, 0 calc(-1.5 * var(--u)) 0 #fff,
+    calc(1.1 * var(--u)) calc(1.1 * var(--u)) 0 #fff, calc(-1.1 * var(--u)) calc(-1.1 * var(--u)) 0 #fff,
+    calc(1.1 * var(--u)) calc(-1.1 * var(--u)) 0 #fff, calc(-1.1 * var(--u)) calc(1.1 * var(--u)) 0 #fff,
+    0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.25);
+}
+
+/* Pixels in big blocks: what a mosaic over text looks like. */
+.a-mosaic {
+  position: absolute;
+  border-radius: calc(2 * var(--u));
+  background:
+    repeating-conic-gradient(rgba(255, 255, 255, 0.28) 0 25%, transparent 0 50%) 0 0 / calc(12 * var(--u)) calc(12 * var(--u)),
+    repeating-conic-gradient(rgba(0, 0, 0, 0.1) 0 25%, transparent 0 50%) calc(6 * var(--u)) 0 / calc(18 * var(--u)) calc(18 * var(--u)),
+    linear-gradient(90deg, #9aa3b5, #c3c8d4 30%, #8f99ad 55%, #b9bfcc 80%, #a3abbc);
+}
+
+/* A highlight dims everything around it, inside the selection only. */
+.a-clip { position: absolute; overflow: hidden; }
+.a-highlight {
+  position: absolute;
+  border-radius: calc(6 * var(--u));
+  box-shadow: 0 0 0 calc(1600 * var(--u)) rgba(0, 0, 0, 0.36);
+}
