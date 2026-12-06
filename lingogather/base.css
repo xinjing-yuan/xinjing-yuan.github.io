@@ -29,6 +29,8 @@
 [data-feature="browser"] { --tint: #45b4ff; }
 [data-feature="library"] { --tint: #8f9dff; }
 [data-feature="tags"] { --tint: #ffb84d; }
+/* The other apps' cards above the footer take a color from each app's icon. */
+[data-app="snipmark"] { --tint: #ff6f86; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -133,16 +135,15 @@ p, h1, h2, h3, h4 { margin: 0; }
     gap: .5rem 1.6rem;
     margin-inline-start: auto;
 }
-.site-nav > a, .features-menu summary, .languages summary {
+.site-nav > a, .site-header summary {
     color: var(--muted);
     font-size: .88rem;
     font-weight: 500;
     text-decoration: none;
     transition: color .2s;
 }
-.site-nav > a:hover, .features-menu summary:hover, .features-menu[open] summary,
-.languages summary:hover, .languages[open] summary { color: var(--ink); }
-.features-menu summary, .languages summary {
+.site-nav > a:hover, .site-header summary:hover, .site-header details[open] summary { color: var(--ink); }
+.site-header summary {
     display: flex;
     align-items: center;
     gap: .4rem;
@@ -150,8 +151,9 @@ p, h1, h2, h3, h4 { margin: 0; }
     list-style: none;
     cursor: pointer;
 }
-.features-menu summary::-webkit-details-marker, .languages summary::-webkit-details-marker { display: none; }
-.features-menu summary::after {
+.site-header summary::-webkit-details-marker { display: none; }
+/* menus.js runs the menus: Escape, the arrow keys, clicks elsewhere. */
+.features-menu summary::after, .apps-menu summary::after {
     content: "";
     width: .36rem;
     height: .36rem;
@@ -160,9 +162,9 @@ p, h1, h2, h3, h4 { margin: 0; }
     border-width: 0 1.5px 1.5px 0;
     transform: rotate(45deg);
 }
-.features-menu[open] summary::after { margin-block-start: .2rem; transform: rotate(225deg); }
+.features-menu[open] summary::after, .apps-menu[open] summary::after { margin-block-start: .2rem; transform: rotate(225deg); }
 
-.feature-menu-list, .languages nav {
+.feature-menu-list, .apps-menu-panel, .languages nav {
     position: absolute;
     border: 1px solid var(--line-strong);
     background: #141418;
@@ -202,6 +204,45 @@ p, h1, h2, h3, h4 { margin: 0; }
 }
 .feature-menu-title .feature-icon { color: var(--tint); font-size: 1.05rem; }
 .feature-menu-group ul { margin: .3rem 0 0; padding: 0; list-style: none; }
+
+/* More apps: xinjing's apps (apps.json), this one ticked, then the list of all of them. */
+.apps-menu { position: relative; flex: none; }
+.apps-glyph { display: none; font-size: 1.05rem; }
+.apps-menu-panel {
+    top: calc(100% + .45rem);
+    right: 0;
+    width: 23rem; /* the longest tagline (SnipMark's English one) on one line */
+    max-width: calc(100vw - 2rem);
+    padding: .35rem;
+    border-radius: .9rem;
+}
+.app-list { display: grid; gap: .1rem; margin: 0; padding: 0; list-style: none; }
+.app-item, .apps-menu-all {
+    display: flex;
+    align-items: center;
+    border-radius: .5rem;
+    text-decoration: none;
+}
+.app-item { gap: .75rem; padding: .5rem .6rem; color: var(--ink); }
+.app-item img { flex: none; width: 2.5rem; height: 2.5rem; }
+.app-item-text { display: grid; min-width: 0; }
+.app-item-name { font-size: .92rem; font-weight: 650; line-height: 1.35; }
+.app-item-tagline { color: var(--muted); font-size: .8rem; line-height: 1.4; text-wrap: balance; }
+.app-item-check { margin-inline-start: auto; color: var(--accent); font-size: 1.05rem; }
+.apps-menu-all {
+    justify-content: space-between;
+    margin-top: .35rem;
+    padding: .6rem;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 .5rem .5rem;
+    color: var(--muted);
+    font-size: .85rem;
+    font-weight: 500;
+}
+.apps-menu-all .ui-icon { color: var(--accent); font-size: 1rem; }
+.app-item:hover, .apps-menu-all:hover { background: rgb(255 255 255 / .07); }
+.apps-menu-all:hover { color: var(--ink); }
+.app-item:focus-visible, .apps-menu-all:focus-visible { outline-offset: -2px; }
 
 .languages { position: relative; flex: none; }
 .languages summary .ui-icon { font-size: 1.05rem; }
@@ -264,6 +305,50 @@ p, h1, h2, h3, h4 { margin: 0; }
 .text-link .ui-icon { color: var(--accent); }
 .text-link:hover { text-decoration: underline; }
 
+/* Other apps from xinjing, above the footer. */
+.other-apps { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+.other-apps .other-apps-title {
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+}
+.other-app-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    gap: 1rem;
+}
+.other-app {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.15rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--card-radius);
+    background:
+        radial-gradient(90% 150% at 0% 0%, color-mix(in oklab, var(--tint) 16%, transparent), transparent 65%),
+        var(--raised);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color .2s, transform .2s;
+}
+.other-app:hover { border-color: var(--line-strong); }
+.other-app img { width: 4rem; height: 4rem; }
+.other-app-text { display: grid; gap: .1rem; }
+.other-app-name { font-size: 1.1rem; font-weight: 650; line-height: 1.35; letter-spacing: -.01em; }
+.other-app-tagline { color: var(--muted); font-size: .92rem; line-height: 1.45; text-wrap: pretty; }
+.other-app-more {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    color: var(--tint);
+    font-size: .88rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); }
 .site-footer-inner {
@@ -289,7 +374,9 @@ p, h1, h2, h3, h4 { margin: 0; }
     body { font-size: 16px; }
     .site-header-inner { gap: .9rem; }
     .site-nav { gap: .5rem 1rem; }
-    .languages .language-name {
+    /* Room for the menus: the pages' links are also in the footer, and More apps shows as an icon. */
+    .site-nav > a { display: none; }
+    .languages .language-name, .apps-menu-label {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -297,12 +384,18 @@ p, h1, h2, h3, h4 { margin: 0; }
         white-space: nowrap;
         clip-path: inset(50%);
     }
+    .apps-glyph { display: block; }
+    /* Like the features menu, it opens under the whole header. */
+    .apps-menu { position: static; }
+    .apps-menu-panel { left: 0; width: auto; max-width: none; }
     .feature-menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .other-app { grid-template-columns: auto minmax(0, 1fr); gap: .35rem 1rem; padding: 1rem 1.15rem; }
+    .other-app img { grid-row: span 2; width: 3.5rem; height: 3.5rem; }
     .site-footer nav { margin-inline-start: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .button:hover { transform: translateY(-1px); }
+    .button:hover, .other-app:hover { transform: translateY(-1px); }
 }
 
 @media print {

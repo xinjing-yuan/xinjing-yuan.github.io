@@ -19,10 +19,12 @@
   <meta property="og:url" content="https://xinjing.app/lingogather/zh-hans.html">
   <meta property="og:image" content="https://xinjing.app/lingogather/screenshots/zh-hans/social.jpg?v=b3d12721">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="icon.png?v=be8d25d3">
-  <link rel="stylesheet" href="base.css?v=25b809b0">
+  <link rel="icon" href="icon-256.png?v=be8d25d3" sizes="256x256" type="image/png">
+  <link rel="apple-touch-icon" href="icon-180.png?v=e3f2ec85">
+  <link rel="stylesheet" href="base.css?v=2050e9c0">
   <link rel="stylesheet" href="home.css?v=2987ea4a">
-  <script src="feature-navigation.js?v=0f47865e" defer></script>
+  <script src="menus.js?v=1bff2d7c" defer></script>
+  <script src="feature-navigation.js?v=bb142556" defer></script>
   <script src="slides.js?v=82a76827" defer></script>
   <script src="image-viewer.js?v=f134c2e2" defer></script>
 </head>
@@ -45,6 +47,8 @@
     <symbol id="icon-library" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></symbol>
     <symbol id="icon-tags" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
     <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="icon-apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
     <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
@@ -60,7 +64,7 @@
   <header class="site-header">
     <div class="site-header-inner wrap">
       <a class="brand" href="zh-hans.html" aria-label="拾语者首页">
-        <img src="icon.png?v=be8d25d3" width="30" height="30" alt="">
+        <img src="icon-256.png?v=be8d25d3" width="30" height="30" alt="">
         <span>LingoGather</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
@@ -157,13 +161,23 @@
           </div>
         </details>
         <a href="support.html#zh-hans">支持</a>
+        <details class="apps-menu">
+          <summary><span class="apps-menu-label">更多 App</span><svg class="ui-icon apps-glyph" aria-hidden="true"><use href="#icon-apps"></use></svg></summary>
+          <div class="apps-menu-panel">
+            <ul class="app-list">
+              <li><a class="app-item" href="../snipmark/zh-hans.html"><img src="../snipmark/icon-180.png" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">在菜单栏截图、标注、贴图</span></span></a></li>
+              <li><a class="app-item" href="zh-hans.html" aria-current="true"><img src="icon-256.png?v=be8d25d3" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">适用于 macOS 的语言学习工具</span></span><svg class="ui-icon app-item-check" aria-hidden="true"><use href="#icon-check"></use></svg></a></li>
+            </ul>
+            <a class="apps-menu-all" href="../zh-hans.html">所有 App<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+        </details>
       </nav>
       <details class="languages">
         <summary><svg class="ui-icon" aria-hidden="true"><use href="#icon-globe"></use></svg><span class="visually-hidden">语言 </span><span class="language-name" lang="zh-Hans">简体中文</span></summary>
         <nav aria-label="语言">
-          <a href="index.html" lang="en" hreflang="en">English</a>
-          <a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a>
-          <a href="zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+          <a href="./#en" lang="en" hreflang="en" data-language="en">English</a>
+          <a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans" aria-current="page">简体中文</a>
+          <a href="zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a>
         </nav>
       </details>
     </div>
@@ -682,7 +696,7 @@
     </section>
 
     <section class="closing wrap" aria-labelledby="closing-title">
-      <div class="glow-icon closing-icon" aria-hidden="true"><img class="glow" src="icon.png?v=be8d25d3" alt=""><img src="icon.png?v=be8d25d3" width="128" height="128" alt=""></div>
+      <div class="glow-icon closing-icon" aria-hidden="true"><img class="glow" src="icon-256.png?v=be8d25d3" alt=""><img src="icon-256.png?v=be8d25d3" width="128" height="128" alt=""></div>
       <h2 id="closing-title">从一段熟悉的视频开始</h2>
       <p class="section-intro">选一段熟悉的视频或音频。入门指南会带你打开素材、添加字幕，并存下第一个想记住的表达。</p>
       <div class="actions">
@@ -692,9 +706,19 @@
     </section>
   </main>
 
+  <aside class="other-apps wrap" aria-labelledby="other-apps-zh-hans">
+    <h2 class="other-apps-title" id="other-apps-zh-hans">来自 xinjing 的其他 App</h2>
+    <div class="other-app-cards">
+      <a class="other-app" href="../snipmark/zh-hans.html" data-app="snipmark">
+        <img src="../snipmark/icon-180.png" width="64" height="64" alt="" loading="lazy">
+        <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">在菜单栏截图、标注、贴图</span></span>
+        <span class="other-app-more">了解更多<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+      </a>
+    </div>
+  </aside>
   <footer class="site-footer">
     <div class="site-footer-inner wrap">
-      <a class="brand" href="zh-hans.html" aria-label="拾语者首页"><img src="icon.png?v=be8d25d3" width="24" height="24" alt=""><span>LingoGather</span></a>
+      <a class="brand" href="zh-hans.html" aria-label="拾语者首页"><img src="icon-256.png?v=be8d25d3" width="24" height="24" alt=""><span>LingoGather</span></a>
       <nav aria-label="页脚">
         <a href="support.html#zh-hans">支持</a>
         <a href="privacy.html#zh-hans">隐私政策</a>

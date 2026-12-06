@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- Written by hand. build.py only updates the versions (?v=…) in its links. -->
+<!-- Written by hand. build.py updates the versions (?v=…) in its links, and writes the apps menus and the
+     other apps' cards between its build.py markers from apps.json and content/*.json. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -8,10 +9,12 @@
   <meta name="theme-color" content="#000000">
   <title>LingoGather Support · 支持 · 支援</title>
   <meta name="description" content="Getting started, frequently asked questions, system requirements and how to contact us.">
-  <link rel="icon" href="icon.png?v=be8d25d3">
-  <link rel="stylesheet" href="base.css?v=25b809b0">
-  <link rel="stylesheet" href="style.css?v=433566b6">
-  <script src="language.js?v=f975faee"></script>
+  <link rel="icon" href="icon-256.png?v=be8d25d3" sizes="256x256" type="image/png">
+  <link rel="apple-touch-icon" href="icon-180.png?v=e3f2ec85">
+  <link rel="stylesheet" href="base.css?v=2050e9c0">
+  <link rel="stylesheet" href="style.css?v=ad8c91a4">
+  <script src="language.js?v=a5d5c1a6"></script>
+  <script src="menus.js?v=1bff2d7c" defer></script>
 </head>
 <body>
   <!--
@@ -23,54 +26,93 @@
   -->
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
     <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="icon-apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
   </svg>
   <header class="site-header">
     <div class="site-header-inner wrap localized" lang="en">
-      <a class="brand" href="./" aria-label="LingoGather home"><img src="icon.png?v=be8d25d3" width="30" height="30" alt=""><span>LingoGather</span></a>
+      <a class="brand" href="./#en" aria-label="LingoGather home"><img src="icon-256.png?v=be8d25d3" width="30" height="30" alt=""><span>LingoGather</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="./#features">Features</a>
         <a href="support.html#en" aria-current="page">Support</a>
         <a href="privacy.html#en">Privacy</a>
+        <!-- build.py: apps-menu en -->
+        <details class="apps-menu">
+          <summary><span class="apps-menu-label">More apps</span><svg class="ui-icon apps-glyph" aria-hidden="true"><use href="#icon-apps"></use></svg></summary>
+          <div class="apps-menu-panel">
+            <ul class="app-list">
+              <li><a class="app-item" href="../snipmark/#en"><img src="../snipmark/icon-180.png" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">Capture, annotate and pin, from the menu bar</span></span></a></li>
+              <li><a class="app-item" href="./#en" aria-current="true"><img src="icon-256.png?v=be8d25d3" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">Language learning for Mac</span></span><svg class="ui-icon app-item-check" aria-hidden="true"><use href="#icon-check"></use></svg></a></li>
+            </ul>
+            <a class="apps-menu-all" href="../#en">All apps<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+        </details>
+        <!-- /build.py -->
       </nav>
       <details class="languages">
         <summary><svg class="ui-icon" aria-hidden="true"><use href="#icon-globe"></use></svg><span class="visually-hidden">Language </span><span class="language-name">English</span></summary>
         <nav aria-label="Language">
-          <a href="#en" lang="en" hreflang="en" aria-current="true">English</a>
-          <a href="#zh-hans" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
-          <a href="#zh-hant" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+          <a href="#en" lang="en" hreflang="en" data-language="en" aria-current="true">English</a>
+          <a href="#zh-hans" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a>
+          <a href="#zh-hant" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a>
         </nav>
       </details>
     </div>
     <div class="site-header-inner wrap localized" lang="zh-Hans">
-      <a class="brand" href="zh-hans.html" aria-label="拾语者首页"><img src="icon.png?v=be8d25d3" width="30" height="30" alt=""><span>LingoGather</span></a>
+      <a class="brand" href="zh-hans.html" aria-label="拾语者首页"><img src="icon-256.png?v=be8d25d3" width="30" height="30" alt=""><span>LingoGather</span></a>
       <nav class="site-nav" aria-label="主导航">
         <a href="zh-hans.html#features">功能</a>
         <a href="support.html#zh-hans" aria-current="page">支持</a>
         <a href="privacy.html#zh-hans">隐私政策</a>
+        <!-- build.py: apps-menu zh-hans -->
+        <details class="apps-menu">
+          <summary><span class="apps-menu-label">更多 App</span><svg class="ui-icon apps-glyph" aria-hidden="true"><use href="#icon-apps"></use></svg></summary>
+          <div class="apps-menu-panel">
+            <ul class="app-list">
+              <li><a class="app-item" href="../snipmark/zh-hans.html"><img src="../snipmark/icon-180.png" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">在菜单栏截图、标注、贴图</span></span></a></li>
+              <li><a class="app-item" href="zh-hans.html" aria-current="true"><img src="icon-256.png?v=be8d25d3" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">适用于 macOS 的语言学习工具</span></span><svg class="ui-icon app-item-check" aria-hidden="true"><use href="#icon-check"></use></svg></a></li>
+            </ul>
+            <a class="apps-menu-all" href="../zh-hans.html">所有 App<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+        </details>
+        <!-- /build.py -->
       </nav>
       <details class="languages">
         <summary><svg class="ui-icon" aria-hidden="true"><use href="#icon-globe"></use></svg><span class="visually-hidden">语言 </span><span class="language-name">简体中文</span></summary>
         <nav aria-label="语言">
-          <a href="#en" lang="en" hreflang="en">English</a>
-          <a href="#zh-hans" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a>
-          <a href="#zh-hant" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+          <a href="#en" lang="en" hreflang="en" data-language="en">English</a>
+          <a href="#zh-hans" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans" aria-current="true">简体中文</a>
+          <a href="#zh-hant" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a>
         </nav>
       </details>
     </div>
     <div class="site-header-inner wrap localized" lang="zh-Hant">
-      <a class="brand" href="zh-hant.html" aria-label="拾語者首頁"><img src="icon.png?v=be8d25d3" width="30" height="30" alt=""><span>LingoGather</span></a>
+      <a class="brand" href="zh-hant.html" aria-label="拾語者首頁"><img src="icon-256.png?v=be8d25d3" width="30" height="30" alt=""><span>LingoGather</span></a>
       <nav class="site-nav" aria-label="主導覽">
         <a href="zh-hant.html#features">功能</a>
         <a href="support.html#zh-hant" aria-current="page">支援</a>
         <a href="privacy.html#zh-hant">隱私權政策</a>
+        <!-- build.py: apps-menu zh-hant -->
+        <details class="apps-menu">
+          <summary><span class="apps-menu-label">更多 App</span><svg class="ui-icon apps-glyph" aria-hidden="true"><use href="#icon-apps"></use></svg></summary>
+          <div class="apps-menu-panel">
+            <ul class="app-list">
+              <li><a class="app-item" href="../snipmark/zh-hant.html"><img src="../snipmark/icon-180.png" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">在選單列截圖、標註、釘選</span></span></a></li>
+              <li><a class="app-item" href="zh-hant.html" aria-current="true"><img src="icon-256.png?v=be8d25d3" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">適用於 macOS 的語言學習工具</span></span><svg class="ui-icon app-item-check" aria-hidden="true"><use href="#icon-check"></use></svg></a></li>
+            </ul>
+            <a class="apps-menu-all" href="../zh-hant.html">所有 App<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+        </details>
+        <!-- /build.py -->
       </nav>
       <details class="languages">
         <summary><svg class="ui-icon" aria-hidden="true"><use href="#icon-globe"></use></svg><span class="visually-hidden">語言 </span><span class="language-name">繁體中文</span></summary>
         <nav aria-label="語言">
-          <a href="#en" lang="en" hreflang="en">English</a>
-          <a href="#zh-hans" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
-          <a href="#zh-hant" lang="zh-Hant" hreflang="zh-Hant" aria-current="true">繁體中文</a>
+          <a href="#en" lang="en" hreflang="en" data-language="en">English</a>
+          <a href="#zh-hans" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a>
+          <a href="#zh-hant" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant" aria-current="true">繁體中文</a>
         </nav>
       </details>
     </div>
@@ -79,7 +121,7 @@
   <main>
     <article class="page localized" id="en" lang="en">
       <header class="page-heading">
-        <img src="icon.png?v=be8d25d3" alt="">
+        <img src="icon-256.png?v=be8d25d3" alt="">
         <h1>LingoGather Support</h1>
         <p class="lead">New to LingoGather? Start with the three steps below. For questions, problems or ideas, write to us anytime.</p>
       </header>
@@ -187,7 +229,7 @@
 
     <article class="page localized" id="zh-hans" lang="zh-Hans">
       <header class="page-heading">
-        <img src="icon.png?v=be8d25d3" alt="">
+        <img src="icon-256.png?v=be8d25d3" alt="">
         <h1>LingoGather 支持</h1>
         <p class="lead">第一次使用，可以先看下面三步。有问题或建议，随时给我们发邮件。</p>
       </header>
@@ -295,7 +337,7 @@
 
     <article class="page localized" id="zh-hant" lang="zh-Hant">
       <header class="page-heading">
-        <img src="icon.png?v=be8d25d3" alt="">
+        <img src="icon-256.png?v=be8d25d3" alt="">
         <h1>LingoGather 支援</h1>
         <p class="lead">第一次使用，可以先看下面三步。有問題或建議，隨時寫信給我們。</p>
       </header>
@@ -402,9 +444,41 @@
     </article>
   </main>
 
+  <!-- build.py: other-apps -->
+  <aside class="other-apps wrap localized" lang="en" aria-labelledby="other-apps-en">
+    <h2 class="other-apps-title" id="other-apps-en">Other apps from xinjing</h2>
+    <div class="other-app-cards">
+      <a class="other-app" href="../snipmark/#en" data-app="snipmark">
+        <img src="../snipmark/icon-180.png" width="64" height="64" alt="" loading="lazy">
+        <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">Capture, annotate and pin, from the menu bar</span></span>
+        <span class="other-app-more">Learn more<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+      </a>
+    </div>
+  </aside>
+  <aside class="other-apps wrap localized" lang="zh-Hans" aria-labelledby="other-apps-zh-hans">
+    <h2 class="other-apps-title" id="other-apps-zh-hans">来自 xinjing 的其他 App</h2>
+    <div class="other-app-cards">
+      <a class="other-app" href="../snipmark/zh-hans.html" data-app="snipmark">
+        <img src="../snipmark/icon-180.png" width="64" height="64" alt="" loading="lazy">
+        <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">在菜单栏截图、标注、贴图</span></span>
+        <span class="other-app-more">了解更多<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+      </a>
+    </div>
+  </aside>
+  <aside class="other-apps wrap localized" lang="zh-Hant" aria-labelledby="other-apps-zh-hant">
+    <h2 class="other-apps-title" id="other-apps-zh-hant">來自 xinjing 的其他 App</h2>
+    <div class="other-app-cards">
+      <a class="other-app" href="../snipmark/zh-hant.html" data-app="snipmark">
+        <img src="../snipmark/icon-180.png" width="64" height="64" alt="" loading="lazy">
+        <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">在選單列截圖、標註、釘選</span></span>
+        <span class="other-app-more">了解更多<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+      </a>
+    </div>
+  </aside>
+  <!-- /build.py -->
   <footer class="site-footer">
     <div class="site-footer-inner wrap localized" lang="en">
-      <a class="brand" href="./" aria-label="LingoGather home"><img src="icon.png?v=be8d25d3" width="24" height="24" alt=""><span>LingoGather</span></a>
+      <a class="brand" href="./#en" aria-label="LingoGather home"><img src="icon-256.png?v=be8d25d3" width="24" height="24" alt=""><span>LingoGather</span></a>
       <nav aria-label="Footer">
         <a href="support.html#en">Support</a>
         <a href="privacy.html#en">Privacy</a>
@@ -412,7 +486,7 @@
       <span>© 2026 xinjing</span>
     </div>
     <div class="site-footer-inner wrap localized" lang="zh-Hans">
-      <a class="brand" href="zh-hans.html" aria-label="拾语者首页"><img src="icon.png?v=be8d25d3" width="24" height="24" alt=""><span>LingoGather</span></a>
+      <a class="brand" href="zh-hans.html" aria-label="拾语者首页"><img src="icon-256.png?v=be8d25d3" width="24" height="24" alt=""><span>LingoGather</span></a>
       <nav aria-label="页脚">
         <a href="support.html#zh-hans">支持</a>
         <a href="privacy.html#zh-hans">隐私政策</a>
@@ -420,7 +494,7 @@
       <span>© 2026 xinjing</span>
     </div>
     <div class="site-footer-inner wrap localized" lang="zh-Hant">
-      <a class="brand" href="zh-hant.html" aria-label="拾語者首頁"><img src="icon.png?v=be8d25d3" width="24" height="24" alt=""><span>LingoGather</span></a>
+      <a class="brand" href="zh-hant.html" aria-label="拾語者首頁"><img src="icon-256.png?v=be8d25d3" width="24" height="24" alt=""><span>LingoGather</span></a>
       <nav aria-label="頁尾">
         <a href="support.html#zh-hant">支援</a>
         <a href="privacy.html#zh-hant">隱私權政策</a>

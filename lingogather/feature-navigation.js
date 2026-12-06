@@ -4,22 +4,6 @@
     const desktopNavigation = matchMedia("(min-width: 56rem) and (min-aspect-ratio: 7/5)");
     const stories = [];
     const header = document.querySelector(".site-header");
-    const featureMenu = document.querySelector(".features-menu");
-
-    if (featureMenu) {
-        featureMenu.addEventListener("click", (event) => {
-            if (!event.target.closest("a")) return;
-            featureMenu.open = false;
-        });
-        document.addEventListener("pointerdown", (event) => {
-            if (!featureMenu.contains(event.target)) featureMenu.open = false;
-        });
-        featureMenu.addEventListener("keydown", (event) => {
-            if (event.key !== "Escape" || !featureMenu.open) return;
-            featureMenu.open = false;
-            featureMenu.querySelector("summary").focus();
-        });
-    }
 
     for (const track of document.querySelectorAll(".chapter-track")) {
         const body = track.querySelector(".chapter-body");

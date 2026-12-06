@@ -1,10 +1,12 @@
 /* The support and privacy pages, on top of base.css. */
 
-/* language.js shows one language at a time. Without it, they follow one another. */
+/* language.js shows one language at a time. Without it, the pages follow one another, under the English
+   header, other apps and footer. */
 :root[data-language="en"] .localized:not(:lang(en)),
 :root[data-language="zh-hans"] .localized:not(:lang(zh-Hans)),
 :root[data-language="zh-hant"] .localized:not(:lang(zh-Hant)),
-:root:not([data-language]) :is(header, footer) .localized:not(:lang(en)) { display: none; }
+:root:not([data-language]) :is(header, footer) .localized:not(:lang(en)),
+:root:not([data-language]) .other-apps.localized:not(:lang(en)) { display: none; }
 
 .site-nav > a[aria-current="page"] { color: var(--ink); }
 
@@ -260,6 +262,5 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
 }
 
 @media (max-width: 40rem) {
-    .site-nav > a:first-child { display: none; }
     .contents ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
