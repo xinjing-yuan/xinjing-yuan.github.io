@@ -125,6 +125,18 @@
 }
 .app-card-next-mark .icon { width: 24px; height: 24px; }
 
+/* With an odd number of apps the last one has a free half beside it: the card for the apps still being
+   made takes that half instead of a row of its own. */
+.app-card:nth-child(odd) + .app-card-next {
+  grid-column: auto;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.app-card:nth-child(odd) + .app-card-next .app-card-summary { flex: none; }
+
 @media (max-width: 900px) {
   .app-cards { grid-template-columns: minmax(0, 1fr); }
   .app-card { min-height: 0; }

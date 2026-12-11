@@ -1,0 +1,49 @@
+/*
+  Renamery's colors on top of assets/site.css, for every Renamery page. From its icon: graphite, white
+  paper and the yellow-orange pencil. Plus the Spanish pages: site.css hides the other languages' header
+  and footer only for en, zh-hant and zh-hans.
+*/
+
+:root {
+  --accent: #c2510a;
+  --accent-from: #f59e0b;
+  --accent-to: #ea580c;
+  --accent-soft: rgba(245, 158, 11, 0.13);
+  --accent-line: rgba(194, 81, 10, 0.35);
+  --link: #b4470a;
+  --focus: #d9600c;
+  --button-from: #e8810b;
+  --button-to: #d9480f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #ffb347;
+    --accent-from: #ffc04d;
+    --accent-to: #ff8a3d;
+    --accent-soft: rgba(255, 179, 71, 0.14);
+    --accent-line: rgba(255, 179, 71, 0.4);
+    --link: #ffbf66;
+    --focus: #ffb347;
+  }
+}
+
+.button-primary { box-shadow: 0 6px 18px rgba(217, 72, 15, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.button-primary:hover { box-shadow: 0 10px 26px rgba(217, 72, 15, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+
+html[data-language="es"] .localized:not([lang="es"]) { display: none; }
+
+/* On a phone the bar has no room for the name beside the Features menu and the two icon menus (Spanish
+   "Funciones" pushed it under the menu), so only the icon shows; the name stays for screen readers. */
+@media (max-width: 430px) {
+  .header-bar .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

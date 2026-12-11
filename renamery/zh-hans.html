@@ -1,0 +1,390 @@
+<!doctype html>
+<!-- Made by Renamery's website/build.py from its content files. -->
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
+  <title>Renamery：在 Mac 上批量重新命名文件</title>
+  <meta name="description" content="Renamery 在 Mac 上一次重新命名大量文件。叠加规则，改名前先看到每一个新名称，之后还能撤销整批。">
+  <link rel="canonical" href="https://xinjing.app/renamery/zh-hans.html">
+  <link rel="alternate" hreflang="en" href="https://xinjing.app/renamery/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://xinjing.app/renamery/zh-hans.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://xinjing.app/renamery/zh-hant.html">
+  <link rel="alternate" hreflang="es" href="https://xinjing.app/renamery/es.html">
+  <link rel="alternate" hreflang="x-default" href="https://xinjing.app/renamery/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Renamery：在 Mac 上批量重新命名文件">
+  <meta property="og:description" content="Renamery 在 Mac 上一次重新命名大量文件。叠加规则，改名前先看到每一个新名称，之后还能撤销整批。">
+  <meta property="og:url" content="https://xinjing.app/renamery/zh-hans.html">
+  <meta property="og:image" content="https://xinjing.app/renamery/screenshots/zh-hans/hero.avif">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon-256.png?v=3641c987" sizes="256x256" type="image/png">
+  <link rel="apple-touch-icon" href="icon-180.png?v=4d063ade">
+  <link rel="stylesheet" href="../assets/site.css?v=7bcc5a69">
+  <link rel="stylesheet" href="theme.css?v=26491bd5">
+  <link rel="stylesheet" href="home.css?v=2712c333">
+  <script src="../assets/site.js?v=679dd86a" defer></script>
+</head>
+<body>
+  <!--
+    Some icons adapted from Lucide (https://lucide.dev), ISC License.
+    Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+    All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+    Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee
+    is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE
+    INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+    ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF
+    USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+    OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 7v10"/><path d="M12 7v10"/><path d="M17 7v10"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><path d="m3 15 4-8 4 8"/><path d="M4 13h6"/><circle cx="18" cy="12" r="3"/><path d="M21 9v6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-folder-tree" viewBox="0 0 24 24"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-no-account" viewBox="0 0 24 24"><circle cx="10" cy="8" r="5"/><path d="M2 21a8 8 0 0 1 13.29-6"/><path d="m17 17 5 5"/><path d="m22 17-5 5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-place" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-privacy" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-recognize" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M12 3v18"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand" href="zh-hans.html"><img src="icon-256.png?v=3641c987" width="30" height="30" alt=""><span>Renamery</span></a>
+      <nav class="header-nav" aria-label="主导航">
+        <details class="menu features-menu">
+          <summary><span class="menu-label">功能</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+          <div class="menu-panel">
+            <ul class="feature-list">
+              <li><a href="#rules"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg>规则</a></li>
+              <li><a href="#preview"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg>预览和撤销</a></li>
+              <li><a href="#file-info"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tag"></use></svg>文件信息</a></li>
+              <li><a href="#organize"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-folder-tree"></use></svg>整理</a></li>
+              <li><a href="#privacy"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-privacy"></use></svg>隐私</a></li>
+            </ul>
+          </div>
+        </details>
+        <a class="header-link" href="support.html#zh-hans">支持</a>
+        <details class="menu apps-menu">
+          <summary><span class="menu-label">更多 App</span><svg class="icon apps-glyph" aria-hidden="true" focusable="false"><use href="#i-apps"></use></svg><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+          <div class="menu-panel">
+            <ul class="app-list">
+              <li><a class="app-item" href="zh-hans.html" aria-current="true"><img src="icon-256.png?v=3641c987" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">Renamery</span><span class="app-item-tagline">在 Mac 上批量重新命名文件</span></span><svg class="icon app-item-check" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
+              <li><a class="app-item" href="../snipmark/zh-hans.html"><img src="../snipmark/icon-256.png?v=c8738ccd" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">在菜单栏截图、标注、贴图</span></span></a></li>
+              <li><a class="app-item" href="../lingogather/zh-hans.html"><img src="../assets/apps/lingogather.png?v=be8d25d3" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">适用于 macOS 的语言学习工具</span></span></a></li>
+            </ul>
+            <a class="menu-footer" href="../zh-hans.html">所有 App<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+        </details>
+      </nav>
+      <div class="header-end">
+        <details class="menu language-menu">
+          <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg><span class="visually-hidden">语言 </span><span class="language-name">简体中文</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
+          <div class="menu-panel">
+            <ul class="language-list">
+              <li><a href="./#en" lang="en" hreflang="en" data-language="en">English</a></li>
+              <li><a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans" aria-current="true">简体中文<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
+              <li><a href="zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></li>
+              <li><a href="es.html" lang="es" hreflang="es" data-language="es">Español</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="home-sections">
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <img class="hero-icon" src="icon-256.png?v=3641c987" width="128" height="128" alt="">
+    <h1 id="hero-title">一次<wbr>重新命名<wbr>上百个文件，<wbr><em class="accent">每个新名称<wbr>先看清楚。</em></h1>
+    <p class="hero-lead">添加文件和文件夹，叠加几条规则，新名称会随着你的输入出现。列表看着对了再重新命名，改了主意之后也能撤销。</p>
+    <div class="hero-actions">
+      <span class="chip chip-dot">TestFlight 公开测试即将开始</span>
+      <a class="button button-secondary" href="#rules">看看能做什么<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+    </div>
+    <p class="hero-meta"><span>macOS 14 Sonoma 或更高版本</span><span>提供简体中文、英文和西班牙文界面</span><span>无需账户，文件留在你的 Mac 上</span></p>
+  </div>
+  <div class="hero-visual">
+    <img src="screenshots/zh-hans/hero.avif?v=aa81ceff" width="1860" height="960" alt="Renamery 的窗口：左边一条“名称模板”规则把照片改成 2026-09-09_SONY ILCE-7M4_01.JPG 这样的名称；右边的列表列出每个原名称和新名称，标出了改动的部分，还有随照片一起重新命名的 RAW 文件和实况照片视频。">
+  </div>
+</section>
+
+<section class="feature tint-warm" id="rules" aria-labelledby="rules-title">
+  <div class="feature-head">
+    <p class="eyebrow"><span class="eyebrow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg></span>规则</p>
+    <h2 id="rules-title">叠加规则，<wbr><em class="accent">每个名称<wbr>怎么变<wbr>一目了然</em></h2>
+    <p class="feature-lead">每条规则只做一件事，从上到下依次执行。关掉一条就能看出它改了什么；加个条件，让它只处理部分项目；整套规则可以存储为预置。</p>
+  </div>
+  <div class="feature-body">
+    <ul class="facts grid-4">
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pen"></use></svg></span>
+        <span class="fact-title">替换和移除</span>
+        <span class="fact-text">按文字、通配符、正则表达式或一组对照替换。按位置、括号里的文字、表情符号或空格移除字符，或者只保留需要的部分。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-text"></use></svg></span>
+        <span class="fact-title">插入和重排</span>
+        <span class="fact-text">在任意位置插入文字，把一段挪到开头或结尾，或者交换几段：“歌手 - 歌名”变成“歌名 - 歌手”。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hash"></use></svg></span>
+        <span class="fact-title">序号和数字</span>
+        <span class="fact-text">数字、字母、罗马数字或中文数字的序号，“3/12”这样带总数的写法，以及跨批次接着数的计数器。名称里已有的数字可以补零、去零或加减。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg></span>
+        <span class="fact-title">名称中的日期</span>
+        <span class="fact-text">找出各种写法的日期，比如 Dec 3, 2024、03-12-2024 或 2024年12月3日，统一改成一种格式。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-case"></use></svg></span>
+        <span class="fact-title">大小写和字符</span>
+        <span class="fact-text">首字母大写、camelCase、snake_case 和 kebab-case，iPhone 这类词保持原样。全角转半角，解码网址和 HTML 转义。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></span>
+        <span class="fact-title">整理名称</span>
+        <span class="fact-text">去掉“ 副本 2”“ (1)”这类拷贝标记、重复的扩展名，统一 jpeg 和 jpg，修好 Windows、OneDrive 或 NAS 不接受的名称。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-translate"></use></svg></span>
+        <span class="fact-title">中文</span>
+        <span class="fact-text">繁简转换（台湾、香港或传统字形），转成拼音，还能把“第十二集”改成“第12集”或反过来。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-table"></use></svg></span>
+        <span class="fact-title">列表和匹配</span>
+        <span class="fact-text">按列表或 CSV 表格给出新名称，互换两个名称，或按集数把字幕改成视频的名字：S01E02、1x02 或 第2集。</span>
+      </li>
+    </ul>
+    <p class="feature-note">也可以不用规则，直接写新名称：“以文本形式编辑新名称”把所有名称放进一个文本框里。</p>
+  </div>
+</section>
+
+<section class="feature tint-plain" id="preview" aria-labelledby="preview-title">
+  <div class="feature-head">
+    <p class="eyebrow"><span class="eyebrow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>预览和撤销</p>
+    <h2 id="preview-title"><em class="accent">你点头之前</em>，<wbr>什么都<wbr>不会动</h2>
+    <p class="feature-lead">列表把原名称和新名称并排列出，改动的部分会标出来。Renamery 在碰文件之前先检查每一个名称。</p>
+  </div>
+  <div class="feature-body">
+    <ul class="facts grid-4">
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>
+        <span class="fact-title">问题先说清楚</span>
+        <span class="fact-text">两个项目会变成同一个名称、名称里有不能用的字符、对 macOS 或 NAS 来说太长、文件被锁定：每一项都会标出来并说明原因。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg></span>
+        <span class="fact-title">要么全改，要么不改</span>
+        <span class="fact-text">一批项目要么全部改好，要么一个都不改。中途出错时，每个项目都会恢复原来的名称，就算 App 意外退出也一样。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo"></use></svg></span>
+        <span class="fact-title">几天后也能撤销</span>
+        <span class="fact-text">点一下就能撤销上次重新命名；打开“重新命名历史记录”，最近 200 批里的任何一批都能整批或部分撤销。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"></use></svg></span>
+        <span class="fact-title">记住原始名称</span>
+        <span class="fact-text">打开“记住原始名称”后，“恢复原始名称”能找回文件在第一次被 Renamery 改名之前的名称。</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="feature tint-cool" id="file-info" aria-labelledby="file-info-title">
+  <div class="feature-head">
+    <p class="eyebrow"><span class="eyebrow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tag"></use></svg></span>文件信息</p>
+    <h2 id="file-info-title">用<em class="accent">文件里的<wbr>信息</em>命名</h2>
+    <p class="feature-lead">“名称模板”用变量拼出名称。从“插入变量”菜单里选，或者直接用花括号输入。</p>
+  </div>
+  <div class="feature-body">
+    <ul class="facts grid-4">
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"></use></svg></span>
+        <span class="fact-title">日期</span>
+        <span class="fact-text"><code>{taken}</code>、<code>{created}</code> 和 <code>{modified}</code>，格式随你定，月份名称用你选的语言。相机时钟或时区不对也能偏移。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-image"></use></svg></span>
+        <span class="fact-title">照片</span>
+        <span class="fact-text">照片 EXIF 里的相机、镜头、ISO、光圈和尺寸，还有 IPTC 和 XMP 里的标题、关键词和地点。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"></use></svg></span>
+        <span class="fact-title">视频、音频和文档</span>
+        <span class="fact-text">时长、分辨率、艺人、专辑和标题；文档的标题、作者和页数；文本文件的第一行。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-place"></use></svg></span>
+        <span class="fact-title">地名</span>
+        <span class="fact-text"><code>{place}</code>、<code>{place:city}</code> 或 <code>{place:country}</code>：照片或视频拍摄地点的名称，可以选语言。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></span>
+        <span class="fact-title">聚焦</span>
+        <span class="fact-text">下载来源网站、访达标签和注释，或者任何其他聚焦属性。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-recognize"></use></svg></span>
+        <span class="fact-title">图片和 PDF 里的文字</span>
+        <span class="fact-text"><code>{text}</code> 是 Renamery 在图片或扫描 PDF 里读到的第一行。<code>{match}</code> 只取正则表达式找到的部分，比如发票号码。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-barcode"></use></svg></span>
+        <span class="fact-title">条码和二维码</span>
+        <span class="fact-text"><code>{barcode}</code> 是条码或二维码的内容，<code>{barcode:type}</code> 是它的种类。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg></span>
+        <span class="fact-title">名称片段和序号</span>
+        <span class="fact-text"><code>{name}</code>、表示下划线分隔的第二段的 <code>{part:2}</code>、上层文件夹的名称、大小、种类和序号。</span>
+      </li>
+    </ul>
+    <p class="feature-note">文字和条码都在你的 Mac 上识别。识别出的文字只会填进你在模板里放的变量；Renamery 不会自己编名称。</p>
+  </div>
+</section>
+
+<section class="feature tint-warm" id="organize" aria-labelledby="organize-title">
+  <div class="feature-head">
+    <p class="eyebrow"><span class="eyebrow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-folder-tree"></use></svg></span>整理</p>
+    <h2 id="organize-title">改好名称，<wbr><em class="accent">顺手<wbr>归好位置</em></h2>
+    <p class="feature-lead">Renamery 可以在重新命名的同时移动或拷贝项目，相关的文件也会跟在一起。</p>
+  </div>
+  <div class="feature-body">
+    <figure class="shot">
+      <img src="screenshots/zh-hans/organize.avif?v=a4b025ca" width="1860" height="960" alt="Renamery 把照片从子文件夹里移出来，放进按“拍摄年份/月”新建的文件夹：每张照片按拍摄日期得到新名称，“文件夹”一栏显示它会放进哪个月份文件夹。" loading="lazy">
+    </figure>
+    <ul class="facts grid-4">
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-folder-tree"></use></svg></span>
+        <span class="fact-title">按模式建子文件夹</span>
+        <span class="fact-text">拍摄年份、年份/月、种类或扩展名，也可以用任何变量写自己的模式，比如 <code>{taken:yyyy}/{place:city}</code>。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-folder"></use></svg></span>
+        <span class="fact-title">移出子文件夹</span>
+        <span class="fact-text">把多层文件夹里的文件集中到一处，新名称不会互相冲突。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg></span>
+        <span class="fact-title">拷贝到文件夹</span>
+        <span class="fact-text">原文件保持不动，在别处生成改好名称的拷贝。</span>
+      </li>
+      <li class="fact">
+        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"></use></svg></span>
+        <span class="fact-title">关联文件跟着走</span>
+        <span class="fact-text">实况照片的视频、JPEG 旁边的 RAW、AAE 和 XMP 编辑数据，还有字幕，都会保持相同的名称，即使你没有添加它们。</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="feature tint-cool" id="privacy" aria-labelledby="privacy-title">
+  <div class="feature-head centered">
+    <p class="eyebrow"><span class="eyebrow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-privacy"></use></svg></span>隐私</p>
+    <h2 id="privacy-title">你的文件<wbr><em class="accent">留在<wbr>你的 Mac 上</em></h2>
+    <p class="feature-lead">无需账户，无需注册，不收集任何数据。</p>
+  </div>
+  <ul class="privacy-points feature-body">
+    <li class="privacy-point">
+      <span class="bento-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"></use></svg></span>
+      <h3>在 Mac 上完成</h3>
+      <p>重新命名、预览、预置和重新命名历史记录都留在这台 Mac 上。</p>
+    </li>
+    <li class="privacy-point">
+      <span class="bento-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cpu"></use></svg></span>
+      <h3>在 Mac 上识别</h3>
+      <p>文字和条码识别用 Apple 的 Vision 在这台 Mac 上完成。</p>
+    </li>
+    <li class="privacy-point">
+      <span class="bento-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-place"></use></svg></span>
+      <h3>地名，只在你需要时</h3>
+      <p>只有用到地点变量时，照片的位置才会取整到约 100 米，发给 Apple 查询地名。</p>
+    </li>
+    <li class="privacy-point">
+      <span class="bento-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-no-account"></use></svg></span>
+      <h3>不收集任何东西</h3>
+      <p>没有统计分析、没有广告、没有账户。Renamery 不收集任何关于你或你文件的信息。</p>
+    </li>
+  </ul>
+  <p class="privacy-more"><a class="text-link" href="privacy.html#zh-hans">阅读隐私政策<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></p>
+</section>
+
+<section class="closing" aria-labelledby="closing-title">
+  <img src="icon-256.png?v=3641c987" width="112" height="112" alt="" loading="lazy">
+  <h2 id="closing-title">整理名称，<wbr><em class="accent">几秒钟的事</em></h2>
+  <p class="closing-text">Renamery 即将登陆 Mac App Store，会先在 TestFlight 开放公开测试。</p>
+  <div class="closing-actions">
+    <span class="chip chip-dot">TestFlight 公开测试即将开始</span>
+    <a class="button button-secondary" href="support.html#zh-hans">阅读使用指南<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+  </div>
+  <p class="closing-meta">macOS 14 Sonoma 或更高版本 · 简体中文、English、Español</p>
+</section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+    <section class="other-apps" aria-labelledby="other-apps-zh-hans">
+      <h2 id="other-apps-zh-hans">来自 xinjing 的其他 App</h2>
+      <div class="other-app-cards">
+        <a class="other-app theme-light" href="../snipmark/zh-hans.html">
+          <img src="../snipmark/icon-256.png?v=c8738ccd" width="64" height="64" alt="" loading="lazy">
+          <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">在菜单栏截图、标注、贴图</span></span>
+          <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
+        </a>
+        <a class="other-app theme-dark" href="../lingogather/zh-hans.html">
+          <img src="../assets/apps/lingogather.png?v=be8d25d3" width="64" height="64" alt="" loading="lazy">
+          <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">适用于 macOS 的语言学习工具</span></span>
+          <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
+        </a>
+      </div>
+    </section>
+      <div class="footer-bar">
+        <a class="brand" href="zh-hans.html"><img src="icon-256.png?v=3641c987" width="24" height="24" alt="" loading="lazy"><span>Renamery</span></a>
+        <nav class="footer-links" aria-label="页脚">
+          <a href="support.html#zh-hans">支持</a>
+          <a href="privacy.html#zh-hans">隐私政策</a>
+          <a href="mailto:support@xinjing.app">support@xinjing.app</a>
+          <a href="../zh-hans.html">所有 App</a>
+        </nav>
+        <p class="copyright">© 2026 xinjing</p>
+      </div>
+    </div>
+
+  </footer>
+</body>
+</html>
