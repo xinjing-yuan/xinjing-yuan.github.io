@@ -344,7 +344,7 @@
       <p>Renamery runs in Apple’s App Sandbox and works only with the files and folders you give it. What it keeps, it keeps on your Mac, in its own sandbox container:</p>
       <dl class="terms">
         <dt>Your files</dt>
-        <dd>Renamery reads the names of the items you add and, when a rule or the sort order needs it, information inside them: dates, a photo’s EXIF and location, video and audio details, document properties, Spotlight attributes such as Finder tags, and the text in images and PDFs. It uses this to show the new names and doesn’t keep it, except for the place names below. Files are changed only when you click Rename, and only their names and, if you choose, their folders; Copy to a Folder leaves the originals as they are. If you turn on Remember original names in Settings, each renamed item also keeps its old name in an extended attribute on the item itself.</dd>
+        <dd>Renamery reads the names of the items you add and, when a rule or the sort order needs it, information inside them: dates, a photo’s EXIF and location, video and audio details, document properties, Spotlight attributes such as Finder tags, and the text in images and PDFs. It uses this to show the new names and doesn’t keep it, except for the place names below. Files are changed only when you click Rename, and only their names and, if you choose, their folders; Copy to a Folder leaves the originals as they are. Unless you turn off Remember original names in Settings, each renamed item also keeps its old name in an extended attribute on the item itself.</dd>
 
         <dt>Rules, presets and settings</dt>
         <dd>The rules you set up, the presets you save, counters that continue from one rename to the next, and your settings. A preset you export is a file you save where you choose.</dd>
@@ -353,7 +353,7 @@
         <dd>So you can undo, Renamery keeps a record of each batch: the old and new names and where the items are. It keeps the last 200 batches.</dd>
 
         <dt>Original names</dt>
-        <dd>Off until you turn on Remember original names in Settings. Then Renamery stores each item’s name from before its first rename in an extended attribute of the file itself, so Restore Original Names can bring it back. The attribute stays with the file.</dd>
+        <dd>Renamery stores each item’s name from before its first rename in an extended attribute of the file itself, so Restore Original Names can bring it back. This is on unless you turn off Remember original names in Settings. The attribute stays with the file.</dd>
 
         <dt>Folder access</dt>
         <dd>The folders you allow Renamery to change are remembered as security-scoped bookmarks. Settings lists them, and you can remove any of them.</dd>
@@ -457,7 +457,7 @@
       <p>Renamery 运行在 Apple 的 App 沙盒里，只处理你交给它的文件和文件夹。它保存的东西都存在你的 Mac 上、它自己的沙盒容器里：</p>
       <dl class="terms">
         <dt>你的文件</dt>
-        <dd>Renamery 读取你添加的项目的名称；当规则或排序需要时，也读取文件里的信息：日期、照片的 EXIF 和位置、视频和音频信息、文档属性、访达标签等聚焦属性，以及图片和 PDF 里的文字。这些信息只用来显示新名称，不会保存，下面说的地名除外。只有在你点按“重新命名”时文件才会被更改，而且只改名称，以及你选择时所在的文件夹；“拷贝到文件夹”不会改动原文件。如果你在“设置”中打开“记住原始名称”，每个改过名的项目还会把原来的名称记在它自己的扩展属性里。</dd>
+        <dd>Renamery 读取你添加的项目的名称；当规则或排序需要时，也读取文件里的信息：日期、照片的 EXIF 和位置、视频和音频信息、文档属性、访达标签等聚焦属性，以及图片和 PDF 里的文字。这些信息只用来显示新名称，不会保存，下面说的地名除外。只有在你点按“重新命名”时文件才会被更改，而且只改名称，以及你选择时所在的文件夹；“拷贝到文件夹”不会改动原文件。除非你在“设置”中关闭“记住原始名称”，每个改过名的项目还会把原来的名称记在它自己的扩展属性里。</dd>
 
         <dt>规则、预置和设置</dt>
         <dd>你设置的规则、存储的预置、跨批次接着数的计数器，以及你的设置。导出的预置是你自己选位置存储的文件。</dd>
@@ -466,7 +466,7 @@
         <dd>为了能撤销，Renamery 会记录每一批：新旧名称和项目所在的位置。它保留最近 200 批。</dd>
 
         <dt>原始名称</dt>
-        <dd>默认关闭。你在设置里打开“记住原始名称”后，Renamery 会把每个项目第一次被改名前的名称存进文件本身的扩展属性，“恢复原始名称”才能把它找回来。这个属性跟着文件走。</dd>
+        <dd>Renamery 会把每个项目第一次被改名前的名称存进文件本身的扩展属性，“恢复原始名称”才能把它找回来。这项功能默认打开，可以在设置里关闭“记住原始名称”。这个属性跟着文件走。</dd>
 
         <dt>文件夹访问权限</dt>
         <dd>你允许 Renamery 更改的文件夹以安全范围书签的形式记住。设置里列出了它们，你可以移除其中任何一个。</dd>
@@ -570,7 +570,7 @@
       <p>Renamery 在 Apple 的 App 沙盒裡執行，只處理你交給它的檔案和檔案夾。它保存的東西都存在你的 Mac 上、它自己的沙盒容器裡：</p>
       <dl class="terms">
         <dt>你的檔案</dt>
-        <dd>Renamery 讀取你加入的項目的名稱；當規則或排序需要時，也讀取檔案裡的資訊：日期、照片的 EXIF 和位置、影片和音訊資訊、文件屬性、Finder 標籤等 Spotlight 屬性，以及圖片和 PDF 裡的文字。這些資訊只用來顯示新名稱，不會保存，下面說的地名除外。只有在你按下 Rename 時檔案才會被更改，而且只改名稱，以及你選擇時所在的檔案夾；Copy to a Folder 不會改動原檔案。如果你在 Settings 裡打開 Remember original names，每個改過名的項目還會把原來的名稱記在它自己的延伸屬性裡。</dd>
+        <dd>Renamery 讀取你加入的項目的名稱；當規則或排序需要時，也讀取檔案裡的資訊：日期、照片的 EXIF 和位置、影片和音訊資訊、文件屬性、Finder 標籤等 Spotlight 屬性，以及圖片和 PDF 裡的文字。這些資訊只用來顯示新名稱，不會保存，下面說的地名除外。只有在你按下 Rename 時檔案才會被更改，而且只改名稱，以及你選擇時所在的檔案夾；Copy to a Folder 不會改動原檔案。除非你在 Settings 裡關閉 Remember original names，每個改過名的項目還會把原來的名稱記在它自己的延伸屬性裡。</dd>
 
         <dt>規則、預設組和設定</dt>
         <dd>你設定的規則、儲存的預設組、跨批次接著數的計數器，以及你的設定。輸出的預設組是你自己選位置儲存的檔案。</dd>
@@ -579,7 +579,7 @@
         <dd>為了能還原，Renamery 會記錄每一批：新舊名稱和項目所在的位置。它保留最近 200 批。</dd>
 
         <dt>原始名稱</dt>
-        <dd>預設關閉。你在設定裡打開 Remember original names 後，Renamery 會把每個項目第一次被改名前的名稱存進檔案本身的延伸屬性，Restore Original Names 才能把它找回來。這個屬性跟著檔案走。</dd>
+        <dd>Renamery 會把每個項目第一次被改名前的名稱存進檔案本身的延伸屬性，Restore Original Names 才能把它找回來。這項功能預設打開，可以在 Settings 裡關閉 Remember original names。這個屬性跟著檔案走。</dd>
 
         <dt>檔案夾取用權限</dt>
         <dd>你允許 Renamery 更改的檔案夾以安全範圍書籤的形式記住。設定裡列出了它們，你可以移除其中任何一個。</dd>
@@ -683,7 +683,7 @@
       <p>Renamery funciona dentro del App Sandbox de Apple y solo trabaja con los archivos y carpetas que le das. Lo que guarda, lo guarda en tu Mac, en su propio contenedor:</p>
       <dl class="terms">
         <dt>Tus archivos</dt>
-        <dd>Renamery lee los nombres de los ítems que añades y, cuando una regla o el orden lo necesitan, datos que contienen: fechas, el EXIF y la ubicación de una foto, datos de vídeo y audio, propiedades de documentos, atributos de Spotlight como las etiquetas del Finder, y el texto de imágenes y PDF. Los usa para mostrar los nombres nuevos y no los guarda, salvo los nombres de lugares que se explican abajo. Los archivos solo cambian cuando haces clic en Renombrar, y solo cambian su nombre y, si lo eliges, su carpeta; Copiar en una carpeta deja los originales como están. Si activas Recordar nombres originales en Ajustes, cada ítem renombrado guarda además su nombre anterior en un atributo extendido del propio ítem.</dd>
+        <dd>Renamery lee los nombres de los ítems que añades y, cuando una regla o el orden lo necesitan, datos que contienen: fechas, el EXIF y la ubicación de una foto, datos de vídeo y audio, propiedades de documentos, atributos de Spotlight como las etiquetas del Finder, y el texto de imágenes y PDF. Los usa para mostrar los nombres nuevos y no los guarda, salvo los nombres de lugares que se explican abajo. Los archivos solo cambian cuando haces clic en Renombrar, y solo cambian su nombre y, si lo eliges, su carpeta; Copiar en una carpeta deja los originales como están. Salvo que desactives Recordar nombres originales en Ajustes, cada ítem renombrado guarda además su nombre anterior en un atributo extendido del propio ítem.</dd>
 
         <dt>Reglas, preajustes y ajustes</dt>
         <dd>Las reglas que configuras, los preajustes que guardas, los contadores que siguen de un renombrado al siguiente y tus ajustes. Un preajuste que exportas es un archivo que guardas donde quieras.</dd>
@@ -692,7 +692,7 @@
         <dd>Para que puedas deshacer, Renamery guarda un registro de cada lote: los nombres antiguos y nuevos y dónde están los ítems. Conserva los últimos 200 lotes.</dd>
 
         <dt>Nombres originales</dt>
-        <dd>Desactivado hasta que actives Recordar nombres originales en Ajustes. Entonces Renamery guarda el nombre que tenía cada ítem antes de su primer renombrado en un atributo extendido del propio archivo, para que Restaurar nombres originales pueda recuperarlo. El atributo se queda con el archivo.</dd>
+        <dd>Renamery guarda el nombre que tenía cada ítem antes de su primer renombrado en un atributo extendido del propio archivo, para que Restaurar nombres originales pueda recuperarlo. Está activado salvo que desactives Recordar nombres originales en Ajustes. El atributo se queda con el archivo.</dd>
 
         <dt>Acceso a carpetas</dt>
         <dd>Las carpetas que permites cambiar a Renamery se recuerdan como marcadores con ámbito de seguridad. Ajustes las muestra y puedes quitar cualquiera.</dd>
