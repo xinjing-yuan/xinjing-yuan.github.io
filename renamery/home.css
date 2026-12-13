@@ -246,9 +246,12 @@
   width: 100%;
   height: auto;
   margin-top: 14px;
-  border-radius: 18px;
+  border-radius: 2.4% / 4.27%;  /* the window's own corners, at any size */
   background: #fff;
   box-shadow: 0 0 0 1px var(--line), 0 14px 32px rgba(16, 18, 24, 0.13);
+}
+@media (max-width: 40rem) {
+  .job img { border-radius: 18px; }  /* the square pictures */
 }
 @media (min-width: 1161px) {
   .job-title { display: none; }  /* the tab says it */

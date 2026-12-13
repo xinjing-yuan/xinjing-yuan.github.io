@@ -296,7 +296,7 @@
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg></span>
         <h3>Add rules</h3>
-        <p>Click + above the rules, or choose one from the Rules menu. Add as many as you need; they run from top to bottom.</p>
+        <p>Click one of the rules in the sidebar. To add more, click + above the rules or use the Rules menu; they run from top to bottom.</p>
       </li>
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>
@@ -363,7 +363,7 @@
       <p>File › Clear List empties the list; your files aren’t touched. Use View › Sort By to put the list in order before numbering. To arrange it by hand, drag rows, or choose View › Move Up or Move Down (⌥⌘↑, ⌥⌘↓); either switches Sort By to Manual Order by itself.</p>
 
       <h3 id="en-rules">Rules and the preview</h3>
-      <p>Each rule is a card in the sidebar. Rules run from top to bottom, and each card shows what its rule makes of an example item. Turn a rule off with its checkbox, collapse it, or remove it.</p>
+      <p>Each rule is a card in the sidebar. Rules run from top to bottom, and each card shows what its rule makes of an example item. Click an option to use it: the one in use is blue. Turn a rule off with its checkbox, collapse it, or remove it.</p>
       <p>Most rules work on the name, the extension, or both: a rule’s In setting chooses. To apply a rule to only some items, click its Add a Condition button: files or folders, certain extensions, names that contain or match some text, size or date.</p>
       <p>The list shows each original name and its new name, with the change highlighted. All Items, Changes and Skipped, at the bottom left of the window in the status bar, filter it. Rules › Save Rules as Preset… keeps a set of rules for later; Export Rules… and Import Preset… move them between Macs.</p>
       <p>To type new names yourself, choose Edit › Edit New Names as Text. Edit › Swap Names swaps the names of two selected items.</p>
@@ -379,7 +379,7 @@
       <p>To go back further, choose Edit › Restore Original Names. Renamery keeps each item’s name from before it first renamed it, so this works even after other renames. If you don’t want that, turn off Remember original names in Renamery › Settings.</p>
 
       <h3 id="en-leave-out">Leaving items out</h3>
-      <p>Each row starts with a mark. Green means the item will be renamed with the others. Click the mark to leave the item out, and it turns into an empty circle; click it again to bring the item back. If the row is one of several you’ve selected, the click changes them all, and so does the Space bar.</p>
+      <p>Each row starts with a mark. A green check means the item takes part, even when its name stays the same; a gray minus, that it’s skipped; an orange triangle, that there’s a warning. Click the mark to leave the item out, and it turns into an empty circle; click it again to bring the item back. If the row is one of several you’ve selected, the click changes them all, and so does the Space bar.</p>
       <p>The shortcut menu does the same and says how many items it changes, such as Exclude 4 Items from Rename or Include 2 Items Again. The Edit menu has Exclude Selected Items, Include Selected Items and Include All Items. To leave out all but a few, select those few, choose Edit › Invert Selection (⇧⌘I), and exclude what’s selected now.</p>
       <p>Items you leave out keep their names and aren’t counted when numbering.</p>
 
@@ -446,7 +446,6 @@
           <div class="answer">
             <p>An item keeps its current name when its new name can’t be used. Click Skipped at the bottom left of the window to see these items; each one says why, and holding the pointer over it gives the details. The usual reasons:</p>
             <ul>
-              <li>The rules don’t change it (No change).</li>
               <li>Another item would get the same name, or the folder already has an item with it. Turn on Add a number under When Names Clash to number them instead.</li>
               <li>A variable has no value for this item, such as a photo without a date taken, a file without text to recognize, or a name not in the list.</li>
               <li>The name isn’t allowed on a Mac: empty, “.” or “..”, containing “/” or “:”, or too long. (Characters only Windows refuses are a warning: the item is still renamed.)</li>
@@ -493,7 +492,7 @@
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg></span>
         <h3>添加规则</h3>
-        <p>点按规则上方的 +，或者从“规则”菜单里选一条。需要几条就加几条，它们从上到下依次执行。</p>
+        <p>点按边栏里列出的一条规则。想再加几条，点按规则上方的 +，或者用“规则”菜单；它们从上到下依次执行。</p>
       </li>
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>
@@ -560,7 +559,7 @@
       <p>“文件”›“清空列表”会清空列表，不会动你的文件。编号之前可以用“显示”›“排序方式”给列表排序。想手动排列，直接拖移行，或者选取“显示”›“上移”“下移”（⌥⌘↑、⌥⌘↓）；这样做时“排序方式”会自动变成“手动排列”。</p>
 
       <h3 id="zh-hans-rules">规则和预览</h3>
-      <p>每条规则是边栏里的一张卡片。规则从上到下依次执行，每张卡片都会显示它把示例项目改成什么。用复选框关掉一条规则，也可以折叠或移除它。</p>
+      <p>每条规则是边栏里的一张卡片。规则从上到下依次执行，每张卡片都会显示它把示例项目改成什么。选项都摆在卡片上，点一下就用上，正在用的是蓝色。用复选框关掉一条规则，也可以折叠或移除它。</p>
       <p>大多数规则可以作用于名称、扩展名或两者，由规则里的“范围”设置决定。想让规则只处理部分项目，点按它的“添加条件”按钮：文件或文件夹、特定扩展名、包含或符合某段文字的名称、大小或日期。</p>
       <p>列表列出每个原名称和新名称，并标出改动。窗口左下角状态栏里的“全部”“有更改”“不适用”用来筛选。“规则”›“将规则存储为预置…”保存一套规则；“导出规则…”和“导入预置…”可以在不同的 Mac 之间带走它们。</p>
       <p>想自己写新名称，选取“编辑”›“以文本形式编辑新名称…”。“编辑”›“互换名称”会互换两个所选项目的名称。</p>
@@ -576,7 +575,7 @@
       <p>想找回更早的名称，选取“编辑”›“恢复原始名称”。Renamery 会记下每个项目第一次被它改名之前的名称，中间改过几次都能找回来。不需要的话，可以在“Renamery”›“设置”里关闭“记住原始名称”。</p>
 
       <h3 id="zh-hans-leave-out">排除项目</h3>
-      <p>每一行的开头有一个标记。绿色表示这个项目会一起重新命名。点一下标记，项目就被排除，标记变成空心圆；再点一下就加回来。如果这一行是所选的几行之一，点一下会作用于所有选中的行；按空格键也一样。</p>
+      <p>每一行的开头有一个标记。绿色对勾表示这个项目参与重新命名，名称不变的也一样；灰色减号表示不适用；橙色三角表示有警告。点一下标记，项目就被排除，标记变成空心圆；再点一下就加回来。如果这一行是所选的几行之一，点一下会作用于所有选中的行；按空格键也一样。</p>
       <p>右键菜单里也能操作，并且写明会影响几个项目，比如“不重新命名 4 个项目”“取消排除 2 个项目”。“编辑”菜单里有“排除所选项目”“包括所选项目”和“包括所有项目”。只想保留几个时，先选中它们，再选取“编辑”›“反选”（⇧⌘I），然后排除。</p>
       <p>被排除的项目保留原名称，编号时也不算它们。</p>
 
@@ -643,7 +642,6 @@
           <div class="answer">
             <p>新名称用不了时，项目会保留当前名称。点按窗口左下角的“不适用”就能看到这些项目，每个都写着原因，把指针放在上面可以看详细说明。常见原因：</p>
             <ul>
-              <li>规则没有改动它（无更改）。</li>
               <li>另一个项目会得到同一个名称，或者文件夹里已经有这个名称。把“名称冲突时”改成“添加编号”，就会改为加上编号。</li>
               <li>某个变量对这个项目没有值，比如没有拍摄日期的照片、识别不到文字的文件，或者不在列表里的名称。</li>
               <li>名称在 Mac 上不被允许：为空、是“.”或“..”、含有“/”或“:”，或者太长。（只有 Windows 不接受的字符只是警告，项目照样会重新命名。）</li>
@@ -690,7 +688,7 @@
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg></span>
         <h3>加入規則</h3>
-        <p>按一下規則上方的 +，或從「規則」選單選一條。需要幾條就加幾條，它們從上到下依序執行。</p>
+        <p>按一下側邊欄裡列出的一條規則。想再加幾條，按規則上方的 +，或用「規則」選單；它們從上到下依序執行。</p>
       </li>
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>
@@ -757,7 +755,7 @@
       <p>「檔案」›「清空列表」會清空列表，不會動你的檔案。編號之前可以用「顯示方式」›「排序方式」排序列表。想手動排列，直接拖移列，或選擇「顯示方式」›「向上移動」、「向下移動」（⌥⌘↑、⌥⌘↓）；這樣做時「排序方式」會自動變成「手動順序」。</p>
 
       <h3 id="zh-hant-rules">規則和預覽</h3>
-      <p>每條規則是側邊欄裡的一張卡片。規則從上到下依序執行，每張卡片都會顯示它把範例項目改成什麼。用註記框關掉一條規則，也可以收合或移除它。</p>
+      <p>每條規則是側邊欄裡的一張卡片。規則從上到下依序執行，每張卡片都會顯示它把範例項目改成什麼。選項都排在卡片上，按一下就用上，正在用的是藍色。用註記框關掉一條規則，也可以收合或移除它。</p>
       <p>大多數規則可以作用於名稱、副檔名或兩者，由規則裡的「範圍」設定決定。想讓規則只處理部分項目，按一下它的「加入條件」按鈕：檔案或檔案夾、特定副檔名、包含或符合某段文字的名稱、大小或日期。</p>
       <p>列表列出每個原名稱和新名稱，並標示改動。視窗左下角狀態列裡的「全部」、「有更動」、「不適用」用來篩選。「規則」›「將規則儲存為預設組⋯」儲存一套規則；「輸出規則⋯」和「輸入預設組⋯」可以在不同的 Mac 之間帶著走。</p>
       <p>想自己寫新名稱，選擇「編輯」›「以文字編輯新名稱⋯」。「編輯」›「互換名稱」會互換兩個所選項目的名稱。</p>
@@ -773,7 +771,7 @@
       <p>想找回更早的名稱，選擇「編輯」›「回復原始名稱」。Renamery 會記下每個項目第一次被它改名之前的名稱，中間改過幾次都能找回來。不需要的話，可以在「Renamery」›「設定」裡關閉「記住原始名稱」。</p>
 
       <h3 id="zh-hant-leave-out">排除項目</h3>
-      <p>每一列的開頭有一個標記。綠色表示這個項目會一起重新命名。按一下標記，項目就會排除，標記變成空心圓；再按一下就加回來。如果這一列是所選的幾列之一，按一下會作用於所有選取的列；按空白鍵也一樣。</p>
+      <p>每一列的開頭有一個標記。綠色勾號表示這個項目參與重新命名，名稱不變的也一樣；灰色減號表示不適用；橘色三角形表示有警告。按一下標記，項目就會排除，標記變成空心圓；再按一下就加回來。如果這一列是所選的幾列之一，按一下會作用於所有選取的列；按空白鍵也一樣。</p>
       <p>右鍵選單裡也能操作，並且寫明會影響幾個項目，例如「不重新命名 4 個項目」、「取消排除 2 個項目」。「編輯」選單裡有「排除所選項目」、「包含所選項目」和「包含所有項目」。只想保留幾個時，先選取它們，再選擇「編輯」›「反向選取」（⇧⌘I），然後排除。</p>
       <p>排除的項目保留原名稱，編號時也不算它們。</p>
 
@@ -840,7 +838,6 @@
           <div class="answer">
             <p>新名稱用不了時，項目會保留目前的名稱。按一下視窗左下角的「不適用」就能看到這些項目，每個都寫著原因，把指標停在上面可以看詳細說明。常見原因：</p>
             <ul>
-              <li>規則沒有改動它（無更動）。</li>
               <li>另一個項目會得到同一個名稱，或檔案夾裡已經有這個名稱。把「名稱衝突時」改成「加上編號」，就會改為加上編號。</li>
               <li>某個變數對這個項目沒有值，例如沒有拍攝日期的照片、辨識不到文字的檔案，或不在列表裡的名稱。</li>
               <li>名稱在 Mac 上不被允許：空白、是「.」或「..」、含有「/」或「:」，或太長。（只有 Windows 不接受的字元只是警告，項目照樣會重新命名。）</li>
@@ -887,7 +884,7 @@
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg></span>
         <h3>Añade reglas</h3>
-        <p>Haz clic en + encima de las reglas o elige una en el menú Reglas. Añade las que necesites; se aplican de arriba abajo.</p>
+        <p>Haz clic en una de las reglas de la barra lateral. Para añadir más, haz clic en + encima de las reglas o usa el menú Reglas; se aplican de arriba abajo.</p>
       </li>
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>
@@ -954,7 +951,7 @@
       <p>Archivo › Vaciar lista vacía la lista sin tocar tus archivos. Usa Visualización › Ordenar por para ordenar la lista antes de numerar. Para ordenarla a mano, arrastra las filas o elige Visualización › Subir o Bajar (⌥⌘↑, ⌥⌘↓); así Ordenar por pasa solo a Orden manual.</p>
 
       <h3 id="es-rules">Reglas y vista previa</h3>
-      <p>Cada regla es una tarjeta en la barra lateral. Las reglas se aplican de arriba abajo y cada tarjeta muestra lo que su regla hace con un ítem de ejemplo. Desactiva una regla con su casilla, contráela o quítala.</p>
+      <p>Cada regla es una tarjeta en la barra lateral. Las reglas se aplican de arriba abajo y cada tarjeta muestra lo que su regla hace con un ítem de ejemplo. Haz clic en una opción para usarla: la que está en uso es azul. Desactiva una regla con su casilla, contráela o quítala.</p>
       <p>La mayoría de las reglas actúan sobre el nombre, la extensión o ambos, según su ajuste En. Para aplicar una regla solo a algunos ítems, haz clic en su botón Añadir una condición: archivos o carpetas, ciertas extensiones, nombres que contienen o cumplen un texto, tamaño o fecha.</p>
       <p>La lista muestra cada nombre original y su nombre nuevo, con el cambio resaltado. Todos, Cambios y Omitidos, abajo a la izquierda de la ventana, en la barra de estado, la filtran. Reglas › Guardar reglas como preajuste… guarda un conjunto de reglas para más tarde; Exportar reglas… e Importar preajuste… las llevan de un Mac a otro.</p>
       <p>Para escribir tú los nombres nuevos, elige Edición › Editar nombres nuevos como texto. Edición › Intercambiar nombres intercambia los nombres de dos ítems seleccionados.</p>
@@ -970,7 +967,7 @@
       <p>Para volver más atrás, elige Edición › Restaurar nombres originales. Renamery guarda el nombre que tenía cada ítem antes de renombrarlo por primera vez, así que lo recupera aunque se haya renombrado después. Si no lo quieres, desactiva Recordar nombres originales en Renamery › Ajustes.</p>
 
       <h3 id="es-leave-out">Dejar ítems fuera</h3>
-      <p>Cada fila empieza con una marca. El verde indica que el ítem se renombrará con los demás. Haz clic en la marca para dejarlo fuera y se convertirá en un círculo vacío; otro clic lo vuelve a incluir. Si la fila es una de varias seleccionadas, el clic las cambia todas, igual que la barra espaciadora.</p>
+      <p>Cada fila empieza con una marca. Una marca verde indica que el ítem participa, aunque su nombre no cambie; un signo menos gris, que se omite; un triángulo naranja, que hay una advertencia. Haz clic en la marca para dejar el ítem fuera y se convertirá en un círculo vacío; otro clic lo vuelve a incluir. Si la fila es una de varias seleccionadas, el clic las cambia todas, igual que la barra espaciadora.</p>
       <p>El menú contextual hace lo mismo y dice cuántos ítems cambia, como Excluir 4 ítems del renombrado o Volver a incluir 2 ítems. En el menú Edición están Excluir los ítems seleccionados, Incluir los ítems seleccionados e Incluir todos los ítems. Para dejar fuera todos menos unos pocos, selecciona esos pocos, elige Edición › Invertir selección (⇧⌘I) y exclúyelos.</p>
       <p>Los ítems que dejas fuera conservan su nombre y no cuentan al numerar.</p>
 
@@ -1037,7 +1034,6 @@
           <div class="answer">
             <p>Un ítem conserva su nombre actual cuando su nombre nuevo no se puede usar. Haz clic en Omitidos, abajo a la izquierda de la ventana para ver estos ítems; cada uno dice por qué, y al dejar el puntero encima se ven los detalles. Los motivos más comunes:</p>
             <ul>
-              <li>Las reglas no lo cambian (Sin cambios).</li>
               <li>Otro ítem acabaría con el mismo nombre, o la carpeta ya tiene un ítem con ese nombre. Activa Añadir un número en Si los nombres coinciden para numerarlos.</li>
               <li>Una variable no tiene valor para este ítem, como una foto sin fecha de captura, un archivo sin texto que reconocer o un nombre que no está en la lista.</li>
               <li>El nombre no está permitido en un Mac: vacío, “.” o “..”, con “/” o “:”, o demasiado largo. (Los caracteres que solo Windows rechaza son un aviso: el ítem se renombra igual.)</li>
