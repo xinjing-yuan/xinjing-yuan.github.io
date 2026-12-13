@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://xinjing.app/renamery/privacy.html">
   <link rel="icon" href="icon-256.png?v=3641c987" sizes="256x256" type="image/png">
   <link rel="apple-touch-icon" href="icon-180.png?v=4d063ade">
-  <link rel="stylesheet" href="../assets/site.css?v=7bcc5a69">
+  <link rel="stylesheet" href="../assets/site.css?v=2c8b0701">
   <link rel="stylesheet" href="theme.css?v=26491bd5">
   <link rel="stylesheet" href="document.css?v=5aaa6061">
   <script>
@@ -514,7 +514,7 @@
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"></use></svg></span>
         <h3>一切都在你的 Mac 上完成</h3>
-        <p>你的檔案、檔名、規則和重新命名紀錄都留在你的 Mac 上。</p>
+        <p>你的檔案、檔名、規則和重新命名記錄都留在你的 Mac 上。</p>
       </li>
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye-off"></use></svg></span>
@@ -570,23 +570,23 @@
       <p>Renamery 在 Apple 的 App 沙盒裡執行，只處理你交給它的檔案和檔案夾。它保存的東西都存在你的 Mac 上、它自己的沙盒容器裡：</p>
       <dl class="terms">
         <dt>你的檔案</dt>
-        <dd>Renamery 讀取你加入的項目的名稱；當規則或排序需要時，也讀取檔案裡的資訊：日期、照片的 EXIF 和位置、影片和音訊資訊、文件屬性、Finder 標籤等 Spotlight 屬性，以及圖片和 PDF 裡的文字。這些資訊只用來顯示新名稱，不會保存，下面說的地名除外。只有在你按下 Rename 時檔案才會被更改，而且只改名稱，以及你選擇時所在的檔案夾；Copy to a Folder 不會改動原檔案。除非你在 Settings 裡關閉 Remember original names，每個改過名的項目還會把原來的名稱記在它自己的延伸屬性裡。</dd>
+        <dd>Renamery 讀取你加入的項目的名稱；當規則或排序需要時，也讀取檔案裡的資訊：日期、照片的 EXIF 和位置、影片和音訊資訊、文件屬性、Finder 標籤等 Spotlight 屬性，以及圖片和 PDF 裡的文字。這些資訊只用來顯示新名稱，不會保存，下面說的地名除外。只有在你按下「重新命名」時檔案才會被更改，而且只改名稱，以及你選擇時所在的檔案夾；「拷貝到檔案夾」不會改動原始檔。除非你在「設定」裡關閉「記住原始名稱」，每個改過名的項目還會把原來的名稱記在它自己的延伸屬性裡。</dd>
 
         <dt>規則、預設組和設定</dt>
         <dd>你設定的規則、儲存的預設組、跨批次接著數的計數器，以及你的設定。輸出的預設組是你自己選位置儲存的檔案。</dd>
 
-        <dt>重新命名紀錄</dt>
+        <dt>重新命名記錄</dt>
         <dd>為了能還原，Renamery 會記錄每一批：新舊名稱和項目所在的位置。它保留最近 200 批。</dd>
 
         <dt>原始名稱</dt>
-        <dd>Renamery 會把每個項目第一次被改名前的名稱存進檔案本身的延伸屬性，Restore Original Names 才能把它找回來。這項功能預設打開，可以在 Settings 裡關閉 Remember original names。這個屬性跟著檔案走。</dd>
+        <dd>Renamery 會把每個項目第一次被改名前的名稱存進檔案本身的延伸屬性，「回復原始名稱」才能把它找回來。這項功能預設打開，可以在「設定」裡關閉「記住原始名稱」。這個屬性跟著檔案走。</dd>
 
         <dt>檔案夾取用權限</dt>
         <dd>你允許 Renamery 更改的檔案夾以安全範圍書籤的形式記住。設定裡列出了它們，你可以移除其中任何一個。</dd>
       </dl>
 
       <h2 id="zh-hant-places">地名</h2>
-      <p>這是 Renamery 唯一會連上網路的情況。當名稱範本或子檔案夾模式用到地點變數，例如 <code>{place}</code> 或 <code>{place:city}</code>，Renamery 會讀取每張照片或每段影片裡記錄的位置，取整到約 100 公尺（0.001°），連同你選的語言一起傳給 Apple 的地理編碼服務（Core Location 的 CLGeocoder），以取得地名。不會傳送檔案的其他任何資訊，Renamery 也不會傳送任何東西給我們。</p>
+      <p>這是 Renamery 唯一會連上網路的情況。當名稱樣板或子檔案夾模式用到地點變數，例如 <code>{place}</code> 或 <code>{place:city}</code>，Renamery 會讀取每張照片或每段影片裡記錄的位置，取整到約 100 公尺（0.001°），連同你選的語言一起傳給 Apple 的地理編碼服務（Core Location 的 CLGeocoder），以取得地名。不會傳送檔案的其他任何資訊，Renamery 也不會傳送任何東西給我們。</p>
       <p>查詢結果快取在你 Mac 上 Renamery 的容器裡，同一個地點不會重複查詢。Apple 收到的資訊適用 Apple 的隱私權政策。如果你不用地點變數，任何位置都不會離開你的 Mac。</p>
 
       <h2 id="zh-hant-recognition">文字和條碼辨識</h2>
@@ -733,12 +733,12 @@
     <section class="other-apps" aria-labelledby="other-apps-en">
       <h2 id="other-apps-en">Other apps from xinjing</h2>
       <div class="other-app-cards">
-        <a class="other-app theme-light" href="../snipmark/#en">
+        <a class="other-app" href="../snipmark/#en">
           <img src="../snipmark/icon-256.png?v=c8738ccd" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">Capture, annotate and pin, from the menu bar</span></span>
           <span class="other-app-more">Learn more<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>
-        <a class="other-app theme-dark" href="../lingogather/#en">
+        <a class="other-app" href="../lingogather/#en">
           <img src="../assets/apps/lingogather.png?v=be8d25d3" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">Language learning for Mac</span></span>
           <span class="other-app-more">Learn more<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
@@ -761,12 +761,12 @@
     <section class="other-apps" aria-labelledby="other-apps-zh-hans">
       <h2 id="other-apps-zh-hans">来自 xinjing 的其他 App</h2>
       <div class="other-app-cards">
-        <a class="other-app theme-light" href="../snipmark/zh-hans.html">
+        <a class="other-app" href="../snipmark/zh-hans.html">
           <img src="../snipmark/icon-256.png?v=c8738ccd" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">在菜单栏截图、标注、贴图</span></span>
           <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>
-        <a class="other-app theme-dark" href="../lingogather/zh-hans.html">
+        <a class="other-app" href="../lingogather/zh-hans.html">
           <img src="../assets/apps/lingogather.png?v=be8d25d3" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">适用于 macOS 的语言学习工具</span></span>
           <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
@@ -789,12 +789,12 @@
     <section class="other-apps" aria-labelledby="other-apps-zh-hant">
       <h2 id="other-apps-zh-hant">來自 xinjing 的其他 App</h2>
       <div class="other-app-cards">
-        <a class="other-app theme-light" href="../snipmark/zh-hant.html">
+        <a class="other-app" href="../snipmark/zh-hant.html">
           <img src="../snipmark/icon-256.png?v=c8738ccd" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">在選單列截圖、標註、釘選</span></span>
           <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>
-        <a class="other-app theme-dark" href="../lingogather/zh-hant.html">
+        <a class="other-app" href="../lingogather/zh-hant.html">
           <img src="../assets/apps/lingogather.png?v=be8d25d3" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">適用於 macOS 的語言學習工具</span></span>
           <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
@@ -817,12 +817,12 @@
     <section class="other-apps" aria-labelledby="other-apps-es">
       <h2 id="other-apps-es">Otras apps de xinjing</h2>
       <div class="other-app-cards">
-        <a class="other-app theme-light" href="../snipmark/#en">
+        <a class="other-app" href="../snipmark/#en">
           <img src="../snipmark/icon-256.png?v=c8738ccd" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">Capture, annotate and pin, from the menu bar</span></span>
           <span class="other-app-more">Más información<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>
-        <a class="other-app theme-dark" href="../lingogather/#en">
+        <a class="other-app" href="../lingogather/#en">
           <img src="../assets/apps/lingogather.png?v=be8d25d3" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">Language learning for Mac</span></span>
           <span class="other-app-more">Más información<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>

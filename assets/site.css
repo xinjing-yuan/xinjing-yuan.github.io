@@ -604,14 +604,6 @@ button.tag:hover { border-color: var(--line-strong); color: var(--text); }
   white-space: nowrap;
 }
 .other-app-more .icon { width: 15px; height: 15px; }
-/* LingoGather's own pages are dark: its card says so in both appearances. */
-.other-app.theme-dark {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: radial-gradient(120% 140% at 0% 0%, #2a3242 0%, #121620 60%, #0c0f15 100%);
-  color: #f3f4f6;
-}
-.other-app.theme-dark .other-app-tagline { color: #aab0bb; }
-.other-app.theme-dark .other-app-more { color: #8fd3ff; }
 
 @media (prefers-reduced-motion: no-preference) {
   .other-app:hover { transform: translateY(-2px); }

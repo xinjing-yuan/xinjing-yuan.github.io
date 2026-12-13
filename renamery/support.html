@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://xinjing.app/renamery/support.html">
   <link rel="icon" href="icon-256.png?v=3641c987" sizes="256x256" type="image/png">
   <link rel="apple-touch-icon" href="icon-180.png?v=4d063ade">
-  <link rel="stylesheet" href="../assets/site.css?v=7bcc5a69">
+  <link rel="stylesheet" href="../assets/site.css?v=2c8b0701">
   <link rel="stylesheet" href="theme.css?v=26491bd5">
   <link rel="stylesheet" href="document.css?v=5aaa6061">
   <script>
@@ -379,7 +379,9 @@
       <p>To go back further, choose Edit › Restore Original Names. Renamery keeps each item’s name from before it first renamed it, so this works even after other renames. If you don’t want that, turn off Remember original names in Renamery › Settings.</p>
 
       <h3 id="en-leave-out">Leaving items out</h3>
-      <p>Untick the checkbox at the start of a row to leave that item as it is, or select rows and press Space to switch them all. Edit › Exclude Selected Items and Include Selected Items do the same from the menu, and Edit › Include All Items ticks every item again. Items you leave out keep their names and aren’t counted when numbering.</p>
+      <p>Each row starts with a mark. Green means the item will be renamed with the others. Click the mark to leave the item out, and it turns into an empty circle; click it again to bring the item back. If the row is one of several you’ve selected, the click changes them all, and so does the Space bar.</p>
+      <p>The shortcut menu does the same and says how many items it changes, such as Exclude 4 Items from Rename or Include 2 Items Again. The Edit menu has Exclude Selected Items, Include Selected Items and Include All Items. To leave out all but a few, select those few, choose Edit › Invert Selection (⇧⌘I), and exclude what’s selected now.</p>
+      <p>Items you leave out keep their names and aren’t counted when numbering.</p>
 
       <h3 id="en-folders">Moving and copying into folders</h3>
       <p>The Action menu in the toolbar (also File › Action) chooses what Rename does:</p>
@@ -449,20 +451,20 @@
               <li>A variable has no value for this item, such as a photo without a date taken, a file without text to recognize, or a name not in the list.</li>
               <li>The name isn’t allowed on a Mac: empty, “.” or “..”, containing “/” or “:”, or too long. (Characters only Windows refuses are a warning: the item is still renamed.)</li>
               <li>The item is locked in Finder’s Get Info window, or Renamery doesn’t have access to its folder yet.</li>
-              <li>You left it out with its checkbox.</li>
+              <li>You left it out with the mark in front of it.</li>
             </ul>
           </div>
         </details>
         <details id="en-undo-later">
           <summary>Can I undo a rename after quitting Renamery?</summary>
           <div class="answer">
-            <p>Yes. Rename History keeps the last 200 batches on your Mac across restarts. If Renamery stops in the middle of a rename, it offers to put the original names back the next time it opens.</p>
+            <p>Yes, and there’s no time limit. Rename History keeps the last 200 batches on your Mac across restarts. If Renamery stops in the middle of a rename, it offers to put the original names back the next time it opens.</p>
           </div>
         </details>
       </div>
 
       <h2 id="en-requirements">System requirements</h2>
-      <p>macOS 14 Sonoma or later. Renamery’s interface is in English, Simplified Chinese and Spanish: choose one with Language at the top of Renamery › Settings, and Renamery uses it after it relaunches.</p>
+      <p>macOS 14 Sonoma or later. Renamery’s interface is in English, Simplified Chinese, Traditional Chinese and Spanish: choose one with Language at the top of Renamery › Settings, and Renamery uses it after it relaunches.</p>
       <p>The Help menu opens this guide (Renamery Help), the Renamery website, the privacy policy and the acknowledgements.</p>
     </div>
   </div>
@@ -574,7 +576,9 @@
       <p>想找回更早的名称，选取“编辑”›“恢复原始名称”。Renamery 会记下每个项目第一次被它改名之前的名称，中间改过几次都能找回来。不需要的话，可以在“Renamery”›“设置”里关闭“记住原始名称”。</p>
 
       <h3 id="zh-hans-leave-out">排除项目</h3>
-      <p>取消勾选行首的复选框，这个项目就保持原样；选中几行后按空格键，可以一起切换。“编辑”菜单里的“排除所选项目”和“包括所选项目”作用相同，“编辑”›“包括所有项目”会把全部项目勾选回来。被排除的项目保留原名称，编号时也不算它们。</p>
+      <p>每一行的开头有一个标记。绿色表示这个项目会一起重新命名。点一下标记，项目就被排除，标记变成空心圆；再点一下就加回来。如果这一行是所选的几行之一，点一下会作用于所有选中的行；按空格键也一样。</p>
+      <p>右键菜单里也能操作，并且写明会影响几个项目，比如“不重新命名 4 个项目”“取消排除 2 个项目”。“编辑”菜单里有“排除所选项目”“包括所选项目”和“包括所有项目”。只想保留几个时，先选中它们，再选取“编辑”›“反选”（⇧⌘I），然后排除。</p>
+      <p>被排除的项目保留原名称，编号时也不算它们。</p>
 
       <h3 id="zh-hans-folders">移动和拷贝到文件夹</h3>
       <p>工具栏里的“操作”菜单（也在“文件”›“操作”）决定“重新命名”做什么：</p>
@@ -644,20 +648,20 @@
               <li>某个变量对这个项目没有值，比如没有拍摄日期的照片、识别不到文字的文件，或者不在列表里的名称。</li>
               <li>名称在 Mac 上不被允许：为空、是“.”或“..”、含有“/”或“:”，或者太长。（只有 Windows 不接受的字符只是警告，项目照样会重新命名。）</li>
               <li>项目在访达的“显示简介”里被锁定，或者 Renamery 还没有访问它所在文件夹的权限。</li>
-              <li>你取消勾选了它。</li>
+              <li>你用它前面的标记把它排除了。</li>
             </ul>
           </div>
         </details>
         <details id="zh-hans-undo-later">
           <summary>退出 Renamery 后还能撤销吗？</summary>
           <div class="answer">
-            <p>能。“重新命名历史记录”把最近 200 批保存在你的 Mac 上，重新启动后也还在。如果 Renamery 在重新命名途中停止，下次打开时会提出恢复原来的名称。</p>
+            <p>能，没有时间限制。“重新命名历史记录”把最近 200 批保存在你的 Mac 上，重新启动后也还在。如果 Renamery 在重新命名途中停止，下次打开时会提出恢复原来的名称。</p>
           </div>
         </details>
       </div>
 
       <h2 id="zh-hans-requirements">系统要求</h2>
-      <p>macOS 14 Sonoma 或更高版本。Renamery 的界面提供简体中文、英文和西班牙文，可以在“Renamery”›“设置”顶部的“语言”里选择，重新启动 Renamery 后生效。</p>
+      <p>macOS 14 Sonoma 或更高版本。Renamery 的界面提供简体中文、繁体中文、英文和西班牙文，可以在“Renamery”›“设置”顶部的“语言”里选择，重新启动 Renamery 后生效。</p>
       <p>“帮助”菜单里有“Renamery 帮助”（就是这份指南）、“Renamery 网站”、“隐私政策”和“致谢”。</p>
     </div>
   </div>
@@ -672,7 +676,7 @@
       <a class="button button-primary" href="mailto:support@xinjing.app?subject=Renamery"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>寫信給我們</a>
       <a class="doc-address" href="mailto:support@xinjing.app?subject=Renamery">support@xinjing.app</a>
     </div>
-    <p class="doc-hint">Renamery 的介面目前有英文、簡體中文和西班牙文，沒有繁體中文；以下的選單和按鈕名稱以英文介面為準。寫信時請告訴我們你的 macOS 版本；方便的話，附上幾個名稱的例子：原本是什麼，你希望改成什麼。</p>
+    <p class="doc-hint">寫信時請告訴我們你的 macOS 版本；方便的話，附上幾個名稱的例子：原本是什麼，你希望改成什麼。</p>
   </header>
 
   <section class="doc-band" aria-labelledby="zh-hant-start">
@@ -681,22 +685,22 @@
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></span>
         <h3>加入檔案</h3>
-        <p>把檔案或檔案夾拖進視窗或 Dock 裡的 Renamery 圖示，或選擇 File › Add Files。</p>
+        <p>把檔案或檔案夾拖進視窗或 Dock 裡的 Renamery 圖示，或選擇「檔案」›「加入檔案⋯」。</p>
       </li>
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg></span>
         <h3>加入規則</h3>
-        <p>按一下規則上方的 +，或從 Rules 選單選一條。需要幾條就加幾條，它們從上到下依序執行。</p>
+        <p>按一下規則上方的 +，或從「規則」選單選一條。需要幾條就加幾條，它們從上到下依序執行。</p>
       </li>
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>
         <h3>看預覽</h3>
-        <p>New Name 欄會隨著你的輸入變化。不能使用新名稱的項目會說明原因。</p>
+        <p>「新名稱」欄會隨著你的輸入變化。不能使用新名稱的項目會說明原因。</p>
       </li>
       <li class="doc-card">
         <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo"></use></svg></span>
         <h3>重新命名，或還原</h3>
-        <p>按一下 Rename。改變主意？用工具列的 Undo 按鈕或 Rename History 還原。</p>
+        <p>按一下「重新命名」。改變主意？用工具列的還原按鈕或「重新命名記錄」還原。</p>
       </li>
     </ol>
   </section>
@@ -710,7 +714,7 @@
             <li><a href="#zh-hant-adding">加入檔案</a></li>
             <li><a href="#zh-hant-rules">規則和預覽</a></li>
             <li><a href="#zh-hant-renaming">重新命名</a></li>
-            <li><a href="#zh-hant-undo">還原和紀錄</a></li>
+            <li><a href="#zh-hant-undo">還原和記錄</a></li>
             <li><a href="#zh-hant-leave-out">排除項目</a></li>
             <li><a href="#zh-hant-folders">搬移和拷貝到檔案夾</a></li>
             <li><a href="#zh-hant-variables">檔案資訊和變數</a></li>
@@ -731,7 +735,7 @@
               <li><a href="#zh-hant-adding">加入檔案</a></li>
               <li><a href="#zh-hant-rules">規則和預覽</a></li>
               <li><a href="#zh-hant-renaming">重新命名</a></li>
-              <li><a href="#zh-hant-undo">還原和紀錄</a></li>
+              <li><a href="#zh-hant-undo">還原和記錄</a></li>
               <li><a href="#zh-hant-leave-out">排除項目</a></li>
               <li><a href="#zh-hant-folders">搬移和拷貝到檔案夾</a></li>
               <li><a href="#zh-hant-variables">檔案資訊和變數</a></li>
@@ -748,43 +752,45 @@
       <h2 id="zh-hant-guide">使用指南</h2>
 
       <h3 id="zh-hant-adding">加入檔案</h3>
-      <p>把檔案和檔案夾拖進視窗或 Dock 圖示，選擇 File › Add Files… 或 Add Folder…，或在 Finder 裡選取項目，從右鍵選單選擇「服務」›「Rename with Renamery」。</p>
-      <p>加入檔案夾時，Renamery 會列出它裡面的項目。在 Renamery › Settings › Adding Folders 裡，可以改成連子檔案夾裡的一起重新命名，或只重新命名檔案夾本身，也可以選擇是否列出其中的檔案夾和隱藏檔案。</p>
-      <p>File › Clear List 會清空列表，不會動你的檔案。編號之前可以用 View › Sort By 排序列表。想手動排列，直接拖移列，或選擇 View › Move Up、Move Down（⌥⌘↑、⌥⌘↓）；這樣做時 Sort By 會自動變成 Manual Order。</p>
+      <p>把檔案和檔案夾拖進視窗或 Dock 圖示，選擇「檔案」›「加入檔案⋯」或「加入檔案夾⋯」，或在 Finder 裡選取項目，從右鍵選單選擇「服務」›「使用 Renamery 重新命名」。</p>
+      <p>加入檔案夾時，Renamery 會列出它裡面的項目。在「Renamery」›「設定」›「加入檔案夾」裡，可以改成連子檔案夾裡的一起重新命名，或只重新命名檔案夾本身，也可以選擇是否列出其中的檔案夾和隱藏檔案。</p>
+      <p>「檔案」›「清空列表」會清空列表，不會動你的檔案。編號之前可以用「顯示方式」›「排序方式」排序列表。想手動排列，直接拖移列，或選擇「顯示方式」›「向上移動」、「向下移動」（⌥⌘↑、⌥⌘↓）；這樣做時「排序方式」會自動變成「手動順序」。</p>
 
       <h3 id="zh-hant-rules">規則和預覽</h3>
-      <p>每條規則是側邊欄裡的一張卡片。規則從上到下依序執行，每張卡片都會顯示它把範例項目改成什麼。用核取框關掉一條規則，也可以收合或移除它。</p>
-      <p>大多數規則可以作用於名稱、副檔名或兩者，由規則裡的 In 設定決定。想讓規則只處理部分項目，按一下它的 Add a Condition 按鈕：檔案或檔案夾、特定副檔名、包含或符合某段文字的名稱、大小或日期。</p>
-      <p>列表列出每個原名稱和新名稱，並標示改動。視窗左下角狀態列裡的 All Items、Changes、Skipped 用來篩選。Rules › Save Rules as Preset… 儲存一套規則；Export Rules… 和 Import Preset… 可以在不同的 Mac 之間帶著走。</p>
-      <p>想自己寫新名稱，選擇 Edit › Edit New Names as Text。Edit › Swap Names 會互換兩個所選項目的名稱。</p>
+      <p>每條規則是側邊欄裡的一張卡片。規則從上到下依序執行，每張卡片都會顯示它把範例項目改成什麼。用註記框關掉一條規則，也可以收合或移除它。</p>
+      <p>大多數規則可以作用於名稱、副檔名或兩者，由規則裡的「範圍」設定決定。想讓規則只處理部分項目，按一下它的「加入條件」按鈕：檔案或檔案夾、特定副檔名、包含或符合某段文字的名稱、大小或日期。</p>
+      <p>列表列出每個原名稱和新名稱，並標示改動。視窗左下角狀態列裡的「全部」、「有更動」、「不適用」用來篩選。「規則」›「將規則儲存為預設組⋯」儲存一套規則；「輸出規則⋯」和「輸入預設組⋯」可以在不同的 Mac 之間帶著走。</p>
+      <p>想自己寫新名稱，選擇「編輯」›「以文字編輯新名稱⋯」。「編輯」›「互換名稱」會互換兩個所選項目的名稱。</p>
 
       <h3 id="zh-hant-renaming">重新命名</h3>
-      <p>按一下右下角的 Rename。按鈕上的數字是要重新命名的項目數，把指標停在按鈕上可以看到完整說明。Renamery 先檢查每一個新名稱，然後整批重新命名；如果中途出錯，就一個都不改：已經改好的項目會恢復原本的名稱。</p>
-      <p>兩個項目會得到同一個名稱時，由側邊欄的 When Names Clash 決定：Leave those items unchanged（保留不變）或 Add a number（加上編號）。</p>
+      <p>按一下右下角的「重新命名」。按鈕上的數字是要重新命名的項目數，把指標停在按鈕上可以看到完整說明。Renamery 先檢查每一個新名稱，然後整批重新命名；如果中途出錯，就一個都不改：已經改好的項目會回復原本的名稱。</p>
+      <p>兩個項目會得到同一個名稱時，由側邊欄的「名稱衝突時」決定：「這些項目保持不變」或「加上編號」。</p>
       <p>Renamery 第一次重新命名某個檔案夾裡的項目時，需要你的許可。請看<a href="#zh-hant-folder-access">為什麼 Renamery 要我允許取用檔案夾？</a></p>
 
-      <h3 id="zh-hant-undo">還原和紀錄</h3>
-      <p>剛重新命名完，按一下工具列的 Undo，或選擇 Edit › Undo Last Rename。Window › Rename History 列出最近 200 批。選一批後按 Undo Whole Batch，或選其中幾個項目按 Undo Selected Items。Export CSV… 會儲存一份新舊名稱對照表。</p>
-      <p>重新命名之後被搬移、改名或刪除的項目，還原時會保留目前的名稱；那一批仍留在紀錄裡。</p>
-      <p>想找回更早的名稱，選擇 Edit › Restore Original Names。Renamery 會記下每個項目第一次被它改名之前的名稱，中間改過幾次都能找回來。不需要的話，可以在 Renamery › Settings 關閉 Remember original names。</p>
+      <h3 id="zh-hant-undo">還原和記錄</h3>
+      <p>剛重新命名完，按一下工具列的還原按鈕，或選擇「編輯」›「還原上次重新命名」。「視窗」›「重新命名記錄」列出最近 200 批。選一批後按「還原整個批次」，或選其中幾個項目按「還原所選項目」。「輸出 CSV⋯」會儲存一份新舊名稱對照表。</p>
+      <p>重新命名之後被搬移、改名或刪除的項目，還原時會保留目前的名稱；那一批仍留在記錄裡。</p>
+      <p>想找回更早的名稱，選擇「編輯」›「回復原始名稱」。Renamery 會記下每個項目第一次被它改名之前的名稱，中間改過幾次都能找回來。不需要的話，可以在「Renamery」›「設定」裡關閉「記住原始名稱」。</p>
 
       <h3 id="zh-hant-leave-out">排除項目</h3>
-      <p>取消勾選列首的核取框，這個項目就保持原樣；選取幾列後按空白鍵，可以一起切換。Edit 選單裡的 Exclude Selected Items 和 Include Selected Items 作用相同，Edit › Include All Items 會把全部項目勾回來。被排除的項目保留原名稱，編號時也不算它們。</p>
+      <p>每一列的開頭有一個標記。綠色表示這個項目會一起重新命名。按一下標記，項目就會排除，標記變成空心圓；再按一下就加回來。如果這一列是所選的幾列之一，按一下會作用於所有選取的列；按空白鍵也一樣。</p>
+      <p>右鍵選單裡也能操作，並且寫明會影響幾個項目，例如「不重新命名 4 個項目」、「取消排除 2 個項目」。「編輯」選單裡有「排除所選項目」、「包含所選項目」和「包含所有項目」。只想保留幾個時，先選取它們，再選擇「編輯」›「反向選取」（⇧⌘I），然後排除。</p>
+      <p>排除的項目保留原名稱，編號時也不算它們。</p>
 
       <h3 id="zh-hant-folders">搬移和拷貝到檔案夾</h3>
-      <p>工具列裡的 Action 選單（也在 File › Action）決定 Rename 做什麼：</p>
+      <p>工具列裡的「動作」選單（也在「檔案」›「動作」）決定「重新命名」做什麼：</p>
       <ul>
-        <li><strong>Rename in Place</strong>：在原處重新命名。</li>
-        <li><strong>Move Out of Subfolders</strong>：把你加入的檔案夾裡各個子檔案夾中的檔案移到這個檔案夾，或移到你用 File › Choose Destination Folder… 選的檔案夾。按一下 Add Files in Subfolders 把它們列出來。</li>
-        <li><strong>Copy to a Folder</strong>：原檔保持不動，在另一個檔案夾裡產生改好名稱的拷貝。</li>
+        <li><strong>在原處重新命名</strong>：項目留在原來的位置。</li>
+        <li><strong>移出子檔案夾</strong>：把你加入的檔案夾裡各個子檔案夾中的檔案移到這個檔案夾，或移到你用「檔案」›「選擇目標檔案夾⋯」選的檔案夾。按一下「加入子檔案夾中的檔案」把它們列出來。</li>
+        <li><strong>拷貝到檔案夾</strong>：原始檔保持不動，在另一個檔案夾裡產生改好名稱的拷貝。</li>
       </ul>
-      <p>搬移或拷貝時，Subfolders 可以把項目分進檔案夾：拍攝年份、拍攝年份/月、拍攝年份/月/日、項目種類、副檔名，或 Custom Pattern（自訂模式），例如 <code>{taken:yyyy}/{kind}</code>。不存在的檔案夾會新建，還原這一批時如果它們是空的，會再刪掉。模式填不出來的項目留在原處。</p>
+      <p>搬移或拷貝時，「子檔案夾」可以把項目分進檔案夾：「拍攝年份」、「拍攝年份/月」、「拍攝年份/月/日」、「項目種類」、「副檔名」，或「自訂模式」，例如 <code>{taken:yyyy}/{kind}</code>。不存在的檔案夾會新建，還原這一批時如果它們是空的，會再刪掉。模式填不出來的項目留在原處。</p>
 
       <h3 id="zh-hant-variables">檔案資訊和變數</h3>
-      <p>Name Template 規則用變數拼出名稱。從它的 Insert Variable 選單選，或用大括號直接輸入：</p>
+      <p>「名稱樣板」規則用變數拼出名稱。從它的「插入變數」選單選，或用大括號直接輸入：</p>
       <ul>
         <li><code>{name}</code>、<code>{ext}</code>、<code>{part:2}</code>（底線分隔的第二段；<code>{part:-1:-}</code> 是連字號分隔的最後一段）、<code>{parent}</code>（所在檔案夾的名稱）和 <code>{n:3}</code>（三位數的序號）。</li>
-        <li>日期：<code>{taken}</code>、<code>{created}</code>、<code>{modified}</code> 和 <code>{now}</code>，冒號後面寫格式，例如 <code>{taken:yyyy-MM-dd}</code>。Names In 決定月份和星期用哪種語言。Date Taken 下面可以平移相機時鐘、延後新一天的開始，沒有拍攝日期的項目可以改用檔案日期。</li>
+        <li>日期：<code>{taken}</code>、<code>{created}</code>、<code>{modified}</code> 和 <code>{now}</code>，冒號後面寫格式，例如 <code>{taken:yyyy-MM-dd}</code>。「名稱語言」決定月份和星期用哪種語言。「拍攝日期」下面可以平移相機時鐘、延後新一天的開始，沒有拍攝日期的項目可以改用檔案日期。</li>
         <li>照片：<code>{camera}</code>、<code>{lens}</code>、<code>{iso}</code>、<code>{aperture}</code>、<code>{pixels}</code>，以及 IPTC 或 XMP 的 <code>{title}</code>、<code>{keywords}</code>、<code>{city}</code> 和 <code>{country}</code>。</li>
         <li>影片和音訊：<code>{duration}</code>、<code>{resolution}</code>、<code>{artist}</code>、<code>{album}</code>、<code>{track}</code> 等。文件：<code>{title}</code>、<code>{author}</code>、<code>{pages}</code>，以及文字檔第一行 <code>{firstline}</code>。</li>
         <li>地點：<code>{place}</code>、<code>{place:city}</code>、<code>{place:region}</code> 或 <code>{place:country}</code>，來自照片或影片的拍攝位置。Renamery 透過 Apple 的地理編碼服務查詢，所以需要連上網路，詳見<a href="privacy.html#zh-hant-places">隱私權政策</a>。</li>
@@ -797,28 +803,28 @@
       <p>有三個變數用的是圖片或 PDF 第一頁上顯示的內容。Renamery 用 Apple 的 Vision 在你的 Mac 上讀取；PDF 本身帶有文字時直接用它的文字。</p>
       <ul>
         <li><code>{text}</code> 是第一行文字，最多 40 個字元（要更長用 <code>{text:80}</code>）。</li>
-        <li><code>{match}</code> 是規則的 Text Pattern（一個正規表示式）在文字裡找到的內容。模式裡有括號時，取第一對括號裡的部分；<code>{match:2}</code> 取第二對。</li>
-        <li><code>{barcode}</code> 是第一個條碼或 QR 碼的內容，<code>{barcode:type}</code> 是它的種類，例如 QR 或 EAN-13。</li>
+        <li><code>{match}</code> 是規則的「文字模式」（一個正規表示式）在文字裡找到的內容。模式裡有括號時，取第一對括號裡的部分；<code>{match:2}</code> 取第二對。</li>
+        <li><code>{barcode}</code> 是第一個條碼或行動條碼的內容，<code>{barcode:type}</code> 是它的種類，例如 QR 或 EAN-13。</li>
       </ul>
       <p>辨識出的文字只會用在你放了這些變數的地方。什麼都沒找到的項目保留原名稱。Renamery 不會自己編名稱。</p>
 
       <h3 id="zh-hant-sidecars">相關檔案</h3>
-      <p>有些檔案跟著另一個檔案：原況照片的影片、JPEG 或 HEIC 照片旁的 RAW 檔、AAE 和 XMP 編輯資料，以及影片旁的字幕。Renamery 會把它們和所屬項目一起重新命名、一起搬移或拷貝、一起還原，即使你沒有把它們加進列表。它們顯示在列表裡所屬項目的下面。想分開重新命名，在 Renamery › Settings 關掉 Rename attached files with their item。</p>
+      <p>有些檔案跟著另一個檔案：原況照片的影片、JPEG 或 HEIC 照片旁的 RAW 檔、AAE 和 XMP 編輯資料，以及影片旁的字幕。Renamery 會把它們和所屬項目一起重新命名、一起搬移或拷貝、一起還原，即使你沒有把它們加進列表。它們顯示在列表裡所屬項目的下面。想分開重新命名，在「Renamery」›「設定」裡關掉「隨項目一起重新命名相關檔案」。</p>
 
       <h2 id="zh-hant-faq">常見問題</h2>
       <div class="faq">
         <details id="zh-hant-folder-access">
           <summary>為什麼 Renamery 要我允許取用檔案夾？</summary>
           <div class="answer">
-            <p>Renamery 在 Apple 的 App 沙盒裡執行。加入檔案讓 Renamery 可以讀取它，但重新命名會更改檔案所在的檔案夾，而 macOS 只允許 App 更改你選過的檔案夾。需要時 Renamery 會顯示 Allow Access…：選這個檔案夾，或它的上層檔案夾，例如你的個人專屬檔案夾，這樣裡面的檔案夾就不會再問。</p>
-            <p>Renamery 會記住這些檔案夾。Renamery › Settings › Folders Renamery May Change 列出了它們，按一下 Remove 可以取消。</p>
+            <p>Renamery 在 Apple 的 App 沙盒裡執行。加入檔案讓 Renamery 可以讀取它，但重新命名會更改檔案所在的檔案夾，而 macOS 只允許 App 更改你選過的檔案夾。需要時 Renamery 會顯示「允許取用⋯」：選這個檔案夾，或它的上層檔案夾，例如你的個人專屬檔案夾，這樣裡面的檔案夾就不會再問。</p>
+            <p>Renamery 會記住這些檔案夾。「Renamery」›「設定」›「Renamery 可更改的檔案夾」列出了它們，按一下「移除」可以取消。</p>
           </div>
         </details>
         <details id="zh-hant-finder-service">
           <summary>怎麼直接從 Finder 重新命名？</summary>
           <div class="answer">
-            <p>在 Finder 裡選取檔案或檔案夾，按住 Control 鍵並按一下，選擇「服務」›「Rename with Renamery」。Renamery 會打開，並把它們放進列表。</p>
-            <p>如果看不到這一項，先打開一次 Renamery，再到「系統設定」›「鍵盤」›「鍵盤快速鍵」›「服務」›「檔案和檔案夾」，確認「Rename with Renamery」已勾選。</p>
+            <p>在 Finder 裡選取檔案或檔案夾，按住 Control 鍵並按一下，選擇「服務」›「使用 Renamery 重新命名」。Renamery 會打開，並把它們放進列表。</p>
+            <p>如果看不到這一項，先打開一次 Renamery，再到「系統設定」›「鍵盤」›「鍵盤快速鍵」›「服務」›「檔案和檔案夾」，確認「使用 Renamery 重新命名」已勾選。</p>
           </div>
         </details>
         <details id="zh-hant-no-extension">
@@ -826,34 +832,34 @@
           <div class="answer">
             <p>Renamery 在最後一個句點處把名稱分開：<em>Report.final.pdf</em> 的名稱是 <em>Report.final</em>，副檔名是 <em>pdf</em>；<em>tar.gz</em> 這樣的複合副檔名會保持在一起。沒有句點的名稱，例如 <em>README</em>，就沒有副檔名，作用於副檔名的規則不會動它。</p>
             <p>句點後面接著空格或超過 16 個字元時，不算副檔名（<em>Dr. Smith notes</em>）；檔案夾也從來沒有副檔名，所以 <em>Photos.2024</em> 會保留句點。App 這類套件算作檔案。</p>
-            <p>想幫沒有副檔名的檔案加上副檔名，用 Fix Extensions 的 Change the extension to。它只改名稱，不改檔案內容。</p>
+            <p>想幫沒有副檔名的檔案加上副檔名，用「修正副檔名」裡的「將副檔名改為」。它只改名稱，不改檔案內容。</p>
           </div>
         </details>
         <details id="zh-hant-skipped">
-          <summary>為什麼有的項目被略過（Skipped）？</summary>
+          <summary>為什麼有的項目「不適用」？</summary>
           <div class="answer">
-            <p>新名稱用不了時，項目會保留目前的名稱。按一下視窗左下角的 Skipped 就能看到這些項目，每個都寫著原因，把指標停在上面可以看詳細說明。常見原因：</p>
+            <p>新名稱用不了時，項目會保留目前的名稱。按一下視窗左下角的「不適用」就能看到這些項目，每個都寫著原因，把指標停在上面可以看詳細說明。常見原因：</p>
             <ul>
-              <li>規則沒有改動它（No change）。</li>
-              <li>另一個項目會得到同一個名稱，或檔案夾裡已經有這個名稱。把 When Names Clash 改成 Add a number，就會改為加上編號。</li>
+              <li>規則沒有改動它（無更動）。</li>
+              <li>另一個項目會得到同一個名稱，或檔案夾裡已經有這個名稱。把「名稱衝突時」改成「加上編號」，就會改為加上編號。</li>
               <li>某個變數對這個項目沒有值，例如沒有拍攝日期的照片、辨識不到文字的檔案，或不在列表裡的名稱。</li>
               <li>名稱在 Mac 上不被允許：空白、是「.」或「..」、含有「/」或「:」，或太長。（只有 Windows 不接受的字元只是警告，項目照樣會重新命名。）</li>
               <li>項目在 Finder 的「取得資訊」裡被鎖定，或 Renamery 還沒有取用它所在檔案夾的權限。</li>
-              <li>你取消勾選了它。</li>
+              <li>你用它前面的標記把它排除了。</li>
             </ul>
           </div>
         </details>
         <details id="zh-hant-undo-later">
           <summary>結束 Renamery 後還能還原嗎？</summary>
           <div class="answer">
-            <p>可以。Rename History 把最近 200 批保存在你的 Mac 上，重新開機後也還在。如果 Renamery 在重新命名途中停止，下次打開時會提議恢復原本的名稱。</p>
+            <p>可以，沒有時間限制。「重新命名記錄」把最近 200 批保存在你的 Mac 上，重新開機後也還在。如果 Renamery 在重新命名途中停止，下次打開時會提議回復原本的名稱。</p>
           </div>
         </details>
       </div>
 
       <h2 id="zh-hant-requirements">系統需求</h2>
-      <p>macOS 14 Sonoma 或以上版本。Renamery 的介面提供英文、簡體中文和西班牙文，可以在 Renamery › Settings 最上方的 Language 選擇，重新啟動 Renamery 後生效。</p>
-      <p>Help 選單裡有 Renamery Help（就是這份指南）、Renamery Website、Privacy Policy 和 Acknowledgements。</p>
+      <p>macOS 14 Sonoma 或以上版本。Renamery 的介面提供繁體中文、簡體中文、英文和西班牙文，可以在「Renamery」›「設定」最上方的「語言」選擇，重新啟動 Renamery 後生效。</p>
+      <p>「輔助說明」選單裡有「Renamery 輔助說明」（就是這份指南）、「Renamery 網站」、「隱私權政策」和「版權宣告」。</p>
     </div>
   </div>
 </section>
@@ -964,7 +970,9 @@
       <p>Para volver más atrás, elige Edición › Restaurar nombres originales. Renamery guarda el nombre que tenía cada ítem antes de renombrarlo por primera vez, así que lo recupera aunque se haya renombrado después. Si no lo quieres, desactiva Recordar nombres originales en Renamery › Ajustes.</p>
 
       <h3 id="es-leave-out">Dejar ítems fuera</h3>
-      <p>Desmarca la casilla al principio de una fila para dejar ese ítem como está, o selecciona filas y pulsa la barra espaciadora para cambiarlas todas. Edición › Excluir los ítems seleccionados e Incluir los ítems seleccionados hacen lo mismo desde el menú, y Edición › Incluir todos los ítems los vuelve a marcar todos. Los ítems que dejas fuera conservan su nombre y no cuentan al numerar.</p>
+      <p>Cada fila empieza con una marca. El verde indica que el ítem se renombrará con los demás. Haz clic en la marca para dejarlo fuera y se convertirá en un círculo vacío; otro clic lo vuelve a incluir. Si la fila es una de varias seleccionadas, el clic las cambia todas, igual que la barra espaciadora.</p>
+      <p>El menú contextual hace lo mismo y dice cuántos ítems cambia, como Excluir 4 ítems del renombrado o Volver a incluir 2 ítems. En el menú Edición están Excluir los ítems seleccionados, Incluir los ítems seleccionados e Incluir todos los ítems. Para dejar fuera todos menos unos pocos, selecciona esos pocos, elige Edición › Invertir selección (⇧⌘I) y exclúyelos.</p>
+      <p>Los ítems que dejas fuera conservan su nombre y no cuentan al numerar.</p>
 
       <h3 id="es-folders">Mover y copiar en carpetas</h3>
       <p>El menú Acción de la barra de herramientas (también Archivo › Acción) elige qué hace Renombrar:</p>
@@ -1034,20 +1042,20 @@
               <li>Una variable no tiene valor para este ítem, como una foto sin fecha de captura, un archivo sin texto que reconocer o un nombre que no está en la lista.</li>
               <li>El nombre no está permitido en un Mac: vacío, “.” o “..”, con “/” o “:”, o demasiado largo. (Los caracteres que solo Windows rechaza son un aviso: el ítem se renombra igual.)</li>
               <li>El ítem está bloqueado en la ventana Obtener información del Finder, o Renamery aún no tiene acceso a su carpeta.</li>
-              <li>Lo dejaste fuera con su casilla.</li>
+              <li>Lo dejaste fuera con la marca que tiene delante.</li>
             </ul>
           </div>
         </details>
         <details id="es-undo-later">
           <summary>¿Puedo deshacer un renombrado después de salir de Renamery?</summary>
           <div class="answer">
-            <p>Sí. El historial de renombrado guarda los últimos 200 lotes en tu Mac, también después de reiniciar. Si Renamery se detiene a mitad de un renombrado, la próxima vez que se abra te ofrece devolver los nombres originales.</p>
+            <p>Sí, sin límite de tiempo. El historial de renombrado guarda los últimos 200 lotes en tu Mac, también después de reiniciar. Si Renamery se detiene a mitad de un renombrado, la próxima vez que se abra te ofrece devolver los nombres originales.</p>
           </div>
         </details>
       </div>
 
       <h2 id="es-requirements">Requisitos del sistema</h2>
-      <p>macOS 14 Sonoma o posterior. La interfaz de Renamery está en español, inglés y chino simplificado: elige uno en Idioma, arriba en Renamery › Ajustes, y Renamery lo usa cuando se reinicia.</p>
+      <p>macOS 14 Sonoma o posterior. La interfaz de Renamery está en español, inglés, chino simplificado y chino tradicional: elige uno en Idioma, arriba en Renamery › Ajustes, y Renamery lo usa cuando se reinicia.</p>
       <p>El menú Ayuda tiene Ayuda de Renamery (esta guía), Sitio web de Renamery, Política de privacidad y Agradecimientos.</p>
     </div>
   </div>
@@ -1060,12 +1068,12 @@
     <section class="other-apps" aria-labelledby="other-apps-en">
       <h2 id="other-apps-en">Other apps from xinjing</h2>
       <div class="other-app-cards">
-        <a class="other-app theme-light" href="../snipmark/#en">
+        <a class="other-app" href="../snipmark/#en">
           <img src="../snipmark/icon-256.png?v=c8738ccd" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">Capture, annotate and pin, from the menu bar</span></span>
           <span class="other-app-more">Learn more<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>
-        <a class="other-app theme-dark" href="../lingogather/#en">
+        <a class="other-app" href="../lingogather/#en">
           <img src="../assets/apps/lingogather.png?v=be8d25d3" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">Language learning for Mac</span></span>
           <span class="other-app-more">Learn more<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
@@ -1088,12 +1096,12 @@
     <section class="other-apps" aria-labelledby="other-apps-zh-hans">
       <h2 id="other-apps-zh-hans">来自 xinjing 的其他 App</h2>
       <div class="other-app-cards">
-        <a class="other-app theme-light" href="../snipmark/zh-hans.html">
+        <a class="other-app" href="../snipmark/zh-hans.html">
           <img src="../snipmark/icon-256.png?v=c8738ccd" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">在菜单栏截图、标注、贴图</span></span>
           <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>
-        <a class="other-app theme-dark" href="../lingogather/zh-hans.html">
+        <a class="other-app" href="../lingogather/zh-hans.html">
           <img src="../assets/apps/lingogather.png?v=be8d25d3" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">适用于 macOS 的语言学习工具</span></span>
           <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
@@ -1116,12 +1124,12 @@
     <section class="other-apps" aria-labelledby="other-apps-zh-hant">
       <h2 id="other-apps-zh-hant">來自 xinjing 的其他 App</h2>
       <div class="other-app-cards">
-        <a class="other-app theme-light" href="../snipmark/zh-hant.html">
+        <a class="other-app" href="../snipmark/zh-hant.html">
           <img src="../snipmark/icon-256.png?v=c8738ccd" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">在選單列截圖、標註、釘選</span></span>
           <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>
-        <a class="other-app theme-dark" href="../lingogather/zh-hant.html">
+        <a class="other-app" href="../lingogather/zh-hant.html">
           <img src="../assets/apps/lingogather.png?v=be8d25d3" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">適用於 macOS 的語言學習工具</span></span>
           <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
@@ -1144,12 +1152,12 @@
     <section class="other-apps" aria-labelledby="other-apps-es">
       <h2 id="other-apps-es">Otras apps de xinjing</h2>
       <div class="other-app-cards">
-        <a class="other-app theme-light" href="../snipmark/#en">
+        <a class="other-app" href="../snipmark/#en">
           <img src="../snipmark/icon-256.png?v=c8738ccd" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">Capture, annotate and pin, from the menu bar</span></span>
           <span class="other-app-more">Más información<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>
-        <a class="other-app theme-dark" href="../lingogather/#en">
+        <a class="other-app" href="../lingogather/#en">
           <img src="../assets/apps/lingogather.png?v=be8d25d3" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">Language learning for Mac</span></span>
           <span class="other-app-more">Más información<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
