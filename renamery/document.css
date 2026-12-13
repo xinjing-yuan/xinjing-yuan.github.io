@@ -32,7 +32,7 @@ html:not([data-language]) .document > section + section {
 /* MARK: Head */
 
 .doc-head { max-width: 760px; }
-.doc-icon { width: 76px; height: 76px; margin: 0 0 18px -3px; }
+.doc-icon { width: 76px; height: 76px; margin: 0 0 18px; }
 .doc-head h1 {
   font-size: clamp(34px, 4.6vw, 50px);
   letter-spacing: -0.03em;

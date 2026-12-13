@@ -117,7 +117,7 @@
     radial-gradient(50% 50% at 50% 70%, rgba(138, 107, 255, 0.08), transparent 70%);
   pointer-events: none;
 }
-.hero-icon { width: clamp(84px, 8vw, 104px); height: auto; margin: 0 auto 14px; }
+.hero-icon { width: clamp(68px, 6.44vw, 84px); height: auto; margin: 9px auto 23px; }
 .hero h1 {
   max-width: 15em;
   margin-inline: auto;
@@ -133,6 +133,8 @@
   line-height: 1.55;
   text-wrap: balance;
 }
+/* Chinese breaks after punctuation, not inside a phrase, unless the phrase is wider than the line. */
+.hero-lead:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
 .hero-actions { margin-top: 8px; padding-inline: var(--gutter); }
 
 /* MARK: The carousel
@@ -385,7 +387,7 @@
   color: #f3f4f6;
   text-align: center;
 }
-.closing img { width: 112px; height: 112px; margin: 0 auto 18px; }
+.closing img { width: 90px; height: 90px; margin: 11px auto 29px; }
 .closing h2 {
   color: #fff;
   font-size: clamp(32px, 4.4vw, 54px);
