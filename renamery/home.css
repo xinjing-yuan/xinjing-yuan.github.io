@@ -350,7 +350,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin: 0;
+  margin-bottom: 0; /* the space above comes from .feature-body */
   padding: 0;
   list-style: none;
 }
