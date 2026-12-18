@@ -364,6 +364,16 @@
 }
 .m-option .icon { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
 .m-option.is-on { background: var(--m-blue); color: #fff; }
+/* The property bar's own options, as the App draws them at 6/7 (PropertyBar.swift, D-069): segments that
+   touch in a framed track and share its width, chips outlined until they're on, glyphs in their own boxes
+   (Glyph.size: 24 × 16 points for line styles and arrows). */
+.m-props .m-options { gap: 0; box-shadow: inset 0 0 0 calc(0.85 * var(--u)) color-mix(in srgb, currentColor 22%, transparent); }
+.m-props .m-option { flex: 1 1 auto; min-width: calc(30 * var(--u)); padding: 0; }
+.m-props .m-option .g24 { width: calc(20.6 * var(--u)); height: calc(13.7 * var(--u)); }
+.m-props .m-button { background: none; box-shadow: inset 0 0 0 calc(0.85 * var(--u)) color-mix(in srgb, currentColor 35%, transparent); }
+.m-props .m-button.is-on { background: var(--m-blue); box-shadow: none; color: #fff; }
+/* The App's slider keeps its knob inside; here it reaches 7 points past the track, so the value stands clear. */
+.m-props .m-value { margin-left: calc(3 * var(--u)); }
 .m-button {
   display: inline-flex;
   align-items: center;
@@ -409,18 +419,22 @@
   position: absolute;
   box-shadow: 0 0 0 calc(2000 * var(--u)) rgba(10, 12, 20, 0.34);
   outline: calc(1 * var(--u)) solid var(--m-selection-blue);
+  border-radius: calc(var(--r, 0) * var(--u));
 }
+/* With a corner radius (--r, points) the marks bend along the curve, 2.5 points outside it, and reach 10
+   points past it: --mark-len is the radius + 10, --mark-r the radius + 4 (SelectionChromeView.showMarks, at
+   the size this page draws the marks). Square without them. */
 .m-corner {
   position: absolute;
-  width: calc(14 * var(--u));
-  height: calc(14 * var(--u));
+  width: calc((var(--mark-len, 10) + 4) * var(--u));
+  height: calc((var(--mark-len, 10) + 4) * var(--u));
   border: 0 solid #fff;
   filter: drop-shadow(0 0 calc(1 * var(--u)) rgba(0, 0, 0, 0.45));
 }
-.m-corner.tl { top: calc(-4 * var(--u)); left: calc(-4 * var(--u)); border-top-width: calc(3 * var(--u)); border-left-width: calc(3 * var(--u)); }
-.m-corner.tr { top: calc(-4 * var(--u)); right: calc(-4 * var(--u)); border-top-width: calc(3 * var(--u)); border-right-width: calc(3 * var(--u)); }
-.m-corner.bl { bottom: calc(-4 * var(--u)); left: calc(-4 * var(--u)); border-bottom-width: calc(3 * var(--u)); border-left-width: calc(3 * var(--u)); }
-.m-corner.br { bottom: calc(-4 * var(--u)); right: calc(-4 * var(--u)); border-bottom-width: calc(3 * var(--u)); border-right-width: calc(3 * var(--u)); }
+.m-corner.tl { top: calc(-4 * var(--u)); left: calc(-4 * var(--u)); border-top-width: calc(3 * var(--u)); border-left-width: calc(3 * var(--u)); border-top-left-radius: calc(var(--mark-r, 0) * var(--u)); }
+.m-corner.tr { top: calc(-4 * var(--u)); right: calc(-4 * var(--u)); border-top-width: calc(3 * var(--u)); border-right-width: calc(3 * var(--u)); border-top-right-radius: calc(var(--mark-r, 0) * var(--u)); }
+.m-corner.bl { bottom: calc(-4 * var(--u)); left: calc(-4 * var(--u)); border-bottom-width: calc(3 * var(--u)); border-left-width: calc(3 * var(--u)); border-bottom-left-radius: calc(var(--mark-r, 0) * var(--u)); }
+.m-corner.br { bottom: calc(-4 * var(--u)); right: calc(-4 * var(--u)); border-bottom-width: calc(3 * var(--u)); border-right-width: calc(3 * var(--u)); border-bottom-right-radius: calc(var(--mark-r, 0) * var(--u)); }
 
 /* The frame bar above the selection: its size, then the capture's corners, shadow and watermark. */
 .m-framebar {

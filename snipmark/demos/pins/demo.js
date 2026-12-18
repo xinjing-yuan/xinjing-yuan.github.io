@@ -26,8 +26,11 @@
   const lines = Array.from(result.querySelectorAll(".pins-result-text p"));
   const textCard = scene.querySelector(".pins-text");
   const colorCard = scene.querySelector(".pins-color");
+  const upload = scene.querySelector(".pins-upload");
   const live = scene.querySelector(".pins-live");
-  const liveValue = live.querySelector(".pins-live-value");
+  live.appendChild(upload.querySelector(".pins-live-body").cloneNode(true)); // the pin shows the window's body
+  const liveValues = Array.from(scene.querySelectorAll(".pins-live-value"));
+  const selection = scene.querySelector(".pins-select");
   const menu = scene.querySelector(".pins-menu");
   const menuSelect = menu.querySelector(".pins-menu-select");
   const menuRestore = menu.querySelector(".pins-menu-restore");
@@ -42,6 +45,8 @@
   const PIN = { x: 500, y: 128, w: 420, h: 336 };
   const MIDDLE = { x: PIN.x + PIN.w / 2, y: PIN.y + PIN.h / 2 };
   const CUT = 140; // how far cropping brings the bottom edge up
+  const PART = { x: 344, y: 495, w: 292, h: 72 }; // the upload window's progress, selected and pinned live
+  const ASIDE = 296; // how far right the live pin is dragged
 
   // MARK: Moving things
 
@@ -226,12 +231,13 @@
     label.style.setProperty("--sel", 0);
     heading.style.setProperty("--sel", 0);
     drawRect(0, 0, 0, 0);
-    for (const element of [bar, tools, corners, mark, crop, result, textCard, colorCard, live, menu, bubble, keys]) show(element, false);
+    for (const element of [bar, tools, corners, mark, crop, result, textCard, colorCard, upload, live, selection, menu, bubble, keys]) show(element, false);
     lines.forEach((line) => line.classList.remove("is-in"));
     hover(null);
     barZoom.textContent = zoomText();
-    live.style.setProperty("--progress", 0.38);
-    liveValue.textContent = "38%";
+    setProgress(0.38);
+    live.style.setProperty("--dx", 0);
+    select(PART.x, PART.y, 0, 0);
     pointer.setAttribute("data-shape", "arrow");
   }
 
@@ -399,19 +405,46 @@
     show(bar, true);
   }
 
+  // The upload in the window and in its pin, which are the same.
+  function setProgress(value) {
+    pan.style.setProperty("--progress", value.toFixed(4));
+    liveValues.forEach((element) => { element.textContent = Math.round(value * 100) + "%"; });
+  }
+
+  // The capture screen's selection: all else dimmed; its corners once it has a size.
+  function select(x, y, w, h) {
+    for (const [name, value] of [["--x", x], ["--y", y], ["--w", w], ["--h", h]]) selection.style.setProperty(name, value.toFixed(2));
+    selection.classList.toggle("has-size", w > 8 && h > 8);
+  }
+
+  // A window pinned live (D-1071): another app's upload is going on; the capture screen opens over it, its
+  // progress is selected, ⇧P pins that part, and the pin dragged aside keeps moving with the window.
   async function liveWindow(step) {
-    await move(step, 470, 540);
-    await sleep(step, 200);
-    await press(step, ["⇧", "P"]);
-    show(live, true);
+    show(upload, true);
+    const going = animate(step, 7600, (t) => setProgress(0.38 + 0.55 * t), (t) => t);
+    going.catch(() => {}); // left early, the step's other waits say so
+    await sleep(step, 500);
+    await press(step, ["⌃", "⌘", "A"]);
+    show(selection, true);
+    pointer.setAttribute("data-shape", "cross");
     letGo();
-    await sleep(step, 400);
-    // The pinned window keeps moving: its upload goes on.
-    await animate(step, 3600, (t) => {
-      const value = 0.38 + 0.59 * t;
-      live.style.setProperty("--progress", value.toFixed(4));
-      liveValue.textContent = Math.round(value * 100) + "%";
-    }, (t) => t);
+    await move(step, PART.x, PART.y, 650);
+    await sleep(step, 150);
+    await move(step, PART.x + PART.w, PART.y + PART.h, 700, (t) => select(PART.x, PART.y, PART.w * t, PART.h * t));
+    await sleep(step, 300);
+    await press(step, ["⇧", "P"]);
+    show(selection, false);
+    show(live, true);
+    pointer.setAttribute("data-shape", "arrow");
+    letGo();
+    await sleep(step, 450);
+    const grab = { x: PART.x + PART.w * 0.55, y: PART.y + PART.h * 0.5 };
+    await move(step, grab.x, grab.y, 420);
+    await sleep(step, 120);
+    await move(step, grab.x + ASIDE, grab.y, 800, (t) => live.style.setProperty("--dx", (ASIDE * t).toFixed(2)));
+    await sleep(step, 200);
+    await move(step, grab.x + ASIDE + 150, grab.y + 30, 500); // off the pin, right of it, still on the stage
+    await going;
   }
 
   const abilities = [zoomWithTheWheel, rotate, cropIt, annotate, recognize, selectText, textAndColors, liveWindow];
@@ -452,7 +485,7 @@
   const player = Demo.player(root, {
     steps: abilities.length,
     still: STILL,
-    duration: (index) => [5200, 4800, 7600, 6000, 5000, 6400, 4800, 6400][index],
+    duration: (index) => [5200, 4800, 7600, 6000, 5000, 6400, 4800, 8400][index],
     render: render,
   });
 

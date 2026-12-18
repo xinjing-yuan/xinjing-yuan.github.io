@@ -180,6 +180,10 @@
   height: auto;
 }
 .hero-visual img { border-radius: 22px; box-shadow: var(--shadow-2); }
+/* The frame bar's shadow is on: the capture's shadow over the dim, as the capture screen previews it. */
+.hero-stage .m-selection {
+  box-shadow: 0 calc(12 * var(--u)) calc(30 * var(--u)) rgba(0, 0, 0, 0.45), 0 0 0 calc(2000 * var(--u)) rgba(10, 12, 20, 0.34);
+}
 
 /* MARK: More (the bento cards) */
 

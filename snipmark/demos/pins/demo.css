@@ -39,7 +39,7 @@
 .pins-lines i.f { background: #3e7bd1; opacity: 0.65; }
 
 /* What comes and goes fades; the cards and windows that pop in also grow a little. */
-.pins-bar, .pins-tools, .pins-corners, .pins-mark, .pins-crop, .pins-result, .pins-text, .pins-color, .pins-live, .pins-menu, .pins-bubble, .pins-keys {
+.pins-bar, .pins-tools, .pins-corners, .pins-mark, .pins-crop, .pins-result, .pins-text, .pins-color, .pins-live, .pins-upload, .pins-select, .pins-menu, .pins-bubble, .pins-keys {
   opacity: 0;
   transition: opacity 0.2s ease;
 }
@@ -157,8 +157,8 @@
 
 /* MARK: The cards ⌃⌘P pins, and a live window */
 
-.pins-text, .pins-color, .pins-live { transform: scale(0.9); transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.2, 1.3, 0.4, 1); }
-.pins-scene .pins-text.is-shown, .pins-scene .pins-color.is-shown, .pins-scene .pins-live.is-shown { transform: none; }
+.pins-text, .pins-color { transform: scale(0.9); transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.2, 1.3, 0.4, 1); }
+.pins-scene .pins-text.is-shown, .pins-scene .pins-color.is-shown { transform: none; }
 .pins-color { display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
 .pins-swatch { background: #ff6b4a; }
 .pins-color-value {
@@ -171,8 +171,23 @@
   font-size: calc(13 * var(--u));
 }
 
-.pins-live { overflow: hidden; display: flex; flex-direction: column; background: var(--m-window); color: var(--m-ink); }
-.pins-live p { margin: 0; }
+/* The window and the pin of its progress: the pin is the window's body clipped to the part selected (demo.js
+   copies it in), so the two look alike and move together; dragged aside, it slides right (--dx). The
+   capture screen dims all but the selection, its 「」 corners there once it has a size. */
+.pins-live {
+  overflow: hidden;
+  border-radius: 0; /* a part of a window: square, as the App's live pin (no document, no capture corners) */
+  background: var(--m-window);
+  color: var(--m-ink);
+  translate: calc(var(--dx, 0) * var(--u)) 0;
+  transform: scale(0.97);
+  transition: opacity 0.2s ease, transform 0.3s ease;
+}
+.pins-scene .pins-live.is-shown { transform: none; }
+.pins-live > .pins-live-body { position: absolute; top: calc(-3 * var(--u)); left: calc(-4 * var(--u)); width: calc(300 * var(--u)); }
+.pins-upload p, .pins-live p { margin: 0; }
+.pins-select .m-corner { opacity: 0; }
+.pins-select.has-size .m-corner { opacity: 1; }
 .pins-live-bar {
   display: flex;
   align-items: center;
@@ -184,8 +199,8 @@
   font-size: calc(11 * var(--u));
   font-weight: 600;
 }
-.pins-live .lights { gap: calc(5 * var(--u)); }
-.pins-live .lights i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); }
+.pins-upload .lights { gap: calc(5 * var(--u)); }
+.pins-upload .lights i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); }
 .pins-live-file { margin: calc(10 * var(--u)) calc(14 * var(--u)) calc(7 * var(--u)) !important; font-size: calc(12 * var(--u)); font-weight: 600; }
 .pins-live-row { display: flex; align-items: center; gap: calc(10 * var(--u)); padding: 0 calc(14 * var(--u)); }
 .pins-live-track { flex: 1; height: calc(6 * var(--u)); overflow: hidden; border-radius: 99px; background: var(--m-control); }
@@ -269,8 +284,8 @@
   translate: calc((var(--px) - 5.7) * var(--u)) calc((var(--py) - 2.6) * var(--u));
 }
 .pins-pointer .icon { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pins-pointer .pins-ibeam, .pins-pointer[data-shape="ibeam"] .pins-arrow { display: none; }
-.pins-pointer[data-shape="ibeam"] .pins-ibeam { display: block; translate: calc(-5.3 * var(--u)) calc(-8.4 * var(--u)); }
+.pins-pointer .pins-ibeam, .pins-pointer .pins-cross, .pins-pointer:is([data-shape="ibeam"], [data-shape="cross"]) .pins-arrow { display: none; }
+.pins-pointer[data-shape="ibeam"] .pins-ibeam, .pins-pointer[data-shape="cross"] .pins-cross { display: block; translate: calc(-5.3 * var(--u)) calc(-8.4 * var(--u)); }
 .pins-click {
   position: absolute;
   top: calc(-12 * var(--u));
@@ -352,6 +367,8 @@
   .pins-demo { margin-inline: -12px; }
   .pins-stage { --design-width: 640; border-radius: 18px; }
   .pins-pan { translate: calc(-330 * var(--u)) 0; }
+  /* Pinning a window live: the window is at the left of what shows there, so the keys go right. */
+  .pins-scene[data-step="7"] .pins-keys { right: calc(18 * var(--u)); left: auto; transform-origin: 100% 100%; }
   .pins-body .facts.pins-abilities { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
   .pins-abilities .fact { padding: 12px 13px; border-radius: 16px; }
   .pins-abilities .fact-title { font-size: 15px; }
