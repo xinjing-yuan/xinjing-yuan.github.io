@@ -240,7 +240,7 @@
   const player = Demo.player(root, {
     steps: ways.length,
     still: 0,
-    duration: (index) => [5600, 6200, 7200, 4800][index],
+    duration: (index) => [4000, 4400, 5400, 3300][index], // each way's animation, then about 0.7–1.5 s to look (D-1196)
     render: render,
   });
 

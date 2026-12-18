@@ -142,22 +142,3 @@
   .app-card { min-height: 0; }
 }
 
-/* The footer lists each app with its support page and privacy policy. */
-.footer-apps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 56px;
-  padding: 0 0 24px;
-}
-.footer-app { display: grid; gap: 6px; }
-.footer-app a { color: var(--muted); }
-.footer-app a:hover { color: var(--text); }
-.footer-app .footer-app-name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 2px;
-  color: var(--text);
-  font-weight: 650;
-}
-.footer-app-name img { width: 24px; height: 24px; }
