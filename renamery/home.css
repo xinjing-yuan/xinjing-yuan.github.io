@@ -95,8 +95,9 @@
 .facts.grid-4 .fact-title { align-self: center; }
 .facts.grid-4 .fact-text,
 .facts.grid-4 .example { grid-column: 1 / -1; }
-@media (max-width: 1080px) { .facts.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .facts.grid-4 { grid-template-columns: minmax(0, 1fr); } }
+.facts.grid-4.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1080px) { .facts.grid-4, .facts.grid-4.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .facts.grid-4, .facts.grid-4.three { grid-template-columns: minmax(0, 1fr); } }
 
 /* MARK: First screen */
 
@@ -325,11 +326,23 @@
 .example-new { display: flex; gap: 7px; font-weight: 550; }
 .example-new::before { content: "→"; flex: none; color: var(--faint); font-weight: 400; }
 .example-new > span { min-width: 0; }
+.example-line { display: block; }  /* names renamed together, one a line */
 .example del,
 .example ins { padding-block: 1px; border-radius: 3px; text-decoration: none; }
 .example del { background: var(--removed-bg); color: var(--removed); text-decoration: line-through; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); }
 .example ins { background: var(--added-bg); color: var(--added); }
 .example code { color: var(--text-2); font-family: var(--font-mono); font-size: 13px; }
+/* A window of the app, such as Rename History, above a section's cards. */
+.feature-shot {
+  display: block;
+  width: 100%;
+  max-width: 880px;
+  height: auto;
+  margin: 0 auto clamp(28px, 4vw, 44px);
+  border-radius: 1.7% / 2.8%;  /* the window's own corners, at any size */
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 14px 32px rgba(16, 18, 24, 0.13);
+}
 .feature-note { max-width: 780px; margin-top: 22px; color: var(--muted); font-size: 15px; line-height: 1.6; }
 
 /* The icon of a privacy point. */
