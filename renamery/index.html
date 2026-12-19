@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" href="icon-180.png?v=4bd53148">
   <link rel="stylesheet" href="../assets/site.css?v=2c8b0701">
   <link rel="stylesheet" href="theme.css?v=26491bd5">
-  <link rel="stylesheet" href="home.css?v=c5aef8ba">
+  <link rel="stylesheet" href="home.css?v=1bbd0030">
   <script>
     // The English page (index.html) is also the one every address without a language lands on. Before
     // it's drawn, this sends visitors to the page they asked for or prefer:
@@ -68,6 +68,7 @@
   </script>
   <script src="../assets/site.js?v=679dd86a" defer></script>
   <script src="carousel.js?v=9beb7a1f" defer></script>
+  <script src="showcase.js?v=8b0fc101" defer></script>
 </head>
 <body>
   <!--
@@ -103,7 +104,6 @@
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-no-account" viewBox="0 0 24 24"><circle cx="10" cy="8" r="5"/><path d="M2 21a8 8 0 0 1 13.29-6"/><path d="m17 17 5 5"/><path d="m22 17-5 5"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
@@ -140,7 +140,7 @@
           <div class="menu-panel">
             <ul class="app-list">
               <li><a class="app-item" href="./#en" aria-current="true"><img src="icon-256.png?v=6290c214" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">Renamery</span><span class="app-item-tagline">Batch rename files on your Mac</span></span><svg class="icon app-item-check" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
-              <li><a class="app-item" href="../snipmark/#en"><img src="../snipmark/icon-256.png?v=c8738ccd" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">Capture, annotate and pin, from the menu bar</span></span></a></li>
+              <li><a class="app-item" href="../snipmark/#en"><img src="../snipmark/icon-256.png?v=f84606c9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">Capture, annotate and pin, from the menu bar</span></span></a></li>
               <li><a class="app-item" href="../lingogather/#en"><img src="../assets/apps/lingogather.png?v=be8d25d3" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">Language learning for Mac</span></span></a></li>
             </ul>
             <a class="menu-footer" href="../#en">All apps<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
@@ -299,27 +299,39 @@
     <h2 id="preview-title">Nothing moves <em class="accent">until you say so</em></h2>
   </div>
   <div class="feature-body">
-    <img class="feature-shot" src="screenshots/en/history.avif?v=73ab8e1a" width="1920" height="1184" alt="Renamery’s Rename History window: three batches, and the names of the latest one before and after, three of them selected, with buttons to undo the selected items or the whole batch." loading="lazy" decoding="async">
-    <ul class="facts grid-4">
-      <li class="fact">
-        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>
-        <span class="fact-title">Problems show first</span>
-        <span class="fact-text">Clashing names, characters that aren’t allowed, locked files: each is marked with the reason.</span>
+    <ul class="showcase">
+      <li class="shown is-current">
+        <div class="fact">
+          <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>
+          <h3 class="fact-title"><button type="button" aria-pressed="true" disabled>Problems show first</button></h3>
+          <span class="fact-text">Clashing names, characters that aren’t allowed, locked files: each is marked with the reason.</span>
+        </div>
+        <picture>
+          <source media="(max-width: 40rem)" srcset="screenshots/en/problems-phone.avif?v=b9c9d866" width="1060" height="1060">
+          <img src="screenshots/en/problems.avif?v=f8c35ee4" width="2240" height="1382" alt="Renamery’s list with a problem marked in three rows: one new name is already in the folder, one contains a slash, one file is locked. The other items are ready to rename." loading="lazy" decoding="async">
+        </picture>
       </li>
-      <li class="fact">
-        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg></span>
-        <span class="fact-title">All or nothing</span>
-        <span class="fact-text">If something goes wrong halfway, every item gets its old name back.</span>
+      <li class="shown">
+        <div class="fact">
+          <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo"></use></svg></span>
+          <h3 class="fact-title"><button type="button" aria-pressed="false" disabled>Undo any time</button></h3>
+          <span class="fact-text">Today or next month: Rename History keeps the last 200 batches, to undo whole or in part.</span>
+        </div>
+        <picture>
+          <source media="(max-width: 40rem)" srcset="screenshots/en/history-phone.avif?v=689f8f8b" width="1418" height="1184">
+          <img src="screenshots/en/history.avif?v=73ab8e1a" width="1920" height="1184" alt="Renamery’s Rename History window: three batches, and the names of the latest one before and after, three of them selected, with buttons to undo the selected items or the whole batch." loading="lazy" decoding="async">
+        </picture>
       </li>
-      <li class="fact">
-        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo"></use></svg></span>
-        <span class="fact-title">Undo any time</span>
-        <span class="fact-text">Today or next month: Rename History keeps the last 200 batches, to undo whole or in part.</span>
-      </li>
-      <li class="fact">
-        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"></use></svg></span>
-        <span class="fact-title">Back to the original</span>
-        <span class="fact-text">Get a file’s very first name back, however often you’ve renamed it.</span>
+      <li class="shown">
+        <div class="fact">
+          <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"></use></svg></span>
+          <h3 class="fact-title"><button type="button" aria-pressed="false" disabled>Back to the original</button></h3>
+          <span class="fact-text">Get a file’s very first name back, however often you’ve renamed it.</span>
+        </div>
+        <picture>
+          <source media="(max-width: 40rem)" srcset="screenshots/en/originals-phone.avif?v=d653376c" width="742" height="742">
+          <img src="screenshots/en/originals.avif?v=f548ef66" width="1984" height="1224" alt="Renamery’s list after Restore Original Names: each photo’s current name beside the name it first had." loading="lazy" decoding="async">
+        </picture>
       </li>
     </ul>
   </div>
@@ -393,7 +405,7 @@
       <li class="fact">
         <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"></use></svg></span>
         <span class="fact-title">Attached files come along</span>
-        <span class="example"><span class="example-old"><span class="example-line"><del>IMG_2041</del>.HEIC</span><span class="example-line"><del>IMG_2041</del>.MOV</span></span><span class="visually-hidden"> → </span><span class="example-new"><span><span class="example-line"><ins>Kyoto 001</ins>.HEIC</span><span class="example-line"><ins>Kyoto 001</ins>.MOV</span></span></span></span><span class="fact-text">A Live Photo’s video, RAW files, edits and subtitles take the same new name.</span>
+        <span class="example example-pair"><span class="example-old"><span class="example-line"><del>IMG_2041</del>.HEIC</span><span class="example-line"><del>IMG_2041</del>.MOV</span></span><span class="visually-hidden"> → </span><span class="example-new"><span><span class="example-line"><ins>Kyoto 001</ins>.HEIC</span><span class="example-line"><ins>Kyoto 001</ins>.MOV</span></span></span></span><span class="fact-text">A Live Photo’s video, RAW files, edits and subtitles take the same new name.</span>
       </li>
     </ul>
   </div>
@@ -442,7 +454,7 @@
       <h2 id="other-apps-en">Other apps from xinjing</h2>
       <div class="other-app-cards">
         <a class="other-app" href="../snipmark/#en">
-          <img src="../snipmark/icon-256.png?v=c8738ccd" width="64" height="64" alt="" loading="lazy">
+          <img src="../snipmark/icon-256.png?v=f84606c9" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">Capture, annotate and pin, from the menu bar</span></span>
           <span class="other-app-more">Learn more<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>

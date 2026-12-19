@@ -24,9 +24,10 @@
   <link rel="apple-touch-icon" href="icon-180.png?v=4bd53148">
   <link rel="stylesheet" href="../assets/site.css?v=2c8b0701">
   <link rel="stylesheet" href="theme.css?v=26491bd5">
-  <link rel="stylesheet" href="home.css?v=c5aef8ba">
+  <link rel="stylesheet" href="home.css?v=1bbd0030">
   <script src="../assets/site.js?v=679dd86a" defer></script>
   <script src="carousel.js?v=9beb7a1f" defer></script>
+  <script src="showcase.js?v=8b0fc101" defer></script>
 </head>
 <body>
   <!--
@@ -62,7 +63,6 @@
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-no-account" viewBox="0 0 24 24"><circle cx="10" cy="8" r="5"/><path d="M2 21a8 8 0 0 1 13.29-6"/><path d="m17 17 5 5"/><path d="m22 17-5 5"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
@@ -99,7 +99,7 @@
           <div class="menu-panel">
             <ul class="app-list">
               <li><a class="app-item" href="zh-hans.html" aria-current="true"><img src="icon-256.png?v=6290c214" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">Renamery</span><span class="app-item-tagline">在 Mac 上批量重新命名文件</span></span><svg class="icon app-item-check" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
-              <li><a class="app-item" href="../snipmark/zh-hans.html"><img src="../snipmark/icon-256.png?v=c8738ccd" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">在菜单栏截图、标注、贴图</span></span></a></li>
+              <li><a class="app-item" href="../snipmark/zh-hans.html"><img src="../snipmark/icon-256.png?v=f84606c9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">在菜单栏截图、标注、贴图</span></span></a></li>
               <li><a class="app-item" href="../lingogather/zh-hans.html"><img src="../assets/apps/lingogather.png?v=be8d25d3" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">适用于 macOS 的语言学习工具</span></span></a></li>
             </ul>
             <a class="menu-footer" href="../zh-hans.html">所有 App<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
@@ -258,27 +258,39 @@
     <h2 id="preview-title"><em class="accent">你点头之前</em>，<wbr>什么都<wbr>不会动</h2>
   </div>
   <div class="feature-body">
-    <img class="feature-shot" src="screenshots/zh-hans/history.avif?v=25a2e232" width="1920" height="1184" alt="Renamery 的“重新命名历史记录”窗口：三批重新命名，最新一批每个项目的原名称和新名称，其中三项已选中，下方是“撤销所选项目”和“撤销整个批次”按钮。" loading="lazy" decoding="async">
-    <ul class="facts grid-4">
-      <li class="fact">
-        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>
-        <span class="fact-title">问题提前标出</span>
-        <span class="fact-text">名称冲突、不能用的字符、锁定的文件，每一项都写明原因。</span>
+    <ul class="showcase">
+      <li class="shown is-current">
+        <div class="fact">
+          <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg></span>
+          <h3 class="fact-title"><button type="button" aria-pressed="true" disabled>问题提前标出</button></h3>
+          <span class="fact-text">名称冲突、不能用的字符、锁定的文件，每一项都写明原因。</span>
+        </div>
+        <picture>
+          <source media="(max-width: 40rem)" srcset="screenshots/zh-hans/problems-phone.avif?v=dda266fa" width="860" height="860">
+          <img src="screenshots/zh-hans/problems.avif?v=05b03cef" width="1984" height="1224" alt="Renamery 的列表，三行标出了问题：一个新名称在文件夹里已经有了，一个含有斜线，一个文件已锁定。其他项目可以重新命名。" loading="lazy" decoding="async">
+        </picture>
       </li>
-      <li class="fact">
-        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg></span>
-        <span class="fact-title">要么全改，要么不改</span>
-        <span class="fact-text">中途出错时，每个项目都会恢复原来的名称。</span>
+      <li class="shown">
+        <div class="fact">
+          <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo"></use></svg></span>
+          <h3 class="fact-title"><button type="button" aria-pressed="false" disabled>随时都能撤销</button></h3>
+          <span class="fact-text">今天或下个月都行：最近 200 批都在历史记录里，可以整批或部分撤销。</span>
+        </div>
+        <picture>
+          <source media="(max-width: 40rem)" srcset="screenshots/zh-hans/history-phone.avif?v=f4fe7127" width="1418" height="1184">
+          <img src="screenshots/zh-hans/history.avif?v=25a2e232" width="1920" height="1184" alt="Renamery 的“重新命名历史记录”窗口：三批重新命名，最新一批每个项目的原名称和新名称，其中三项已选中，下方是“撤销所选项目”和“撤销整个批次”按钮。" loading="lazy" decoding="async">
+        </picture>
       </li>
-      <li class="fact">
-        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-undo"></use></svg></span>
-        <span class="fact-title">随时都能撤销</span>
-        <span class="fact-text">今天或下个月都行：最近 200 批都在历史记录里，可以整批或部分撤销。</span>
-      </li>
-      <li class="fact">
-        <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"></use></svg></span>
-        <span class="fact-title">找回最初的名称</span>
-        <span class="fact-text">不管改过几次，都能回到第一次改名之前。</span>
+      <li class="shown">
+        <div class="fact">
+          <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-history"></use></svg></span>
+          <h3 class="fact-title"><button type="button" aria-pressed="false" disabled>找回最初的名称</button></h3>
+          <span class="fact-text">不管改过几次，都能回到第一次改名之前。</span>
+        </div>
+        <picture>
+          <source media="(max-width: 40rem)" srcset="screenshots/zh-hans/originals-phone.avif?v=3bf6ba14" width="742" height="742">
+          <img src="screenshots/zh-hans/originals.avif?v=0047d7ee" width="1984" height="1224" alt="在 Renamery 里选择“恢复原始名称”之后的列表：每张照片现在的名称，旁边是它最初的名称。" loading="lazy" decoding="async">
+        </picture>
       </li>
     </ul>
   </div>
@@ -352,7 +364,7 @@
       <li class="fact">
         <span class="fact-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-link"></use></svg></span>
         <span class="fact-title">关联文件跟着走</span>
-        <span class="example"><span class="example-old"><span class="example-line"><del>IMG_2041</del>.HEIC</span><span class="example-line"><del>IMG_2041</del>.MOV</span></span><span class="visually-hidden"> → </span><span class="example-new"><span><span class="example-line"><ins>京都 001</ins>.HEIC</span><span class="example-line"><ins>京都 001</ins>.MOV</span></span></span></span><span class="fact-text">实况照片的视频、RAW、编辑数据和字幕，跟着换成同一个名称。</span>
+        <span class="example example-pair"><span class="example-old"><span class="example-line"><del>IMG_2041</del>.HEIC</span><span class="example-line"><del>IMG_2041</del>.MOV</span></span><span class="visually-hidden"> → </span><span class="example-new"><span><span class="example-line"><ins>京都 001</ins>.HEIC</span><span class="example-line"><ins>京都 001</ins>.MOV</span></span></span></span><span class="fact-text">实况照片的视频、RAW、编辑数据和字幕，跟着换成同一个名称。</span>
       </li>
     </ul>
   </div>
@@ -401,7 +413,7 @@
       <h2 id="other-apps-zh-hans">来自 xinjing 的其他 App</h2>
       <div class="other-app-cards">
         <a class="other-app" href="../snipmark/zh-hans.html">
-          <img src="../snipmark/icon-256.png?v=c8738ccd" width="64" height="64" alt="" loading="lazy">
+          <img src="../snipmark/icon-256.png?v=f84606c9" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">在菜单栏截图、标注、贴图</span></span>
           <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>

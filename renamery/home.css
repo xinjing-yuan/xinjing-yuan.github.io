@@ -332,16 +332,64 @@
 .example del { background: var(--removed-bg); color: var(--removed); text-decoration: line-through; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); }
 .example ins { background: var(--added-bg); color: var(--added); }
 .example code { color: var(--text-2); font-family: var(--font-mono); font-size: 13px; }
-/* A window of the app, such as Rename History, above a section's cards. */
-.feature-shot {
-  display: block;
+/* Two files renamed together: both old names, one arrow, both new names, as high as the other cards' examples.
+   A little smaller and tighter, to fit beside each other; in a narrower card, one under the other. */
+.facts .fact { container-type: inline-size; }
+@container (min-width: 224px) {
+  .example-pair {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    line-height: 25px;
+    white-space: nowrap;
+  }
+  .example-pair .example-new { align-items: center; gap: 5px; }
+}
+
+/* MARK: Preview and Undo
+
+   Cards that each have a picture of the app. Narrow, or without showcase.js: each card, then its picture.
+   Wide: one picture as wide as the row of cards, and the cards choose which. */
+
+.showcase { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.shown { display: grid; gap: 14px; min-width: 0; }
+.showcase .fact { position: relative; grid-template-rows: auto 1fr; row-gap: 10px; }
+.showcase .fact-icon { grid-row: auto; }
+.showcase .fact-title { align-self: center; letter-spacing: 0; }
+.showcase .fact-title button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; }
+.showcase .fact-text { grid-column: 1 / -1; }
+.showcase img {
   width: 100%;
-  max-width: 880px;
   height: auto;
-  margin: 0 auto clamp(28px, 4vw, 44px);
-  border-radius: 1.7% / 2.8%;  /* the window's own corners, at any size */
+  border-radius: 2.6% / 4.2%;  /* the window's own corners, at any size; those of Rename History are smaller */
   background: #fff;
   box-shadow: 0 0 0 1px var(--line), 0 14px 32px rgba(16, 18, 24, 0.13);
+}
+.shown:nth-child(2) img { border-radius: 1.7% / 2.8%; }
+@media (max-width: 40rem) {
+  .showcase img, .shown:nth-child(2) img { border-radius: 18px; }
+}
+@media (min-width: 861px) {
+  .showcase.is-live { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 2.6vw, 32px) 12px; }
+  .is-live .shown { display: contents; }
+  .is-live picture {
+    grid-area: 1 / 1 / 2 / -1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.35s, visibility 0s 0.35s;
+  }
+  .is-live .is-current picture { z-index: 1; visibility: visible; opacity: 1; transition: opacity 0.35s; }
+  .is-live .fact { grid-row: 2; transition: border-color 0.2s, box-shadow 0.2s; }
+  .is-live .fact-title button { cursor: pointer; }
+  .is-live .fact-title button::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+  .is-live .fact-title button:focus-visible { outline: none; }
+  .is-live .fact-title button:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .is-live .fact:hover { border-color: var(--line-strong); }
+  .is-live .is-current .fact { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-live picture, .is-live .is-current picture { transition: none; }
 }
 .feature-note { max-width: 780px; margin-top: 22px; color: var(--muted); font-size: 15px; line-height: 1.6; }
 
