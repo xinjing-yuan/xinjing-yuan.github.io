@@ -3,7 +3,6 @@
     // Matches the side-by-side layout in home.css.
     const desktopNavigation = matchMedia("(min-width: 56rem) and (min-aspect-ratio: 7/5)");
     const stories = [];
-    const header = document.querySelector(".site-header");
 
     for (const track of document.querySelectorAll(".chapter-track")) {
         const body = track.querySelector(".chapter-body");
@@ -144,8 +143,6 @@
     let pending = false;
     function update() {
         pending = false;
-        // Without JS the header keeps its background; at the very top it blends into the hero.
-        header?.classList.toggle("is-top", scrollY < 8);
         if (!stories.length) return;
         const pin = parseFloat(getComputedStyle(stories[0].body).top);
         for (const story of stories) {

@@ -11,10 +11,11 @@
     --line-strong: rgb(255 255 255 / .17);
     /* The app icon's colors, cyan through amber. */
     --spectrum: linear-gradient(90deg, #4fd6ff 0%, #4b8bff 24%, #8a6bff 46%, #e35bcb 66%, #ff6b7f 83%, #ffad47 100%);
-    --header-height: 3.5rem;
+    --header-height: 4.5rem; /* the bar and the gap above it */
     --header-offset: var(--header-height);
     --gutter: clamp(1.5rem, 3vw, 4rem);
     --page-width: min(110rem, 100vw - 2 * var(--gutter));
+    --bar-width: 73.75rem; /* header, other apps and footer, as on the rest of xinjing.app */
     --card-radius: 1.5rem;
     --tint: var(--accent);
 }
@@ -31,6 +32,7 @@
 [data-feature="tags"] { --tint: #ffb84d; }
 /* The other apps' cards above the footer take a color from each app's icon. */
 [data-app="snipmark"] { --tint: #ff6f86; }
+[data-app="renamery"] { --tint: #e8810b; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -92,29 +94,29 @@ p, h1, h2, h3, h4 { margin: 0; }
     stroke-linejoin: round;
 }
 
-/* Header: a translucent toolbar once the page scrolls. */
+/* Header: a floating bar in the middle, like SnipMark's and Renamery's (assets/site.css). */
 .site-header {
     position: sticky;
     top: 0;
     z-index: 20;
-    border-bottom: 1px solid var(--line);
-    background: rgb(10 10 12 / .74);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
-    transition: background-color .3s, border-color .3s;
-}
-.site-header.is-top {
-    border-bottom-color: transparent;
-    background-color: transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    padding-top: .75rem;
+    pointer-events: none;
 }
 .site-header-inner {
     position: relative;
     display: flex;
     align-items: center;
-    gap: .75rem 1.75rem;
-    height: var(--header-height);
+    gap: .25rem;
+    width: min(var(--bar-width), calc(100% - 2 * var(--gutter)));
+    height: calc(var(--header-height) - .75rem);
+    padding-inline: .9rem .6rem;
+    border: 1px solid var(--line);
+    border-radius: 1.125rem;
+    background: rgb(22 22 27 / .74);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 .5rem 1.5rem rgb(0 0 0 / .3);
+    pointer-events: auto;
 }
 
 .brand {
@@ -129,40 +131,42 @@ p, h1, h2, h3, h4 { margin: 0; }
 }
 .brand img { flex: none; }
 
-.site-nav {
-    display: flex;
-    align-items: center;
-    gap: .5rem 1.6rem;
-    margin-inline-start: auto;
-}
+.site-header .brand { margin-inline-end: .6rem; }
+
+.site-nav { display: flex; align-items: center; gap: .125rem; }
 .site-nav > a, .site-header summary {
-    color: var(--muted);
-    font-size: .88rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: color .2s;
-}
-.site-nav > a:hover, .site-header summary:hover, .site-header details[open] summary { color: var(--ink); }
-.site-header summary {
     display: flex;
     align-items: center;
     gap: .4rem;
-    padding-block: .45rem;
-    list-style: none;
-    cursor: pointer;
+    height: 2.25rem;
+    padding-inline: .7rem;
+    border-radius: .625rem;
+    color: #cbced5;
+    font-size: .94rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s, background-color .2s;
 }
+.site-nav > a:hover, .site-header summary:hover, .site-header details[open] summary {
+    background: rgb(255 255 255 / .07);
+    color: var(--ink);
+}
+.site-header summary { list-style: none; cursor: pointer; }
 .site-header summary::-webkit-details-marker { display: none; }
 /* menus.js runs the menus: Escape, the arrow keys, clicks elsewhere. */
-.features-menu summary::after, .apps-menu summary::after {
+.site-header summary::after {
     content: "";
     width: .36rem;
     height: .36rem;
     margin-block-start: -.2rem;
+    margin-inline-start: .1rem;
     border: solid currentColor;
     border-width: 0 1.5px 1.5px 0;
+    opacity: .65;
     transform: rotate(45deg);
 }
-.features-menu[open] summary::after, .apps-menu[open] summary::after { margin-block-start: .2rem; transform: rotate(225deg); }
+.site-header details[open] summary::after { margin-block-start: .2rem; transform: rotate(225deg); }
 
 .feature-menu-list, .apps-menu-panel, .languages nav {
     position: absolute;
@@ -176,7 +180,7 @@ p, h1, h2, h3, h4 { margin: 0; }
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.4rem 1.5rem;
-    width: min(80rem, 100%);
+    width: 100%;
     max-height: min(80svh, 42rem);
     padding: clamp(1rem, 2.5vw, 1.6rem);
     overflow: auto;
@@ -209,8 +213,8 @@ p, h1, h2, h3, h4 { margin: 0; }
 .apps-menu { position: relative; flex: none; }
 .apps-glyph { display: none; font-size: 1.05rem; }
 .apps-menu-panel {
-    top: calc(100% + .45rem);
-    right: 0;
+    top: calc(100% + 1.25rem); /* .5rem below the bar */
+    left: 0;
     width: 23rem; /* the longest tagline (SnipMark's English one) on one line */
     max-width: calc(100vw - 2rem);
     padding: .35rem;
@@ -244,10 +248,10 @@ p, h1, h2, h3, h4 { margin: 0; }
 .apps-menu-all:hover { color: var(--ink); }
 .app-item:focus-visible, .apps-menu-all:focus-visible { outline-offset: -2px; }
 
-.languages { position: relative; flex: none; }
+.languages { position: relative; flex: none; margin-inline-start: auto; }
 .languages summary .ui-icon { font-size: 1.05rem; }
 .languages nav {
-    top: calc(100% + .45rem);
+    top: calc(100% + 1.25rem); /* .5rem below the bar */
     right: 0;
     display: grid;
     width: max-content;
@@ -306,7 +310,10 @@ p, h1, h2, h3, h4 { margin: 0; }
 .text-link:hover { text-decoration: underline; }
 
 /* Other apps from xinjing, above the footer. */
-.other-apps { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+.other-apps {
+    width: min(var(--bar-width), calc(100% - 2 * var(--gutter)));
+    padding-bottom: 2.5rem;
+}
 .other-apps .other-apps-title {
     margin-bottom: 1rem;
     font-size: 1.15rem;
@@ -350,8 +357,9 @@ p, h1, h2, h3, h4 { margin: 0; }
 }
 
 /* Footer */
-.site-footer { border-top: 1px solid var(--line); }
 .site-footer-inner {
+    width: min(var(--bar-width), calc(100% - 2 * var(--gutter)));
+    border-top: 1px solid var(--line);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -370,10 +378,12 @@ p, h1, h2, h3, h4 { margin: 0; }
 }
 
 @media (max-width: 40rem) {
-    :root { --gutter: 1rem; }
+    :root { --gutter: 1rem; --header-height: 3.875rem; }
     body { font-size: 16px; }
-    .site-header-inner { gap: .9rem; }
-    .site-nav { gap: .5rem 1rem; }
+    .site-header { padding-top: .5rem; }
+    .site-header-inner { height: calc(var(--header-height) - .5rem); padding-inline: .65rem .4rem; border-radius: 1rem; }
+    .site-header .brand { margin-inline-end: .1rem; }
+    .site-header summary { padding-inline: .5rem; }
     /* Room for the menus: the pages' links are also in the footer, and More apps shows as an icon. */
     .site-nav > a { display: none; }
     .languages .language-name, .apps-menu-label {
@@ -387,11 +397,16 @@ p, h1, h2, h3, h4 { margin: 0; }
     .apps-glyph { display: block; }
     /* Like the features menu, it opens under the whole header. */
     .apps-menu { position: static; }
-    .apps-menu-panel { left: 0; width: auto; max-width: none; }
+    .apps-menu-panel { top: calc(100% + .5rem); left: 0; right: 0; width: auto; max-width: none; }
     .feature-menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .other-app { grid-template-columns: auto minmax(0, 1fr); gap: .35rem 1rem; padding: 1rem 1.15rem; }
     .other-app img { grid-row: span 2; width: 3.5rem; height: 3.5rem; }
     .site-footer nav { margin-inline-start: 0; }
+}
+
+/* No room for the name beside the menus; the link's label still has it. */
+@media (max-width: 26.875rem) {
+    .site-header .brand span { display: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
