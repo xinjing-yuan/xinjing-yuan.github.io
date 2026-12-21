@@ -17,7 +17,7 @@ body::before {
     z-index: -1;
     inset: 0 0 auto;
     height: 44rem;
-    background: radial-gradient(42% 70% at 50% 0%, rgb(67 26 237 / .3), transparent 70%);
+    background: radial-gradient(42% 70% at 50% 0%, rgb(54 60 159 / .55), transparent 70%);  /* the icon's indigo */
     pointer-events: none;
 }
 
@@ -87,14 +87,15 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
 .tiles > li { padding: clamp(1.4rem, 2.4vw, 1.9rem); }
 .tiles h3 { margin-top: 1.1rem; }
 .tiles p { margin-top: .5rem; color: var(--muted); font-size: .96rem; text-wrap: pretty; }
-:is(.tiles, .rows) > li:nth-child(4n + 1) { --tint: #4fd6ff; }
-:is(.tiles, .rows) > li:nth-child(4n + 2) { --tint: #8f9dff; }
-:is(.tiles, .rows) > li:nth-child(4n + 3) { --tint: #ee7bd0; }
-:is(.tiles, .rows) > li:nth-child(4n) { --tint: #ffa04a; }
+/* The app icon's five grain colors in turn. */
+:is(.tiles, .rows) > li:nth-child(5n + 1) { --tint: #6cc24a; }
+:is(.tiles, .rows) > li:nth-child(5n + 2) { --tint: #a9d13f; }
+:is(.tiles, .rows) > li:nth-child(5n + 3) { --tint: #edd23c; }
+:is(.tiles, .rows) > li:nth-child(5n + 4) { --tint: #f6b53a; }
+:is(.tiles, .rows) > li:nth-child(5n) { --tint: #f08f2e; }
 
 /* Support */
 .contact {
-    --tint: #4fd6ff;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
@@ -102,8 +103,8 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
     margin-top: clamp(2.5rem, 5vw, 3.75rem);
     padding: clamp(1.5rem, 3vw, 2.25rem);
     background:
-        radial-gradient(60% 120% at 0% 0%, rgb(50 205 253 / .14), transparent 65%),
-        radial-gradient(60% 120% at 100% 100%, rgb(138 107 255 / .16), transparent 65%),
+        radial-gradient(60% 120% at 0% 0%, rgb(124 130 232 / .2), transparent 65%),
+        radial-gradient(60% 120% at 100% 100%, rgb(255 194 90 / .1), transparent 65%),
         var(--raised);
 }
 .contact .badge { width: 3.5rem; height: 3.5rem; border-radius: 1rem; font-size: 1.6rem; }
@@ -174,8 +175,8 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
     margin-top: clamp(2.5rem, 5vw, 3.75rem);
     padding: clamp(1.75rem, 4.5vw, 3.5rem);
     background:
-        radial-gradient(70% 90% at 0% 0%, rgb(50 205 253 / .12), transparent 60%),
-        radial-gradient(70% 90% at 100% 100%, rgb(254 157 56 / .1), transparent 60%),
+        radial-gradient(70% 90% at 0% 0%, rgb(124 130 232 / .18), transparent 60%),
+        radial-gradient(70% 90% at 100% 100%, rgb(255 194 90 / .1), transparent 60%),
         var(--raised);
     color: var(--muted);
     font-size: clamp(1.04rem, 1.4vw, 1.18rem);

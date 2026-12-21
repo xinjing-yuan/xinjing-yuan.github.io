@@ -6,11 +6,11 @@
     --ink: #f5f5f7;
     --muted: #a1a1a6;
     --faint: #86868b;
-    --accent: #5cb8ff;
+    --accent: #99a2fa; /* the app icon's indigo, made light enough for text on black */
     --line: rgb(255 255 255 / .1);
     --line-strong: rgb(255 255 255 / .17);
-    /* The app icon's colors, cyan through amber. */
-    --spectrum: linear-gradient(90deg, #4fd6ff 0%, #4b8bff 24%, #8a6bff 46%, #e35bcb 66%, #ff6b7f 83%, #ffad47 100%);
+    /* The app icon's grains, ripening from the base of the ear to its tip: one color for each learning step. */
+    --spectrum: linear-gradient(90deg, #6cc24a 0%, #a9d13f 25%, #edd23c 50%, #f6b53a 75%, #f08f2e 100%);
     --header-height: 4.5rem; /* the bar and the gap above it */
     --header-offset: var(--header-height);
     --gutter: clamp(1.5rem, 3vw, 4rem);
@@ -20,16 +20,17 @@
     --tint: var(--accent);
 }
 
-/* Each feature takes a color from the app icon. Its pictures use the same one (promo/pictures.css). */
-[data-feature="player"] { --tint: #4fd6ff; }
-[data-feature="shadowing"] { --tint: #6b8dff; }
-[data-feature="notes"] { --tint: #b57bff; }
-[data-feature="flashcards"] { --tint: #ffa04a; }
-[data-feature="assist"] { --tint: #ee7bd0; }
-[data-feature="pdf"] { --tint: #ff6f93; }
-[data-feature="browser"] { --tint: #45b4ff; }
-[data-feature="library"] { --tint: #8f9dff; }
-[data-feature="tags"] { --tint: #ffb84d; }
+/* Each feature takes a color from the app icon: the five learning steps its grains, in order,
+   and the other features the indigo light at its top. Its pictures use the same one (promo/pictures.css). */
+[data-feature="player"] { --tint: #6cc24a; }
+[data-feature="notes"] { --tint: #a9d13f; }
+[data-feature="shadowing"] { --tint: #edd23c; }
+[data-feature="flashcards"] { --tint: #f6b53a; }
+[data-feature="assist"] { --tint: #f08f2e; }
+[data-feature="pdf"] { --tint: #7c82e8; }
+[data-feature="browser"] { --tint: #7c82e8; }
+[data-feature="library"] { --tint: #7c82e8; }
+[data-feature="tags"] { --tint: #7c82e8; }
 /* The other apps' cards above the footer take a color from each app's icon. */
 [data-app="snipmark"] { --tint: #ff6f86; }
 [data-app="renamery"] { --tint: #e8810b; }
