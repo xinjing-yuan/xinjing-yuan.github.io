@@ -1,7 +1,7 @@
 // Each chapter's items sit side by side in a row that scrolls sideways: swipe it with a trackpad or finger,
 // or use the arrows and dots. While it's in view it moves on by itself; once the visitor moves it, it stays
-// where they put it until they press play. Pointing at it also holds it. Silent clips play over their still
-// picture. Nothing moves by itself when motion is reduced. Without JavaScript, the row can still be scrolled.
+// where they put it until they press play. Keyboard focus inside it holds it. Silent clips play over their
+// still picture. Nothing moves by itself when motion is reduced. Without JavaScript, the row can still be scrolled.
 (() => {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const carousels = Array.from(document.querySelectorAll(".carousel"), setUp);
@@ -17,7 +17,7 @@
         let current = -1;
         let target = -1;
         let manual = false;
-        let pointed = false;
+        let settling = 0;
 
         function mark(index) {
             if (index === current) return;
@@ -54,7 +54,7 @@
 
         function update() {
             const playing = carousel.visible && !manual && !reducedMotion.matches;
-            root.classList.toggle("is-advancing", playing && !pointed && !root.querySelector(":focus-visible"));
+            root.classList.toggle("is-advancing", playing && !root.querySelector(":focus-visible"));
             root.classList.toggle("is-paused", manual);
             toggle.setAttribute("aria-label", manual ? toggle.dataset.play : toggle.dataset.pause);
             // Ready before it slides into view.
@@ -67,16 +67,18 @@
             });
         }
 
-        track.addEventListener("scroll", () => {
+        // Decide once the row has come to rest: where it stopped tells whether the visitor moved it. Deciding on
+        // each scroll event let a page scroll that drifted sideways during a slide change count as a swipe.
+        function settle() {
             const index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
-            if (target >= 0 && index !== target) return;  // still on the way
-            if (target < 0 && index !== current) manual = true;  // swiped by hand
+            if (index !== (target >= 0 ? target : current)) manual = true;
             target = -1;
             mark(index);
-        }, { passive: true });
-        track.addEventListener("pointerdown", () => { target = -1; }, { passive: true });
-        track.addEventListener("wheel", (event) => {
-            if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) target = -1;
+            update();
+        }
+        track.addEventListener("scroll", () => {
+            clearTimeout(settling);
+            settling = setTimeout(settle, 120);
         }, { passive: true });
         // The current dot's bar is the timer, so holding the row keeps the time that's left.
         root.addEventListener("animationend", (event) => {
@@ -92,12 +94,6 @@
             manual = !manual;
             update();
         });
-        for (const type of ["pointerenter", "pointerleave"]) {
-            root.addEventListener(type, (event) => {
-                pointed = type === "pointerenter" && event.pointerType === "mouse";
-                update();
-            });
-        }
         root.addEventListener("focusin", update);
         root.addEventListener("focusout", () => requestAnimationFrame(update));
         for (const clip of root.querySelectorAll(".clip")) {
@@ -110,15 +106,18 @@
         return carousel;
     }
 
+    // In view = half of it, or half of the window when it's taller than that (on phones it can be).
     const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
             const carousel = carousels.find(({ root }) => root === entry.target);
-            carousel.visible = entry.isIntersecting;
+            const shown = entry.intersectionRect.height;
+            const half = Math.min(entry.boundingClientRect.height, entry.rootBounds?.height ?? innerHeight) / 2;
+            carousel.visible = entry.isIntersecting && shown >= half;
             // The other pictures are off to the side, so lazy loading would leave them until they're shown.
             if (carousel.visible) for (const image of carousel.root.querySelectorAll("img")) image.loading = "eager";
             carousel.update();
         }
-    }, { threshold: .5 });
+    }, { threshold: Array.from({ length: 21 }, (_, step) => step / 20) });
     for (const { root } of carousels) observer.observe(root);
     reducedMotion.addEventListener("change", () => { for (const carousel of carousels) carousel.update(); });
 
