@@ -184,7 +184,8 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
 
 /* Feature chapters */
 .feature-section { padding-bottom: clamp(1rem, 3vw, 2rem); }
-.feature-chapter { position: relative; padding-top: clamp(6rem, 11vw, 9.5rem); }
+/* Chapters are as wide as the header, so a picture and its text fit in the window together. */
+.feature-chapter { position: relative; width: min(var(--bar-width), calc(100% - 2 * var(--gutter))); padding-top: clamp(6rem, 11vw, 9.5rem); }
 .feature-chapter::before {
     content: "";
     position: absolute;
@@ -193,9 +194,6 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
     right: 0;
     height: 1px;
     background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--tint) 70%, transparent) 30%, transparent 80%);
-}
-.nav-on-right::before {
-    background: linear-gradient(270deg, transparent, color-mix(in oklab, var(--tint) 70%, transparent) 30%, transparent 80%);
 }
 .chapter-copy {
     display: grid;
@@ -234,7 +232,6 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
     line-height: 1.55;
     text-wrap: pretty;
 }
-.chapter-demo { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 
 /*
  * A tinted 16:10 frame. build.py picks a class from the picture's shape:
@@ -242,17 +239,16 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
  *   is-tall    enlarged and cut off by the bottom edge, so its text stays readable
  *   (neither)  shown whole, with space around it
  *   has-phone  has a square version for phones
- * Small screenshots are never stretched past --image-width. Several pictures share one frame (.slides).
+ * Small screenshots are never stretched past --image-width.
  */
-.stage, .slides {
+.stage {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: var(--stage-radius);
-}
-.stage {
+
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
@@ -308,80 +304,113 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
 }
 .clip.is-playing { opacity: 1; }
 
-/* Pictures side by side. slides.js moves them along; they can also be swiped. */
-.slides-track {
+/* Items side by side, one at a time. carousel.js moves them along; they can also be swiped. */
+.carousel {
+    /* The picture shrinks in short windows so its text still fits below it. */
+    --frame-ratio: 1.6;
+    --frame-width: min(100%, max(18rem, calc((100svh - var(--header-offset) - 15.5rem) * var(--frame-ratio))));
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+.carousel-track {
     display: flex;
-    height: 100%;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scrollbar-width: none;
 }
-.slides-track::-webkit-scrollbar { display: none; }
-.slides-track > .stage {
+.carousel.is-ready .carousel-track { scrollbar-width: none; }
+.carousel.is-ready .carousel-track::-webkit-scrollbar { display: none; }
+.feature-slide {
+    display: flex;
     flex: none;
-    height: 100%;
-    aspect-ratio: auto;
-    border: 0;
-    border-radius: 0;
-    scroll-margin-top: 1.25rem;
-    scroll-snap-align: start;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    scroll-snap-align: center;
     scroll-snap-stop: always;
 }
-.slides-nav {
-    position: absolute;
-    bottom: .75rem;
-    left: 50%;
-    display: flex;
-    align-items: center;
-    height: 2rem;
-    padding-inline: .5rem .25rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: rgb(20 20 24 / .72);
-    transform: translateX(-50%);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+.feature-slide > :is(.demo, .demo-placeholder, .detail-caption) { width: var(--frame-width); }
+.detail-caption { margin-top: 1.4rem; }
+.detail-caption h4 { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.35; }
+.detail-description {
+    max-width: 52rem;
+    margin-top: .45rem;
+    color: var(--muted);
+    font-size: clamp(.98rem, 1.4vw, 1.08rem);
+    line-height: 1.6;
+    text-wrap: pretty;
 }
-.slides-nav[hidden] { display: none; }
-.slides-nav button {
+/* Where in the app a feature works. */
+.places { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .8rem; font-size: .82rem; line-height: 1.4; }
+.places b { margin-inline-end: .2rem; color: var(--faint); font-weight: 500; }
+.places span {
+    padding: .2rem .65rem;
+    border: 1px solid color-mix(in oklab, var(--tint) 38%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--tint) 11%, transparent);
+    color: var(--ink);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Previous, a dot for each item, next, and play or pause. */
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .75rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+.carousel-controls[hidden] { display: none; }
+.carousel-controls button {
     display: grid;
     place-items: center;
-    min-width: 1.5rem;
-    height: 1.5rem;
     padding: 0;
     border: 0;
-    border-radius: 999px;
     background: none;
     color: var(--ink);
     cursor: pointer;
 }
-.slides-dot { position: relative; }
-.slides-dot::before, .slides-dot::after {
+.carousel-arrow, .carousel-toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: 50%;
+    background: var(--raised) !important;
+    font-size: 1.15rem;
+    transition: background-color .2s, opacity .2s;
+}
+.carousel-arrow:hover:not(:disabled), .carousel-toggle:hover { background: color-mix(in oklab, var(--tint) 16%, var(--raised)) !important; }
+.carousel-arrow:disabled { opacity: .35; cursor: default; }
+.carousel-arrow .ui-icon { stroke-width: 2.25; }
+.carousel-toggle { width: 2rem; height: 2rem; margin-inline-start: .25rem; font-size: .85rem; }
+.carousel-toggle .ui-icon { stroke-width: 2.25; }
+.carousel:not(.is-paused) .carousel-toggle .ui-icon:last-child, .carousel.is-paused .carousel-toggle .ui-icon:first-child { display: none; }
+.carousel-dots { display: flex; align-items: center; gap: .1rem; }
+.carousel-dot { position: relative; min-width: 1.4rem; height: 1.5rem; border-radius: 999px; }
+.carousel-dot::before, .carousel-dot::after {
     content: "";
     grid-area: 1 / 1;
     width: .5rem;
     height: .5rem;
     border-radius: 999px;
-    background: rgb(255 255 255 / .38);
+    background: rgb(255 255 255 / .32);
     transition: width .3s;
 }
-.slides-dot::after { display: none; background: var(--ink); transition: none; }
-.slides-dot[aria-current]::before { width: 2rem; }
-/* Fills up until the next picture. */
-.slides-dot[aria-current]::after {
+.carousel-dot:hover::before { background: rgb(255 255 255 / .55); }
+.carousel-dot::after { display: none; background: var(--tint); transition: none; }
+.carousel-dot[aria-current]::before { width: 2rem; }
+/* Fills up until the next item. */
+.carousel-dot[aria-current]::after {
     display: block;
     width: 2rem;
     clip-path: inset(0 100% 0 0 round 999px);
     animation: slide-progress 6s linear forwards paused;
 }
-.slides.is-advancing .slides-dot::after { animation-play-state: running; }
-.slides.is-paused .slides-dot[aria-current]::after { clip-path: none; animation: none; }
+.carousel.is-advancing .carousel-dot::after { animation-play-state: running; }
+.carousel.is-paused .carousel-dot[aria-current]::after { clip-path: none; animation: none; }
 @keyframes slide-progress {
     to { clip-path: inset(0 0 0 0 round 999px); }
 }
-.slides-toggle .ui-icon { font-size: .95rem; stroke-width: 2.25; }
-.slides:not(.is-paused) .slides-toggle .ui-icon:last-child, .slides.is-paused .slides-toggle .ui-icon:first-child { display: none; }
 .placeholder-icon {
     font-size: clamp(3rem, 7vw, 5rem);
     color: var(--tint);
@@ -433,252 +462,10 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
 .gif-demo:not([open]) .gif-close, .gif-demo[open] .gif-open, .gif-demo[open] summary img { display: none; }
 .gif-demo > img { display: block; width: 100%; height: auto; border-radius: .75rem; }
 
-.feature-details { display: grid; gap: 2.5rem; min-width: 0; }
-.feature-detail { position: relative; min-width: 0; scroll-margin-top: 1rem; }
-.feature-detail h4 { margin-bottom: .8rem; font-size: clamp(1.12rem, 1.8vw, 1.3rem); line-height: 1.35; }
-.detail-caption { margin-top: 1rem; }
-/* Where in the app a feature works. */
-.places { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; font-size: .82rem; line-height: 1.4; }
-.places b { flex-basis: 100%; color: var(--faint); font-weight: 500; }
-.places span {
-    padding: .2rem .65rem;
-    border: 1px solid color-mix(in oklab, var(--tint) 38%, transparent);
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--tint) 11%, transparent);
-    color: var(--ink);
-    font-weight: 500;
-    white-space: nowrap;
-}
-.detail-description {
-    max-width: 44rem;
-    color: var(--muted);
-    font-size: clamp(.98rem, 1.5vw, 1.1rem);
-    line-height: 1.6;
-    text-wrap: pretty;
-}
-
-.chapter-track {
-    --pin-gap: clamp(.6rem, 3svh, 2rem);
-    --pin-top: calc(var(--header-offset) + var(--pin-gap));
-    --story-step: clamp(8rem, 29svh, 17rem);
-    /* With the text above and below the pictures, feature-navigation.js sets --room to the height it needs. */
-    --ratio: 1.6;
-    --media-height: max(8rem, min(calc(100svh - var(--room, 20rem)), calc(var(--page-width) / var(--ratio))));
-    position: relative;
-    margin-top: clamp(1.75rem, 4vw, 3.25rem);
-}
-.chapter-nav {
-    display: flex;
-    gap: .4rem;
-    max-width: 100%;
-    padding: .2rem .1rem .35rem;
-    overflow-x: auto;
-    scrollbar-width: thin;
-}
-.chapter-nav a {
-    flex: none;
-    padding: .5rem .9rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--muted);
-    font-size: .9rem;
-    font-weight: 600;
-    line-height: 1.35;
-    text-decoration: none;
-}
-.chapter-nav a:hover { color: var(--ink); }
-.chapter-nav a:focus-visible { outline-offset: -2px; }
-.chapter-nav a[aria-current="location"] {
-    border-color: color-mix(in oklab, var(--tint) 55%, transparent);
-    background: color-mix(in oklab, var(--tint) 16%, transparent);
-    color: var(--ink);
-}
-.nav-description { display: none; }
-
-/* Scroll story: the chapter body stays pinned while the details change. */
-.is-scroll-story::after {
-    content: "";
-    display: block;
-    height: calc(var(--story-transitions) * var(--story-step));
-}
-.chapter-waypoints {
-    position: absolute;
-    inset: 0 auto auto 0;
-    display: grid;
-    grid-auto-rows: var(--story-step);
-    width: 1px;
-    pointer-events: none;
-}
-/* Jumps land where the body pins; the page's scroll padding already covers the header. */
-.chapter-waypoints > span, .is-scroll-story .feature-detail { scroll-margin-top: calc(var(--pin-top) - var(--header-offset)); }
-.is-scroll-story .chapter-body {
-    position: sticky;
-    top: var(--pin-top);
-    display: grid;
-    gap: .9rem;
-    padding-block: .45rem .7rem;
-    background: var(--paper);
-}
-.is-scroll-story .feature-details { gap: 0; }
-.is-scroll-story .feature-detail {
-    grid-area: 1 / 1;
-    visibility: hidden;
-}
-.is-scroll-story .feature-detail.is-current { visibility: visible; }
-.is-scroll-story .feature-detail > :is(.demo, .demo-placeholder) { width: min(100%, calc(var(--media-height) * var(--ratio))); }
-.is-scroll-story .feature-detail :is(.demo > *, .detail-caption) { transform-origin: center; }
-
-/* With room for all the titles in a row, the current one isn't repeated above the picture. */
-@media (min-width: 40.01rem) {
-    .is-scroll-story .feature-detail h4 {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        white-space: nowrap;
-        clip-path: inset(50%);
-    }
-}
-
-/*
- * In wide windows, the titles move beside the picture. In squarer ones, the picture is bigger below them.
- * feature-navigation.js uses the same condition.
- */
-@media (min-width: 56rem) and (min-aspect-ratio: 7/5) {
-    /* A frame of known height lets the pinned body sit in the middle of the space below the header. */
-    .chapter-track {
-        --nav-width: clamp(13rem, 16vw, 18rem);
-        --nav-gap: clamp(2rem, 2.8vw, 3.5rem);
-        --media-height: min(
-            calc(100svh - var(--header-offset) - 3rem),
-            calc((var(--page-width) - var(--nav-width) - var(--nav-gap)) / 1.6)
-        );
-        --pin-top: max(
-            calc(var(--header-offset) + var(--pin-gap)),
-            calc((100svh + var(--header-offset) - var(--media-height)) / 2 - .6rem)
-        );
-    }
-    /* The picture is as big as fits. In a short, wide window the titles get the rest of the width. */
-    .is-scroll-story .chapter-body {
-        --display-width: minmax(0, calc(var(--media-height) * 1.6));
-        grid-template-columns: minmax(var(--nav-width), 1fr) var(--display-width);
-        grid-template-areas: "nav display";
-        align-items: center;
-        gap: var(--nav-gap);
-    }
-    .nav-on-right .is-scroll-story .chapter-body {
-        grid-template-columns: var(--display-width) minmax(var(--nav-width), 1fr);
-        grid-template-areas: "display nav";
-    }
-    .chapter-nav {
-        grid-area: nav;
-        display: grid;
-        gap: 0;
-        max-width: 24rem;
-        max-height: calc(100svh - var(--pin-top) - 1rem);
-        padding: .25rem 0;
-        overflow: auto;
-    }
-    .chapter-nav a {
-        position: relative;
-        display: block;
-        padding: .65rem 0 .65rem 1.35rem;
-        border: 0;
-        border-radius: 0;
-        color: var(--faint);
-        font-size: clamp(1rem, 1.3vw, 1.12rem);
-    }
-    .chapter-nav a::before {
-        content: "";
-        position: absolute;
-        top: .7rem;
-        bottom: .7rem;
-        left: 0;
-        width: 2px;
-        border-radius: 2px;
-        background: var(--line-strong);
-        transition: background-color .3s, box-shadow .3s;
-    }
-    .chapter-nav a:hover { color: var(--muted); }
-    .chapter-nav a[aria-current="location"] { background: none; color: var(--ink); }
-    .chapter-nav a[aria-current="location"]::before { background: var(--tint); box-shadow: 0 0 .9rem var(--tint); }
-    /* The current detail's description opens under its title. */
-    .is-scroll-story .nav-description {
-        display: grid;
-        grid-template-rows: 0fr;
-        transition: grid-template-rows .45s cubic-bezier(.2, .7, .2, 1), margin-top .45s cubic-bezier(.2, .7, .2, 1);
-    }
-    .is-scroll-story .nav-description > span {
-        overflow: hidden;
-        color: var(--muted);
-        font-size: clamp(.94rem, .8vw, 1rem);
-        font-weight: 400;
-        line-height: 1.6;
-    }
-    .is-scroll-story a[aria-current="location"] .nav-description { grid-template-rows: 1fr; margin-top: .45rem; }
-    .feature-details { grid-area: display; }
-    .is-scroll-story .detail-caption {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        margin: 0;
-        overflow: hidden;
-        white-space: nowrap;
-        clip-path: inset(50%);
-    }
-}
-
-/* More materials */
-.more-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-.more-card {
-    min-width: 0;
-    overflow: clip;
-    scroll-margin-top: 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: calc(var(--card-radius) + .25rem);
-    background:
-        radial-gradient(100% 55% at 100% 0%, color-mix(in oklab, var(--tint) 20%, transparent), transparent 64%),
-        var(--raised);
-}
-.more-art { border-width: 0 0 1px; border-radius: 0; scroll-margin-top: 1.25rem; }
-.more-copy { padding: clamp(1.4rem, 2.4vw, 2.25rem); }
-/* The dots sit on the line below the pictures, so they don't cover them. */
-.more-art.slides { overflow: visible; }
-.more-art .slides-nav { z-index: 1; bottom: 0; transform: translate(-50%, 50%); }
-.more-art.slides + .more-copy { padding-top: 2.5rem; }
-.more-card h3 {
-    display: flex;
-    align-items: center;
-    gap: .8rem;
-    font-size: clamp(1.4rem, 2.2vw, 1.7rem);
-    line-height: 1.25;
-    letter-spacing: -.02em;
-}
-.more-badge { width: 2.6rem; height: 2.6rem; border-radius: .75rem; font-size: 1.3rem; }
-.more-intro { margin-top: .8rem; color: var(--muted); text-wrap: pretty; }
-.more-items {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 40%)), 1fr));
-    gap: 1.25rem 2rem;
-    margin: 1.5rem 0 0;
-    padding: 1.5rem 0 0;
-    border-top: 1px solid var(--line);
-    list-style: none;
-}
-.more-items li { position: relative; }
-.more-items h4 { font-size: 1rem; font-weight: 600; line-height: 1.4; transition: color .25s; }
-.more-items h4 a { color: inherit; text-decoration: none; }
-/* The whole item shows its picture when clicked. */
-.more-items h4 a::after { content: ""; position: absolute; inset: -.4rem -.6rem; border-radius: .6rem; }
-.more-items h4 a:focus-visible { outline: none; }
-.more-items h4 a:focus-visible::after { outline: 2px solid var(--accent); }
-.more-items li:is(:target, .is-shown, :has(a:hover)) h4 { color: var(--tint); }
-.more-items p { margin-top: .3rem; color: var(--muted); font-size: .92rem; line-height: 1.55; text-wrap: pretty; }
+/* Not just video: an introduction, then a chapter for each category. */
+.more > .wrap { width: min(var(--bar-width), calc(100% - 2 * var(--gutter))); }
+.more .feature-chapter:first-of-type { padding-top: clamp(3.5rem, 7vw, 6rem); }
+.more .feature-chapter:first-of-type::before { display: none; }
 
 /* Privacy and offline */
 .privacy-panel {
@@ -775,43 +562,15 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
 .image-viewer-stage.is-zoomed img { width: clamp(60rem, 200%, 180rem); max-width: none; max-height: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-    :root:has(.is-scroll-story) { scroll-behavior: smooth; }
-    .chapter-copy {
-        --heading-side: -1;
-        --heading-distance: clamp(1rem, 4.3vw, 2.625rem);
-        opacity: var(--heading-opacity, 1);
-        transform: translate(calc(var(--heading-progress, 0) * var(--heading-side) * var(--heading-distance)), calc(var(--heading-progress, 0) * 35px))
-            scale(calc(1 - var(--heading-progress, 0) * .09));
-        transform-origin: center;
-    }
-    .nav-on-right .chapter-copy { --heading-side: 1; }
-    .chapter-nav a { transition: background-color .28s ease, color .28s ease, border-color .28s ease; }
-    .is-scroll-story .feature-detail :is(.demo > *, .detail-caption) {
-        transition: opacity .24s ease-out, transform .3s ease-out;
-    }
-    .is-scrubbing .is-scroll-story .feature-detail .demo > * {
-        opacity: var(--image-opacity, 1);
-        transform: translateY(var(--image-shift, 0px)) scale(var(--image-scale, 1));
-        transition: none;
-    }
-    .is-scrubbing .is-scroll-story .detail-caption {
-        opacity: var(--caption-opacity, 1);
-        transform: translateY(var(--caption-shift, 0px));
-        transition: none;
-    }
+    .carousel-track { scroll-behavior: smooth; }
     /* Opacity only: moving the element would shift where in-page links land. */
     .will-reveal { opacity: 0; transition: opacity .9s ease; }
     .will-reveal.is-revealed { opacity: 1; }
-    .more-card.will-reveal:nth-child(even) { transition-delay: .08s; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .slides-dot[aria-current]::after { clip-path: none; animation: none; }
-    .slides-toggle, .slides-nav:not(:has(.slides-dot)) { display: none; }
-}
-
-@media (min-width: 80rem) {
-    .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .carousel-dot[aria-current]::after { clip-path: none; animation: none; }
+    .carousel-toggle { display: none; }
 }
 
 @media (max-width: 56rem) {
@@ -824,18 +583,15 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
 
 @media (max-width: 40rem) {
     .has-phone { aspect-ratio: 1; }
-    .chapter-track { --ratio: 1; }
-    .is-scroll-story .feature-detail > .demo { margin-inline: auto; }
+    .carousel { --frame-ratio: 1; --frame-width: min(100%, max(16rem, calc(100svh - var(--header-offset) - 16rem))); }
     .stage.is-tall .image-demo img { width: 78%; }
     .loop-steps, .privacy-list { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Short windows: the header scrolls away so the pinned chapters keep their room. */
+/* Short windows: the header scrolls away to leave room for the pictures. */
 @media (max-height: 32rem) {
     :root { --header-offset: 0px; }
     .site-header { position: relative; }
-    .chapter-track { --story-step: clamp(4rem, 34svh, 9rem); --media-height: 37svh; }
-    .is-scroll-story .chapter-nav a { padding-block: .42rem; }
 }
 
 @media (forced-colors: active) {
