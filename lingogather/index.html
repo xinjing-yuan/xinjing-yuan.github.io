@@ -60,7 +60,7 @@
   <link rel="icon" href="icon-256.png?v=3b2b6661" sizes="256x256" type="image/png">
   <link rel="apple-touch-icon" href="icon-180.png?v=a0aab9bc">
   <link rel="stylesheet" href="base.css?v=66501dd6">
-  <link rel="stylesheet" href="home.css?v=a4ef753b">
+  <link rel="stylesheet" href="home.css?v=1c52c295">
   <script src="menus.js?v=1bff2d7c" defer></script>
   <script src="carousel.js?v=69d2e765" defer></script>
   <script src="image-viewer.js?v=f134c2e2" defer></script>
@@ -77,7 +77,8 @@
     <symbol id="icon-player" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
     <symbol id="icon-shadowing" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></symbol>
     <symbol id="icon-notes" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 9h2"/><path d="M8 13h8"/><path d="M8 17h8"/></symbol>
-    <symbol id="icon-flashcards" viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
+    <!-- The app's own flashcard symbol (lingogather.flashcard, Regular): a filled outline, not a stroke. -->
+    <symbol id="icon-flashcards" viewBox="2.8 -91.2 112 112"><path style="fill: currentColor; stroke: none" d="M14.846 -59.741L52.677 -76.219C53.711 -76.597 53.709 -76.598 54.154 -75.535L80.245 -12.470C80.702 -11.423 80.653 -11.299 79.315 -10.581L41.780 5.755C40.748 6.137 40.748 6.137 40.293 5.061L14.207 -57.999C13.760 -59.031 13.814 -59.166 15.150 -59.889C17.081 -60.934 17.799 -63.347 16.754 -65.277C15.709 -67.208 13.297 -67.926 11.366 -66.881C6.527 -64.262 4.764 -59.793 6.887 -54.898L32.958 8.126C35.101 13.202 39.592 15.064 44.766 13.121L82.781 -3.434C87.939 -6.186 89.707 -10.669 87.560 -15.581L61.494 -78.590C59.374 -83.655 54.885 -85.517 49.703 -83.588L11.671 -67.030C9.658 -66.153 8.737 -63.811 9.614 -61.798C10.491 -59.785 12.833 -58.864 14.846 -59.741ZM73.657 -76.354L78.957 -76.354C80.295 -76.354 80.282 -76.367 80.282 -75.029L80.282 -56.479C80.282 -54.284 82.062 -52.504 84.257 -52.504C86.452 -52.504 88.232 -54.284 88.232 -56.479L88.232 -75.029C88.232 -80.758 84.686 -84.304 78.957 -84.304L73.657 -84.304C71.462 -84.304 69.682 -82.525 69.682 -80.329C69.682 -78.134 71.462 -76.354 73.657 -76.354ZM98.605 -66.070C100.034 -65.464 101.421 -64.895 102.767 -64.363L104.228 -68.060L102.188 -64.648C103.756 -63.711 103.816 -63.561 103.479 -62.886L91.202 -34.192C90.339 -32.174 91.276 -29.838 93.294 -28.975C95.313 -28.111 97.649 -29.048 98.512 -31.067L110.691 -59.549C112.956 -64.075 111.144 -68.557 106.267 -71.472L105.688 -71.757C104.405 -72.264 103.079 -72.808 101.710 -73.389C99.689 -74.246 97.355 -73.303 96.498 -71.282C95.640 -69.261 96.584 -66.927 98.605 -66.070Z"/></symbol>
     <symbol id="icon-pdf" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
     <symbol id="icon-browser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
     <symbol id="icon-assist" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
@@ -242,41 +243,36 @@
     <section id="features" class="loop wrap" aria-labelledby="loop-title">
       <p class="eyebrow">How it works</p>
       <h2 id="loop-title">Learn in five steps.</h2>
-      <p class="section-intro">Collect · Organize · Immerse · Internalize · Produce</p>
+      <p class="section-intro">Collect · Organize · Immerse · Internalize · Use</p>
       <ol class="loop-steps" style="--steps: 5">
         <li class="loop-step" data-feature="player">
           <a href="#feature-player">
-            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-player"></use></svg>Player &amp; subtitles</span>
             <h3>Collect</h3>
             <p>Gather what you want to learn from video, audio, PDFs and the web.</p>
           </a>
         </li>
         <li class="loop-step" data-feature="notes">
           <a href="#feature-notes">
-            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-notes"></use></svg>Markdown notes</span>
             <h3>Organize</h3>
             <p>Write your own understanding into notes, and have AI check it.</p>
           </a>
         </li>
         <li class="loop-step" data-feature="shadowing">
           <a href="#feature-shadowing">
-            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-shadowing"></use></svg>Shadowing</span>
             <h3>Immerse</h3>
-            <p>Mark the key sentences and shadow them again and again.</p>
+            <p>Mark the key sentences, loop them and shadow along.</p>
           </a>
         </li>
         <li class="loop-step" data-feature="flashcards">
           <a href="#feature-flashcards">
-            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-flashcards"></use></svg>Flashcards</span>
             <h3>Internalize</h3>
-            <p>Recall actively and keep using what you’ve learned.</p>
+            <p>Recall actively, and keep making your own sentences with the words and phrases.</p>
           </a>
         </li>
         <li class="loop-step" data-feature="assist">
           <a href="#feature-assist">
-            <span class="loop-feature"><svg class="feature-icon" aria-hidden="true"><use href="#icon-assist"></use></svg>Translate, listen &amp; ask AI</span>
-            <h3>Produce</h3>
-            <p>Put it to use and practice with AI.</p>
+            <h3>Use</h3>
+            <p>Practice with AI, and talk with native speakers often.</p>
           </a>
         </li>
       </ol>
@@ -314,7 +310,7 @@
               <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/player/sense-groups.avif?v=cd42a7fb"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/sense-groups-phone.avif?v=37c0eabc" width="1200" height="1200"><img src="screenshots/en/player/sense-groups.avif?v=cd42a7fb" width="2880" height="1800" alt="The player highlighting the current sense group, with the subtitle models in Preferences" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-player-sense-groups-title">Sense groups</h4>
-                <p class="detail-description">Split long subtitles into sense groups and follow the highlight as you listen. Use an AI model, or rules that run on your Mac.</p>
+                <p class="detail-description">Split long subtitles into sense groups and follow the highlight as you listen. Use an AI model, or rules that run on your Mac.</p><p class="detail-note">The models shown are from 2026. We update them from time to time, so the app may offer different ones; the picture is for reference only.</p>
               </div>
             </article>
             <article class="feature-slide" id="feature-player-lookup" data-item="3" aria-labelledby="feature-player-lookup-title">
@@ -375,14 +371,14 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-notes-blocks-media" data-item="1" aria-labelledby="feature-notes-blocks-media-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/notes/blocks-media.avif?v=f5452fee"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/blocks-media-phone.avif?v=c4517c29" width="1200" height="1200"><img src="screenshots/en/notes/blocks-media.avif?v=f5452fee" width="2880" height="1800" alt="Rich blocks and media" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/notes/blocks-media.avif?v=ff629921"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/blocks-media-phone.avif?v=bb670239" width="1200" height="1200"><img src="screenshots/en/notes/blocks-media.avif?v=ff629921" width="2880" height="1800" alt="Rich blocks and media" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-notes-blocks-media-title">Rich blocks and media</h4>
                 <p class="detail-description">Write headings, numbered and bulleted lists, to-dos, tables and callouts, with bold, italic, underline and strikethrough. Embed images, audio, video and bookmarks in a note.</p>
               </div>
             </article>
             <article class="feature-slide" id="feature-notes-organization" data-item="2" aria-labelledby="feature-notes-organization-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/notes/organization.avif?v=e9cfa1f0"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/organization-phone.avif?v=a792b1c1" width="1200" height="1200"><img src="screenshots/en/notes/organization.avif?v=e9cfa1f0" width="2880" height="1800" alt="Backlinks and synced paragraphs" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/notes/organization.avif?v=33d213b4"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/organization-phone.avif?v=3db0ab24" width="1200" height="1200"><img src="screenshots/en/notes/organization.avif?v=33d213b4" width="2880" height="1800" alt="Backlinks and synced paragraphs" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-notes-organization-title">Backlinks and synced paragraphs</h4>
                 <p class="detail-description">Link to a note or a paragraph, see what links to it and what it links to, and reuse content with synced paragraphs.</p>
@@ -432,14 +428,14 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-shadowing-sync-highlights" data-item="2" aria-labelledby="feature-shadowing-sync-highlights-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/shadowing/sync-highlights.avif?v=1474ee06"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/sync-highlights-phone.avif?v=b7d69eb4" width="1200" height="1200"><img src="screenshots/en/shadowing/sync-highlights.avif?v=1474ee06" width="2880" height="1800" alt="Highlights across views" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/shadowing/sync-highlights.avif?v=57e73abd"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/sync-highlights-phone.avif?v=b7d69eb4" width="1200" height="1200"><img src="screenshots/en/shadowing/sync-highlights.avif?v=57e73abd" width="2880" height="1800" alt="Highlights across views" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-shadowing-sync-highlights-title">Highlights across views</h4>
                 <p class="detail-description">Sync highlighted cells with the player’s subtitle list. Highlighted lines also appear among the key sentences in the video note.</p>
               </div>
             </article>
             <article class="feature-slide" id="feature-shadowing-feedback" data-item="3" aria-labelledby="feature-shadowing-feedback-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/shadowing/feedback.avif?v=3daa33df"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/feedback-phone.avif?v=c99abb0d" width="1200" height="1200"><img src="screenshots/en/shadowing/feedback.avif?v=3daa33df" width="2880" height="1800" alt="Scores, grades and AI feedback" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/shadowing/feedback.avif?v=7ee4457d"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/feedback-phone.avif?v=8422769c" width="1200" height="1200"><img src="screenshots/en/shadowing/feedback.avif?v=7ee4457d" width="2880" height="1800" alt="Scores, grades and AI feedback" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-shadowing-feedback-title">Scores, grades and AI feedback</h4>
                 <p class="detail-description">Connect a speech service for pronunciation scores and grades, including accuracy and fluency. With a configured AI service, get feedback on a line or an overall assessment.</p>
@@ -468,7 +464,7 @@
         <div class="carousel" role="group" aria-labelledby="title-flashcards">
           <div class="carousel-track">
             <article class="feature-slide" id="feature-flashcards-card-types" data-item="0" aria-labelledby="feature-flashcards-card-types-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/flashcards/card-types.avif?v=d1d92fbc"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/card-types-phone.avif?v=197b83b2" width="1200" height="1200"><img src="screenshots/en/flashcards/card-types.avif?v=d1d92fbc" width="2880" height="1800" alt="Card types" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/flashcards/card-types.avif?v=456d1115"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/card-types-phone.avif?v=d6a5cae6" width="1200" height="1200"><img src="screenshots/en/flashcards/card-types.avif?v=456d1115" width="2880" height="1800" alt="Card types" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-flashcards-card-types-title">Card types</h4>
                 <p class="detail-description">Create cards from notes and saved phrases, including front-and-back cards, fill-in-the-blank cards, multiple choice, table cards, and image occlusion.</p>
@@ -523,7 +519,7 @@
         <header class="chapter-heading">
           <div class="chapter-copy">
             <div>
-              <p class="chapter-step"><span>05</span>Produce</p>
+              <p class="chapter-step"><span>05</span>Use</p>
               <h3 id="title-assist"><span class="chapter-badge"><svg class="feature-icon" aria-hidden="true"><use href="#icon-assist"></use></svg></span><span>Translate, listen &amp; ask AI</span></h3>
             </div>
             <p class="chapter-intro">Translate or hear any text you select in the app, with AI always at hand.</p>
@@ -703,7 +699,7 @@
               <div class="demo stage"><a class="image-demo" href="screenshots/en/browser/ad-blocking/adblock-tester.webp?v=757a8bdc"><img src="screenshots/en/browser/ad-blocking/adblock-tester.webp?v=757a8bdc" width="2000" height="1709" alt="Ad blocking" loading="lazy" decoding="async" style="--image-width: 1333px"><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-browser-ad-blocking-title">Ad blocking</h4>
-                <p class="detail-description">Block ads while you browse, and turn blocking on or off next to the address bar.</p>
+                <p class="detail-description">Block ads while you browse, and turn blocking on or off next to the address bar.</p><p class="detail-note">How well ads are blocked varies with how up to date the blocking rules are and with the sites you visit.</p>
               </div>
             </article>
           </div>

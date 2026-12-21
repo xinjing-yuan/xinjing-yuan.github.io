@@ -96,37 +96,26 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
 .loop.wrap, .privacy.wrap { width: min(var(--bar-width), calc(100% - 2 * var(--gutter))); }
 .loop { text-align: center; }
 .loop .section-intro { margin-inline: auto; }
+/* Steps 1–3 above, 4 and 5 centred below them, so each card gets a third of the width and reads in order. */
 .loop-steps {
-    position: relative;
     display: grid;
-    grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 1rem;
     margin: clamp(2.5rem, 5vw, 4rem) 0 0;
     padding: 0;
     list-style: none;
     text-align: start;
+    counter-reset: step;
 }
-/* One line through the step dots, in the icon's colors. */
-.loop-steps::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    top: 2.2rem;
-    left: 2.25rem;
-    right: calc((100% - (var(--steps, 4) - 1) * 1rem) / var(--steps, 4) - 2.25rem);
-    height: 2px;
-    border-radius: 2px;
-    background: var(--spectrum);
-    opacity: .75;
-    pointer-events: none;
-}
-.loop-step { display: flex; min-width: 0; }
+.loop-step { display: flex; min-width: 0; grid-column: span 4; counter-increment: step; }
+.loop-step:nth-child(4) { grid-column: 3 / span 4; }
+.loop-step:nth-child(5) { grid-column: 7 / span 4; }
 .loop-step a {
     position: relative;
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: 4.25rem 1.4rem 1.6rem;
+    padding: 4.6rem 1.6rem 1.7rem;
     border: 1px solid var(--line);
     border-radius: var(--card-radius);
     background:
@@ -136,30 +125,45 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
     text-decoration: none;
     transition: border-color .25s;
 }
+/* The step's number in its dot, and a line from it across the card. */
 .loop-step a::before {
-    content: "";
+    content: counter(step);
     position: absolute;
     z-index: 2;
-    top: calc(2.2rem + 1px - .5rem);
-    left: 1.75rem;
-    width: 1rem;
-    height: 1rem;
+    top: 1.6rem;
+    left: 1.6rem;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
     border-radius: 50%;
     background: var(--tint);
     box-shadow: 0 0 0 5px var(--raised), 0 0 1.5rem .1rem var(--tint);
+    color: var(--raised);
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.loop-step a::after {
+    content: "";
+    position: absolute;
+    top: calc(1.6rem + .875rem - 1px);
+    left: 3.35rem;
+    right: 1.6rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--tint), transparent);
+    opacity: .75;
 }
 .loop-step a:hover { border-color: color-mix(in oklab, var(--tint) 45%, transparent); }
-.loop-feature { display: flex; align-items: center; gap: .45rem; color: var(--muted); font-size: .85rem; font-weight: 500; }
-.loop-feature .feature-icon { color: var(--tint); font-size: 1.05rem; }
 .loop-step h3 {
-    margin-top: .65rem;
     color: var(--tint);
-    font-size: clamp(1.9rem, 2.6vw, 2.3rem);
+    font-size: clamp(1.9rem, 2.8vw, 2.5rem);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -.02em;
 }
-.loop-step p { margin-top: .8rem; color: var(--muted); font-size: .95rem; line-height: 1.6; text-wrap: pretty; }
+.loop-step p { margin-top: .8rem; color: var(--muted); font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
 
 /* Feature chapters */
 .feature-section { padding-bottom: clamp(1rem, 3vw, 2rem); }
@@ -318,6 +322,7 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
     line-height: 1.6;
     text-wrap: pretty;
 }
+.detail-note { max-width: 52rem; margin-top: .5rem; color: var(--faint); font-size: .82rem; line-height: 1.5; text-wrap: pretty; }
 /* Where in the app a feature works. */
 .places { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .8rem; font-size: .82rem; line-height: 1.4; }
 .places b { margin-inline-end: .2rem; color: var(--faint); font-weight: 500; }
@@ -554,9 +559,7 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
 
 @media (max-width: 56rem) {
     .loop-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .loop-steps::before { display: none; }
-    .loop-step a { min-height: 0; padding-top: 3.5rem; }
-    .loop-step a::before { top: 1.6rem; left: 1.6rem; }
+    .loop-step, .loop-step:nth-child(n) { grid-column: auto; }
     .chapter-copy, .privacy-panel { grid-template-columns: minmax(0, 1fr); }
 }
 
