@@ -10,14 +10,14 @@
     // build.py puts this into the head of the English homepage (index.html), which is also the page for every
     // address without a language. Before the page is drawn, it sends visitors to the page they asked for
     // or prefer. The rules and the saved choice are the same on all of xinjing.app (SnipMark's redirect.js):
-    //   #zh-hant, #zh-hans, #es, #ar, #fr, #de, #it, #ja or #ko in the address,
+    //   #zh-hant, #zh-hans, #es, #ar, #fr, #de, #it, #ja, #ko or #th in the address,
     //   else the language they last chose in a language menu on xinjing.app (kept in their own browser only),
     //   else the browser's language: zh-TW, zh-HK, zh-MO and zh-Hant are Traditional, any other zh is Simplified,
-    //   es is Spanish, ar is Arabic, fr is French, de is German, it is Italian, ja is Japanese and ko is Korean.
+    //   es is Spanish, ar is Arabic, fr is French, de is German, it is Italian, ja is Japanese, ko is Korean and th is Thai.
     // #en stays in English and remembers it. Other anchors (#features) go along to the other page.
     (() => {
         const key = "xinjing.language";
-        const pages = new Map([["zh-hant", "zh-hant.html"], ["zh-hans", "zh-hans.html"], ["es", "es.html"], ["ar", "ar.html"], ["fr", "fr.html"], ["de", "de.html"], ["it", "it.html"], ["ja", "ja.html"], ["ko", "ko.html"]]);
+        const pages = new Map([["zh-hant", "zh-hant.html"], ["zh-hans", "zh-hans.html"], ["es", "es.html"], ["ar", "ar.html"], ["fr", "fr.html"], ["de", "de.html"], ["it", "it.html"], ["ja", "ja.html"], ["ko", "ko.html"], ["th", "th.html"]]);
         const hash = location.hash.slice(1).toLowerCase();
         let chosen = null;
         try { chosen = localStorage.getItem(key); } catch {}
@@ -47,6 +47,7 @@
                 if (tag === "it" || tag.startsWith("it-")) return "it";
                 if (tag === "ja" || tag.startsWith("ja-")) return "ja";
                 if (tag === "ko" || tag.startsWith("ko-")) return "ko";
+                if (tag === "th" || tag.startsWith("th-")) return "th";
             }
             return null;
         }
@@ -63,6 +64,7 @@
   <link rel="alternate" hreflang="it" href="https://xinjing.app/lingogather/it.html">
   <link rel="alternate" hreflang="ja" href="https://xinjing.app/lingogather/ja.html">
   <link rel="alternate" hreflang="ko" href="https://xinjing.app/lingogather/ko.html">
+  <link rel="alternate" hreflang="th" href="https://xinjing.app/lingogather/th.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://xinjing.app/lingogather/zh-hans.html">
   <link rel="alternate" hreflang="zh-Hant" href="https://xinjing.app/lingogather/zh-hant.html">
   <link rel="alternate" hreflang="x-default" href="https://xinjing.app/lingogather/">
@@ -74,10 +76,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon-256.png?v=3b2b6661" sizes="256x256" type="image/png">
   <link rel="apple-touch-icon" href="icon-180.png?v=a0aab9bc">
-  <link rel="stylesheet" href="base.css?v=2f6bf116">
+  <link rel="stylesheet" href="base.css?v=0bed635c">
   <link rel="stylesheet" href="home.css?v=a12f6871">
   <script src="menus.js?v=1bff2d7c" defer></script>
-  <script src="carousel.js?v=6f774819" defer></script>
+  <script src="carousel.js?v=974928c5" defer></script>
   <script src="image-viewer.js?v=70e17ac2" defer></script>
 </head>
 <body>
@@ -240,6 +242,7 @@
           <a href="it.html" lang="it" hreflang="it" data-language="it">Italiano</a>
           <a href="ja.html" lang="ja" hreflang="ja" data-language="ja">日本語</a>
           <a href="ko.html" lang="ko" hreflang="ko" data-language="ko">한국어</a>
+          <a href="th.html" lang="th" hreflang="th" data-language="th">ไทย</a>
           <a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a>
           <a href="zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a>
         </nav>

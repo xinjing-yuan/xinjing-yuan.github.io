@@ -61,6 +61,7 @@ body {
 :lang(ja) { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; line-break: strict; }
 /* Korean has spaces, and lines should end only there. */
 :lang(ko) { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+:lang(th) { font-family: -apple-system, BlinkMacSystemFont, Thonburi, "Sukhumvit Set", "Leelawadee UI", "Noto Sans Thai", sans-serif; }
 
 a { color: var(--accent); text-underline-offset: .2em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -73,6 +74,9 @@ p, h1, h2, h3, h4 { margin: 0; }
 /* Arabic letters join, so they can't be moved closer together or apart, and they need taller lines. */
 :lang(ar) { letter-spacing: 0 !important; }
 :is(h1, h2, h3, h4):lang(ar) { line-height: 1.4 !important; }
+/* Thai puts vowels and tone marks above and below the letters. */
+:lang(th) { letter-spacing: 0 !important; }
+:is(h1, h2, h3, h4):lang(th) { line-height: 1.4 !important; }
 
 .wrap {
     width: min(110rem, calc(100% - 2 * var(--gutter)));
@@ -273,7 +277,7 @@ p, h1, h2, h3, h4 { margin: 0; }
     width: max-content;
     min-width: 10rem;
     max-width: calc(100vw - 2rem);
-    max-height: min(26rem, 75vh); /* ten languages without scrolling */
+    max-height: min(28.75rem, 75vh); /* eleven languages without scrolling */
     padding: .35rem;
     overflow: auto;
     border-radius: .9rem;
@@ -424,7 +428,7 @@ p, h1, h2, h3, h4 { margin: 0; }
 @media (max-width: 26.875rem) {
     .site-header .brand span { display: none; }
     /* The longest names (フラッシュカード) stay on one line beside their icon. */
-    .feature-menu-group .feature-menu-title:is(:lang(ja), :lang(ko)) { gap: .35rem; padding-inline: 0; font-size: min(.85rem, 3.5vw); }
+    .feature-menu-group .feature-menu-title:is(:lang(ja), :lang(ko), :lang(th)) { gap: .35rem; padding-inline: 0; font-size: min(.85rem, 3.5vw); }
     .feature-menu-group li a:lang(ja) { padding-inline: .25rem; font-size: min(.86rem, 3.9vw); }
 }
 

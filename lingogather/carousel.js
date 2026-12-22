@@ -134,7 +134,7 @@
     // A link to an item shows its whole row, arrows included. The browser only lines up the item's top, and Safari
     // can do that before the styles arrive, so this runs again once the page has loaded.
     function showLinkedItem() {
-        const slide = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        const slide = document.getElementById(decodeURIComponent(location.hash.slice(1)));
         const root = slide?.closest(".carousel");
         if (!root) return;
         const carousel = carousels.find((item) => item.root === root);

@@ -12,6 +12,7 @@
 :root[data-language="it"] .localized:not(:lang(it)),
 :root[data-language="ja"] .localized:not(:lang(ja)),
 :root[data-language="ko"] .localized:not(:lang(ko)),
+:root[data-language="th"] .localized:not(:lang(th)),
 :root:not([data-language]) :is(header, footer) .localized:not(:lang(en)),
 :root:not([data-language]) .other-apps.localized:not(:lang(en)) { display: none; }
 
