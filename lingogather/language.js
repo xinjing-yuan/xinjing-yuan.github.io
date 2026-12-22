@@ -5,7 +5,7 @@
 (() => {
     const key = "xinjing.language";
     const root = document.documentElement;
-    const tags = { "en": "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant", "es": "es", "ar": "ar" };
+    const tags = { "en": "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant", "es": "es", "ar": "ar", "fr": "fr", "de": "de" };
     const rightToLeft = ["ar"];
     const known = (id) => Object.prototype.hasOwnProperty.call(tags, id);
 
@@ -16,6 +16,8 @@
             if (tag === "zh" || tag.startsWith("zh-")) return /^zh-(tw|hk|mo|hant)\b/.test(tag) ? "zh-hant" : "zh-hans";
             if (tag === "es" || tag.startsWith("es-")) return "es";
             if (tag === "ar" || tag.startsWith("ar-")) return "ar";
+            if (tag === "fr" || tag.startsWith("fr-")) return "fr";
+            if (tag === "de" || tag.startsWith("de-")) return "de";
         }
         return "en";
     }
@@ -39,7 +41,7 @@
         root.lang = tags[language];
         root.dir = rightToLeft.includes(language) ? "rtl" : "ltr";
         const heading = document.querySelector(`#${language} h1`);
-        if (heading) document.title = heading.textContent;
+        if (heading) document.title = heading.textContent.replaceAll("\u00ad", "");  // where a long word may break
         return language !== previous;
     }
 

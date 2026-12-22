@@ -7,6 +7,8 @@
 :root[data-language="zh-hant"] .localized:not(:lang(zh-Hant)),
 :root[data-language="es"] .localized:not(:lang(es)),
 :root[data-language="ar"] .localized:not(:lang(ar)),
+:root[data-language="fr"] .localized:not(:lang(fr)),
+:root[data-language="de"] .localized:not(:lang(de)),
 :root:not([data-language]) :is(header, footer) .localized:not(:lang(en)),
 :root:not([data-language]) .other-apps.localized:not(:lang(en)) { display: none; }
 
