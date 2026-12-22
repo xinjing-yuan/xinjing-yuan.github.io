@@ -5,6 +5,7 @@
 :root[data-language="en"] .localized:not(:lang(en)),
 :root[data-language="zh-hans"] .localized:not(:lang(zh-Hans)),
 :root[data-language="zh-hant"] .localized:not(:lang(zh-Hant)),
+:root[data-language="es"] .localized:not(:lang(es)),
 :root:not([data-language]) :is(header, footer) .localized:not(:lang(en)),
 :root:not([data-language]) .other-apps.localized:not(:lang(en)) { display: none; }
 

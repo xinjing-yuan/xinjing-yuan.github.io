@@ -5,7 +5,7 @@
 (() => {
     const key = "xinjing.language";
     const root = document.documentElement;
-    const tags = { "en": "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant" };
+    const tags = { "en": "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant", "es": "es" };
     const known = (id) => Object.prototype.hasOwnProperty.call(tags, id);
 
     function preferred() {
@@ -13,6 +13,7 @@
             const tag = String(language).toLowerCase();
             if (tag === "en" || tag.startsWith("en-")) return "en";
             if (tag === "zh" || tag.startsWith("zh-")) return /^zh-(tw|hk|mo|hant)\b/.test(tag) ? "zh-hant" : "zh-hans";
+            if (tag === "es" || tag.startsWith("es-")) return "es";
         }
         return "en";
     }
