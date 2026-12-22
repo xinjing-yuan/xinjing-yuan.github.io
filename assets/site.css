@@ -373,6 +373,9 @@ kbd {
   .brand { margin-right: 2px; font-size: 16px; }
   .brand img { width: 30px; height: 30px; }
   .header-link, .menu > summary { padding: 0 8px; }
+  /* No room for the header's download button on a phone, and a Mac app isn't installed from one: the home page
+     has the button at its top and its end. */
+  .header-end .button { display: none; }
   /* Menus open under the whole bar on a phone. */
   .menu { position: static; }
   .menu-panel,

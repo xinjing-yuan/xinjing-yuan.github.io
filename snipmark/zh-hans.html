@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
   <title>SnipMark｜Mac 上的截图与标注</title>
-  <meta name="description" content="SnipMark 在菜单栏：截取区域、窗口或整个屏幕，加上标注、识别文字、贴到屏幕上，也能拍长截图、录 GIF。截图只留在你的 Mac 上。">
+  <meta name="description" content="SnipMark 在菜单栏：截取区域、窗口或整个屏幕，加上标注、识别文字、贴到屏幕上，也能拍长截图、录 GIF。截图默认只留在你的 Mac 上。">
   <link rel="canonical" href="https://xinjing.app/snipmark/zh-hans.html">
   <link rel="alternate" hreflang="en" href="https://xinjing.app/snipmark/">
   <link rel="alternate" hreflang="zh-Hans" href="https://xinjing.app/snipmark/zh-hans.html">
@@ -16,13 +16,13 @@
   <link rel="alternate" hreflang="x-default" href="https://xinjing.app/snipmark/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SnipMark｜Mac 上的截图与标注">
-  <meta property="og:description" content="SnipMark 在菜单栏：截取区域、窗口或整个屏幕，加上标注、识别文字、贴到屏幕上，也能拍长截图、录 GIF。截图只留在你的 Mac 上。">
+  <meta property="og:description" content="SnipMark 在菜单栏：截取区域、窗口或整个屏幕，加上标注、识别文字、贴到屏幕上，也能拍长截图、录 GIF。截图默认只留在你的 Mac 上。">
   <meta property="og:url" content="https://xinjing.app/snipmark/zh-hans.html">
   <meta property="og:image" content="https://xinjing.app/snipmark/icon-180.png">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="icon-256.png?v=f84606c9" sizes="256x256" type="image/png">
   <link rel="apple-touch-icon" href="icon-180.png?v=e7e3400b">
-  <link rel="stylesheet" href="../assets/site.css?v=2c8b0701">
+  <link rel="stylesheet" href="../assets/site.css?v=6cf46c2a">
   <link rel="stylesheet" href="../assets/demo.css?v=d01ea6d5">
   <link rel="stylesheet" href="home.css?v=5f972001">
   <link rel="stylesheet" href="demos/hero/demo.css?v=77b315f1">
@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="demos/pins/demo.css?v=0e28a9c1">
   <link rel="stylesheet" href="demos/gallery/demo.css?v=be8da324">
   <link rel="stylesheet" href="demos/clipboard/demo.css?v=5fa6dcbd">
+  <link rel="stylesheet" href="demos/icloud/demo.css?v=587f36fc">
   <link rel="stylesheet" href="demos/more/demo.css?v=0e2e850b">
   <script src="../assets/site.js?v=679dd86a" defer></script>
   <script src="../assets/demo.js?v=613f6c9e" defer></script>
@@ -45,6 +46,7 @@
   <script src="demos/pins/demo.js?v=ebbc76e2" defer></script>
   <script src="demos/gallery/demo.js?v=4412f318" defer></script>
   <script src="demos/clipboard/demo.js?v=a0fc169b" defer></script>
+  <script src="demos/icloud/demo.js?v=4ea9b2f3" defer></script>
   <script src="demos/more/demo.js?v=6b9b32a5" defer></script>
 </head>
 <body>
@@ -111,6 +113,7 @@
     <symbol id="i-head-filled" viewBox="0 0 24 16"><g fill="currentColor" stroke="none"><path d="M4.5 5h9a3 3 0 0 1 0 6h-9a3 3 0 0 1 0-6Z"/><path d="M22.5 8 11.5 14.5 14.8 8 11.5 1.5Z"/></g></symbol>
     <symbol id="i-highlight" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2" stroke-dasharray="2 2.6"/><rect x="7" y="8.5" width="10" height="7" rx="1.5" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-ibeam" viewBox="0 0 24 24"><path d="M9 3.5c1.6 0 2.6.5 3 1.3.4-.8 1.4-1.3 3-1.3M9 20.5c1.6 0 2.6-.5 3-1.3.4.8 1.4 1.3 3 1.3M12 4.8v14.4M9.8 12h4.4" stroke="#fff" stroke-width="3.4"/><path d="M9 3.5c1.6 0 2.6.5 3 1.3.4-.8 1.4-1.3 3-1.3M9 20.5c1.6 0 2.6-.5 3-1.3.4.8 1.4 1.3 3 1.3M12 4.8v14.4M9.8 12h4.4" stroke="#000" stroke-width="1.5"/></symbol>
+    <symbol id="i-icloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
     <symbol id="i-key" viewBox="0 0 24 24"><path d="M2.59 17.41A2 2 0 0 0 2 18.83V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.17a2 2 0 0 0 1.42-.59l.81-.81a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
     <symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
     <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></symbol>
@@ -200,6 +203,7 @@
               <li><a href="#pins"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pins"></use></svg>贴图</a></li>
               <li><a href="#gallery"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gallery"></use></svg>图库</a></li>
               <li><a href="#clipboard"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"></use></svg>剪贴板</a></li>
+              <li><a href="#icloud"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-icloud"></use></svg>iCloud</a></li>
               <li><a href="#more"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"></use></svg>更多</a></li>
               <li><a href="#privacy"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-privacy"></use></svg>隐私</a></li>
             </ul>
@@ -211,7 +215,7 @@
           <div class="menu-panel">
             <ul class="app-list">
               <li><a class="app-item" href="zh-hans.html" aria-current="true"><img src="icon-256.png?v=f84606c9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">在菜单栏截图、标注、贴图</span></span><svg class="icon app-item-check" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
-              <li><a class="app-item" href="../lingogather/zh-hans.html"><img src="../assets/apps/lingogather.png?v=483abfa9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">适用于 Mac、iPhone 和 iPad 的语言学习工具</span></span></a></li>
+              <li><a class="app-item" href="../lingogather/zh-hans.html"><img src="../assets/apps/lingogather.png?v=9c1b648c" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">适用于 Mac、iPhone 和 iPad 的语言学习工具</span></span></a></li>
               <li><a class="app-item" href="../renamery/zh-hans.html"><img src="../assets/apps/renamery.png?v=99a4d0e7" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">Renamery</span><span class="app-item-tagline">在 Mac 上批量重新命名文件</span></span></a></li>
             </ul>
             <a class="menu-footer" href="../zh-hans.html">所有 App<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
@@ -229,6 +233,7 @@
             </ul>
           </div>
         </details>
+        <a class="button button-primary button-small" href="https://apps.apple.com/app/id6830373146?mt=12">下载</a>
       </div>
     </div>
 
@@ -241,10 +246,10 @@
     <h1 id="hero-title">截图、<wbr>标注、<wbr>贴图，<wbr><em class="accent">都在菜单栏</em></h1>
     <p class="hero-lead">按下快捷键，画面先定格。框选区域或点选窗口，加上标注、识别图上的文字、贴在最上层，或者一路滚动拍成长截图。</p>
     <div class="hero-actions">
-      <span class="chip chip-dot">即将登陆 Mac App Store</span>
+      <a class="button button-primary" href="https://apps.apple.com/app/id6830373146?mt=12"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>从 Mac App Store 下载</a>
       <a class="button button-secondary" href="#capture">看看能做什么<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
     </div>
-    <p class="hero-meta"><span>macOS 26 或更高版本 · Apple 芯片和 Intel</span><span>不用账号，截图只留在你的 Mac 上。</span></p>
+    <p class="hero-meta"><span>macOS 26 或更高版本 · Apple 芯片和 Intel</span><span>不用账号，截图默认只留在你的 Mac 上。</span></p>
   </div>
   <div class="hero-visual">
     <div class="stage hero-stage" role="img" aria-label="SnipMark 的截图界面：框选了窗口的一块，上面画了序号、方框、箭头和马赛克，下方是工具栏和颜色、粗细的设置。">
@@ -1036,7 +1041,7 @@
   <div class="feature-head">
     <p class="eyebrow"><span class="eyebrow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gallery"></use></svg></span>图库</p>
     <h2 id="gallery-title">每张截图，<wbr><em class="accent">都找得回来</em></h2>
-    <p class="feature-lead">截图、长截图、GIF 和贴图都留在你的 Mac 上。按 App、日期或图里的文字搜索，常用的加入收藏、打上标签。</p>
+    <p class="feature-lead">截图、长截图、GIF 和贴图默认都留在你的 Mac 上。按 App、日期或图里的文字搜索，常用的加入收藏、打上标签。</p>
   </div>
   <div class="feature-body">
     <div class="demo-frame gallery-demo">
@@ -1347,6 +1352,45 @@
   </div>
 </section>
 
+<section class="feature tint-warm" id="icloud" data-demo="icloud" aria-labelledby="icloud-title">
+  <div class="feature-split">
+    <div class="feature-head">
+      <p class="eyebrow"><span class="eyebrow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-icloud"></use></svg></span>iCloud</p>
+      <h2 id="icloud-title">每台 Mac 上，<wbr><em class="accent">都是同一份</em></h2>
+      <p class="feature-lead">自己选要通过你的 iCloud 账户同步哪些：设置、图库、贴图库和剪贴板记录，各自开关。</p>
+    </div>
+    <div class="demo-frame icloud-demo">
+      <div class="icloud-visual">
+        <div class="icloud-route" aria-hidden="true">
+          <span class="icloud-mac"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"></use></svg><span>家里</span></span>
+          <span class="icloud-lane">
+            <span class="icloud-packet" data-kind="settings"><i style="--tint: #6e7687"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg></i></span>
+            <span class="icloud-packet is-back" data-kind="settings"><i style="--tint: #6e7687"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg></i></span>
+            <span class="icloud-packet" data-kind="gallery"><i style="--tint: #8a5cf5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gallery"></use></svg></i></span>
+            <span class="icloud-packet is-back" data-kind="gallery"><i style="--tint: #8a5cf5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gallery"></use></svg></i></span>
+            <span class="icloud-packet" data-kind="pins"><i style="--tint: #e5244a"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pins"></use></svg></i></span>
+            <span class="icloud-packet is-back" data-kind="pins"><i style="--tint: #e5244a"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pins"></use></svg></i></span>
+            <span class="icloud-packet" data-kind="clipboard"><i style="--tint: #2f7cf6"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"></use></svg></i></span>
+            <span class="icloud-packet is-back" data-kind="clipboard"><i style="--tint: #2f7cf6"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"></use></svg></i></span>
+            <span class="icloud-cloud"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-icloud"></use></svg></span>
+          </span>
+          <span class="icloud-mac"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"></use></svg><span>公司</span></span>
+        </div>
+        <div class="icloud-switches" role="group" aria-labelledby="icloud-what">
+          <p class="icloud-heading" id="icloud-what">同步内容</p>
+          <button type="button" class="icloud-switch" role="switch" aria-checked="true" data-kind="settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg><span class="icloud-name">设置</span><i class="icloud-toggle" aria-hidden="true"></i></button>
+          <button type="button" class="icloud-switch" role="switch" aria-checked="true" data-kind="gallery"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gallery"></use></svg><span class="icloud-name">图库</span><i class="icloud-toggle" aria-hidden="true"></i></button>
+          <button type="button" class="icloud-switch" role="switch" aria-checked="true" data-kind="pins"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pins"></use></svg><span class="icloud-name">贴图库</span><i class="icloud-toggle" aria-hidden="true"></i></button>
+          <button type="button" class="icloud-switch" role="switch" aria-checked="true" data-kind="clipboard"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard"></use></svg><span class="icloud-name">剪贴板</span><i class="icloud-toggle" aria-hidden="true"></i></button>
+        </div>
+        <p class="icloud-note">关掉某一项时，这台 Mac 和 iCloud 里的内容都不动；关着时改的和删的，打开后会同步过去。</p>
+        <span class="icloud-pointer" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cursor"></use></svg><i class="icloud-click"></i></span>
+      </div>
+          <button class="demo-toggle demo-live-only" type="button" data-demo-toggle data-label-pause="暂停演示" data-label-play="播放演示" aria-label="暂停演示"><svg class="icon demo-icon-pause" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg><svg class="icon demo-icon-play" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></button>
+    </div>
+  </div>
+</section>
+
 <section class="feature tint-plain" id="more" data-demo="more" aria-labelledby="more-title">
   <div class="feature-head centered">
     <p class="eyebrow"><span class="eyebrow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-more"></use></svg></span>更多</p>
@@ -1519,7 +1563,7 @@
 <section class="feature tint-cool" id="privacy" aria-labelledby="privacy-title">
   <div class="feature-head centered">
     <p class="eyebrow"><span class="eyebrow-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-privacy"></use></svg></span>隐私</p>
-    <h2 id="privacy-title">你的截图，<wbr><em class="accent">只留在你的 Mac 上</em></h2>
+    <h2 id="privacy-title">你的截图，<wbr><em class="accent">默认只留在你的 Mac 上</em></h2>
     <p class="feature-lead">不用账号、不用注册，也不收集任何数据。</p>
   </div>
   <ul class="privacy-points feature-body">
@@ -1552,7 +1596,7 @@
   <h2 id="closing-title">把 SnipMark <em class="accent">放进菜单栏</em></h2>
   <p class="closing-text">截图、标注、识别、贴图，做完接着忙你的事。</p>
   <div class="closing-actions">
-    <span class="chip chip-dot">即将登陆 Mac App Store</span>
+    <a class="button button-primary" href="https://apps.apple.com/app/id6830373146?mt=12"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>从 Mac App Store 下载</a>
   </div>
   <p class="closing-meta">macOS 26 或更高版本 · Apple 芯片和 Intel</p>
   <p class="closing-meta"><a class="text-link" href="support.html#zh-hans">有问题吗？到支持页面看看<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a></p>
@@ -1566,7 +1610,7 @@
       <h2 id="other-apps-zh-hans">来自 xinjing 的其他 App</h2>
       <div class="other-app-cards">
         <a class="other-app theme-light" href="../lingogather/zh-hans.html">
-          <img src="../assets/apps/lingogather.png?v=483abfa9" width="64" height="64" alt="" loading="lazy">
+          <img src="../assets/apps/lingogather.png?v=9c1b648c" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">适用于 Mac、iPhone 和 iPad 的语言学习工具</span></span>
           <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>
