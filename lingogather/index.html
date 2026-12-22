@@ -10,14 +10,14 @@
     // build.py puts this into the head of the English homepage (index.html), which is also the page for every
     // address without a language. Before the page is drawn, it sends visitors to the page they asked for
     // or prefer. The rules and the saved choice are the same on all of xinjing.app (SnipMark's redirect.js):
-    //   #zh-hant, #zh-hans or #es in the address,
+    //   #zh-hant, #zh-hans, #es or #ar in the address,
     //   else the language they last chose in a language menu on xinjing.app (kept in their own browser only),
     //   else the browser's language: zh-TW, zh-HK, zh-MO and zh-Hant are Traditional, any other zh is Simplified,
-    //   and es is Spanish.
+    //   es is Spanish and ar is Arabic.
     // #en stays in English and remembers it. Other anchors (#features) go along to the other page.
     (() => {
         const key = "xinjing.language";
-        const pages = new Map([["zh-hant", "zh-hant.html"], ["zh-hans", "zh-hans.html"], ["es", "es.html"]]);
+        const pages = new Map([["zh-hant", "zh-hant.html"], ["zh-hans", "zh-hans.html"], ["es", "es.html"], ["ar", "ar.html"]]);
         const hash = location.hash.slice(1).toLowerCase();
         let chosen = null;
         try { chosen = localStorage.getItem(key); } catch {}
@@ -41,6 +41,7 @@
                 if (tag === "en" || tag.startsWith("en-")) return null;
                 if (tag === "zh" || tag.startsWith("zh-")) return /^zh-(tw|hk|mo|hant)\b/.test(tag) ? "zh-hant" : "zh-hans";
                 if (tag === "es" || tag.startsWith("es-")) return "es";
+                if (tag === "ar" || tag.startsWith("ar-")) return "ar";
             }
             return null;
         }
@@ -50,6 +51,7 @@
   <meta name="description" content="Study the videos, audio and texts you love on your Mac. Use dual subtitles, record shadowing practice, collect Markdown notes and review with spaced repetition.">
   <link rel="canonical" href="https://xinjing.app/lingogather/">
   <link rel="alternate" hreflang="en" href="https://xinjing.app/lingogather/">
+  <link rel="alternate" hreflang="ar" href="https://xinjing.app/lingogather/ar.html">
   <link rel="alternate" hreflang="es" href="https://xinjing.app/lingogather/es.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://xinjing.app/lingogather/zh-hans.html">
   <link rel="alternate" hreflang="zh-Hant" href="https://xinjing.app/lingogather/zh-hant.html">
@@ -62,11 +64,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon-256.png?v=3b2b6661" sizes="256x256" type="image/png">
   <link rel="apple-touch-icon" href="icon-180.png?v=a0aab9bc">
-  <link rel="stylesheet" href="base.css?v=66501dd6">
-  <link rel="stylesheet" href="home.css?v=1c52c295">
+  <link rel="stylesheet" href="base.css?v=a417a7ce">
+  <link rel="stylesheet" href="home.css?v=bc5de90a">
   <script src="menus.js?v=1bff2d7c" defer></script>
-  <script src="carousel.js?v=69d2e765" defer></script>
-  <script src="image-viewer.js?v=f134c2e2" defer></script>
+  <script src="carousel.js?v=6f774819" defer></script>
+  <script src="image-viewer.js?v=70e17ac2" defer></script>
 </head>
 <body>
   <!--
@@ -213,7 +215,7 @@
               <li><a class="app-item" href="./#en" aria-current="true"><img src="icon-app.png?v=483abfa9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">Language learning for Mac, iPhone and iPad</span></span><svg class="ui-icon app-item-check" aria-hidden="true"><use href="#icon-check"></use></svg></a></li>
               <li><a class="app-item" href="../renamery/#en"><img src="../renamery/icon-180.png" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">Renamery</span><span class="app-item-tagline">Batch rename files on your Mac</span></span></a></li>
             </ul>
-            <a class="apps-menu-all" href="../#en">All apps<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+            <a class="apps-menu-all" href="../#en">All apps<svg class="ui-icon flips" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
           </div>
         </details>
       </nav>
@@ -221,6 +223,7 @@
         <summary><svg class="ui-icon" aria-hidden="true"><use href="#icon-globe"></use></svg><span class="visually-hidden">Language </span><span class="language-name" lang="en">English</span></summary>
         <nav aria-label="Language">
           <a href="./#en" lang="en" hreflang="en" data-language="en" aria-current="page">English</a>
+          <a href="ar.html" lang="ar" hreflang="ar" data-language="ar">العربية</a>
           <a href="es.html" lang="es" hreflang="es" data-language="es">Español</a>
           <a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a>
           <a href="zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a>
@@ -238,7 +241,7 @@
         <p class="intro">Collect the videos, podcasts and articles you love, and learn from them. Follow the subtitles to understand each line and shadow it, organize what you want to remember in notes, ask AI whenever something’s unclear, then practice with flashcards. One app for listening, speaking, reading, writing and practice.</p>
         <div class="actions">
           <a class="button" href="#features">Explore the features<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg></a>
-          <a class="button button-secondary" href="support.html#en">Getting started<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          <a class="button button-secondary" href="support.html#en">Getting started<svg class="ui-icon flips" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
         </div>
         <p class="requirements">macOS 15.6, iOS 26, iPadOS 26 or later<span aria-hidden="true"> · </span>No account needed</p>
       </div>
@@ -311,7 +314,7 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-player-sense-groups" data-item="2" aria-labelledby="feature-player-sense-groups-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/player/sense-groups.avif?v=cd42a7fb"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/sense-groups-phone.avif?v=37c0eabc" width="1200" height="1200"><img src="screenshots/en/player/sense-groups.avif?v=cd42a7fb" width="2880" height="1800" alt="The player highlighting the current sense group, with the subtitle models in Preferences" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/player/sense-groups.avif?v=19400bf1"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/sense-groups-phone.avif?v=d783e944" width="1200" height="1200"><img src="screenshots/en/player/sense-groups.avif?v=19400bf1" width="2880" height="1800" alt="The player highlighting the current sense group, with the subtitle models in Preferences" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-player-sense-groups-title">Sense groups</h4>
                 <p class="detail-description">Split long subtitles into sense groups and follow the highlight as you listen. Use an AI model, or rules that run on your Mac.</p><p class="detail-note">The models shown are from 2026. We update them from time to time, so the app may offer different ones; the picture is for reference only.</p>
@@ -347,9 +350,9 @@
             </article>
           </div>
           <div class="carousel-controls" hidden>
-            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
             <div class="carousel-dots"><button type="button" class="carousel-dot" aria-label="Looping and pacing"></button><button type="button" class="carousel-dot" aria-label="Four playback views"></button><button type="button" class="carousel-dot" aria-label="Sense groups"></button><button type="button" class="carousel-dot" aria-label="Word lookup"></button><button type="button" class="carousel-dot" aria-label="Generate and translate"></button><button type="button" class="carousel-dot" aria-label="Subtitle display and notes"></button><button type="button" class="carousel-dot" aria-label="Media and tracks"></button></div>
-            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
             <button type="button" class="carousel-toggle" aria-label="Pause" data-pause="Pause" data-play="Play"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg></button>
           </div>
         </div>
@@ -382,7 +385,7 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-notes-organization" data-item="2" aria-labelledby="feature-notes-organization-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/notes/organization.avif?v=33d213b4"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/organization-phone.avif?v=3db0ab24" width="1200" height="1200"><img src="screenshots/en/notes/organization.avif?v=33d213b4" width="2880" height="1800" alt="Backlinks and synced paragraphs" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/notes/organization.avif?v=23fd8943"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/notes/organization-phone.avif?v=3db0ab24" width="1200" height="1200"><img src="screenshots/en/notes/organization.avif?v=23fd8943" width="2880" height="1800" alt="Backlinks and synced paragraphs" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-notes-organization-title">Backlinks and synced paragraphs</h4>
                 <p class="detail-description">Link to a note or a paragraph, see what links to it and what it links to, and reuse content with synced paragraphs.</p>
@@ -397,9 +400,9 @@
             </article>
           </div>
           <div class="carousel-controls" hidden>
-            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
             <div class="carousel-dots"><button type="button" class="carousel-dot" aria-label="Local files"></button><button type="button" class="carousel-dot" aria-label="Rich blocks and media"></button><button type="button" class="carousel-dot" aria-label="Backlinks and synced paragraphs"></button><button type="button" class="carousel-dot" aria-label="Media notes and key sentences"></button></div>
-            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
             <button type="button" class="carousel-toggle" aria-label="Pause" data-pause="Pause" data-play="Play"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg></button>
           </div>
         </div>
@@ -447,9 +450,9 @@
             </article>
           </div>
           <div class="carousel-controls" hidden>
-            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
             <div class="carousel-dots"><button type="button" class="carousel-dot" aria-label="Line by line or all at once"></button><button type="button" class="carousel-dot" aria-label="Practice grid"></button><button type="button" class="carousel-dot" aria-label="Highlights across views"></button><button type="button" class="carousel-dot" aria-label="Scores, grades and AI feedback"></button></div>
-            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
             <button type="button" class="carousel-toggle" aria-label="Pause" data-pause="Pause" data-play="Play"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg></button>
           </div>
         </div>
@@ -489,14 +492,14 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-flashcards-progress" data-item="3" aria-labelledby="feature-flashcards-progress-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/flashcards/progress.avif?v=31c51391"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/progress-phone.avif?v=e6384e7c" width="1200" height="1200"><img src="screenshots/en/flashcards/progress.avif?v=31c51391" width="2880" height="1800" alt="Goals and progress" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/flashcards/progress.avif?v=f4583990"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/progress-phone.avif?v=95c2d066" width="1200" height="1200"><img src="screenshots/en/flashcards/progress.avif?v=f4583990" width="2880" height="1800" alt="Goals and progress" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-flashcards-progress-title">Goals and progress</h4>
                 <p class="detail-description">Set a daily goal, then check your review history, the last seven days and upcoming reviews, or take an AI Quiz to see how well you know your cards. A desktop widget shows how many days in a row you’ve met your goal.</p>
               </div>
             </article>
             <article class="feature-slide" id="feature-flashcards-card-data" data-item="4" aria-labelledby="feature-flashcards-card-data-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/flashcards/card-data.avif?v=293333eb"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/card-data-phone.avif?v=5b26763f" width="1200" height="1200"><img src="screenshots/en/flashcards/card-data.avif?v=293333eb" width="2880" height="1800" alt="Flashcard data" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/flashcards/card-data.avif?v=3f6c4902"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/flashcards/card-data-phone.avif?v=5b26763f" width="1200" height="1200"><img src="screenshots/en/flashcards/card-data.avif?v=3f6c4902" width="2880" height="1800" alt="Flashcard data" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-flashcards-card-data-title">Flashcard data</h4>
                 <p class="detail-description">See the memory stage, difficulty, stability and practice history of every card in one table. Filter the list, then practice the cards it shows.</p>
@@ -511,9 +514,9 @@
             </article>
           </div>
           <div class="carousel-controls" hidden>
-            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
             <div class="carousel-dots"><button type="button" class="carousel-dot" aria-label="Card types"></button><button type="button" class="carousel-dot" aria-label="Spaced repetition"></button><button type="button" class="carousel-dot" aria-label="Test yourself in a note"></button><button type="button" class="carousel-dot" aria-label="Goals and progress"></button><button type="button" class="carousel-dot" aria-label="Flashcard data"></button><button type="button" class="carousel-dot" aria-label="Import and export"></button></div>
-            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
             <button type="button" class="carousel-toggle" aria-label="Pause" data-pause="Pause" data-play="Play"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg></button>
           </div>
         </div>
@@ -532,28 +535,28 @@
         <div class="carousel" role="group" aria-labelledby="title-assist">
           <div class="carousel-track">
             <article class="feature-slide" id="feature-assist-translate" data-item="0" aria-labelledby="feature-assist-translate-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/translate.avif?v=1200deb5"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/translate-phone.avif?v=0e8a857e" width="1200" height="1200"><img src="screenshots/en/assist/translate.avif?v=1200deb5" width="2880" height="1800" alt="Translate anywhere" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/translate.avif?v=bef39955"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/translate-phone.avif?v=0e8a857e" width="1200" height="1200"><img src="screenshots/en/assist/translate.avif?v=bef39955" width="2880" height="1800" alt="Translate anywhere" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-assist-translate-title">Translate anywhere</h4>
                 <p class="detail-description">Select text to translate it and compare results from different services. In other apps, press ⌘C twice, or use shortcuts for the clipboard or a screenshot. You can also check your grammar or translate as you speak.</p><span class="places"><b>Available in:</b><span>Notes</span><span>Web pages</span><span>PDFs</span><span>AI chat</span><span>Other apps</span></span>
               </div>
             </article>
             <article class="feature-slide" id="feature-assist-bilingual" data-item="1" aria-labelledby="feature-assist-bilingual-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/bilingual.avif?v=f8bdab60"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/bilingual-phone.avif?v=7c182a00" width="1200" height="1200"><img src="screenshots/en/assist/bilingual.avif?v=f8bdab60" width="2880" height="1800" alt="Bilingual pages" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/bilingual.avif?v=4f27e2cd"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/bilingual-phone.avif?v=7c182a00" width="1200" height="1200"><img src="screenshots/en/assist/bilingual.avif?v=4f27e2cd" width="2880" height="1800" alt="Bilingual pages" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-assist-bilingual-title">Bilingual pages</h4>
                 <p class="detail-description">On web pages, each translation appears below its original paragraph. For PDFs, the original is on the left and the translation is on the right, in the same layout. Scanned pages need text recognition first.</p><span class="places"><b>Available in:</b><span>Web pages</span><span>PDFs</span></span>
               </div>
             </article>
             <article class="feature-slide" id="feature-assist-read-aloud" data-item="2" aria-labelledby="feature-assist-read-aloud-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/read-aloud.avif?v=7674268c"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/read-aloud-phone.avif?v=3178a352" width="1200" height="1200"><img src="screenshots/en/assist/read-aloud.avif?v=7674268c" width="2880" height="1800" alt="Text selected in a note, a PDF and an AI chat, each with a read-aloud button" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/read-aloud.avif?v=4b6f0aba"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/read-aloud-phone.avif?v=6f01d7f2" width="1200" height="1200"><img src="screenshots/en/assist/read-aloud.avif?v=4b6f0aba" width="2880" height="1800" alt="Text selected in a note, a PDF and an AI chat, each with a read-aloud button" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-assist-read-aloud-title">Read aloud</h4>
                 <p class="detail-description">Select text in a note, PDF or AI chat, then click the read-aloud button. In the browser’s reading mode, click a sentence to start there. You can also hear your flashcards, and choose a voice for each language.</p><span class="places"><b>Available in:</b><span>Notes</span><span>Web pages</span><span>PDFs</span><span>AI chat</span><span>Flashcard practice</span></span>
               </div>
             </article>
             <article class="feature-slide" data-item="2" aria-labelledby="feature-assist-read-aloud-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/read-aloud-2.avif?v=ababd8de"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/read-aloud-2-phone.avif?v=af443c2b" width="1200" height="1200"><img src="screenshots/en/assist/read-aloud-2.avif?v=ababd8de" width="2880" height="1800" alt="Reading mode highlighting the sentence being read, with the read-aloud settings" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/read-aloud-2.avif?v=848f8e45"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/read-aloud-2-phone.avif?v=57eab917" width="1200" height="1200"><img src="screenshots/en/assist/read-aloud-2.avif?v=848f8e45" width="2880" height="1800" alt="Reading mode highlighting the sentence being read, with the read-aloud settings" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption" aria-hidden="true">
                 <h4>Read aloud</h4>
                 <p class="detail-description">Select text in a note, PDF or AI chat, then click the read-aloud button. In the browser’s reading mode, click a sentence to start there. You can also hear your flashcards, and choose a voice for each language.</p><span class="places"><b>Available in:</b><span>Notes</span><span>Web pages</span><span>PDFs</span><span>AI chat</span><span>Flashcard practice</span></span>
@@ -582,9 +585,9 @@
             </article>
           </div>
           <div class="carousel-controls" hidden>
-            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
             <div class="carousel-dots"><button type="button" class="carousel-dot" aria-label="Translate anywhere"></button><button type="button" class="carousel-dot" aria-label="Bilingual pages"></button><button type="button" class="carousel-dot" aria-label="Read aloud"></button><button type="button" class="carousel-dot" aria-label="AI chat"></button><button type="button" class="carousel-dot" aria-label="AI tutor"></button><button type="button" class="carousel-dot" aria-label="Speaking and grammar"></button></div>
-            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
             <button type="button" class="carousel-toggle" aria-label="Pause" data-pause="Pause" data-play="Play"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg></button>
           </div>
         </div>
@@ -659,9 +662,9 @@
             </article>
           </div>
           <div class="carousel-controls" hidden>
-            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
             <div class="carousel-dots"><button type="button" class="carousel-dot" aria-label="Find your place"></button><button type="button" class="carousel-dot" aria-label="Annotations and key highlights"></button><button type="button" class="carousel-dot" aria-label="Text recognition"></button><button type="button" class="carousel-dot" aria-label="Image occlusion and cover practice"></button></div>
-            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
             <button type="button" class="carousel-toggle" aria-label="Pause" data-pause="Pause" data-play="Play"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg></button>
           </div>
         </div>
@@ -679,14 +682,14 @@
         <div class="carousel" role="group" aria-labelledby="title-browser">
           <div class="carousel-track">
             <article class="feature-slide" id="feature-browser-tabs-bookmarks" data-item="0" aria-labelledby="feature-browser-tabs-bookmarks-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/browser/tabs-bookmarks.avif?v=f29841e3"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/browser/tabs-bookmarks-phone.avif?v=f55455a9" width="1200" height="1200"><img src="screenshots/en/browser/tabs-bookmarks.avif?v=f29841e3" width="2640" height="1650" alt="Tabs and bookmarks" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/browser/tabs-bookmarks.avif?v=bb668d7c"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/browser/tabs-bookmarks-phone.avif?v=1d3eedf9" width="1200" height="1200"><img src="screenshots/en/browser/tabs-bookmarks.avif?v=bb668d7c" width="2640" height="1650" alt="Tabs and bookmarks" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-browser-tabs-bookmarks-title">Tabs and bookmarks</h4>
                 <p class="detail-description">Open sites in workspace tabs and group related tabs. Save bookmarks in folders and open a folder as a tab group.</p>
               </div>
             </article>
             <article class="feature-slide" id="feature-browser-reading-mode" data-item="1" aria-labelledby="feature-browser-reading-mode-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/browser/reading-mode.avif?v=0c618bd2"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/browser/reading-mode-phone.avif?v=31e60223" width="1200" height="1200"><img src="screenshots/en/browser/reading-mode.avif?v=0c618bd2" width="2640" height="1650" alt="Reading mode" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/browser/reading-mode.avif?v=634d6105"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/browser/reading-mode-phone.avif?v=70069161" width="1200" height="1200"><img src="screenshots/en/browser/reading-mode.avif?v=634d6105" width="2640" height="1650" alt="Reading mode" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-browser-reading-mode-title">Reading mode</h4>
                 <p class="detail-description">Show only the article. Change its font, text size and background color, or have it read aloud sentence by sentence.</p>
@@ -708,9 +711,9 @@
             </article>
           </div>
           <div class="carousel-controls" hidden>
-            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
             <div class="carousel-dots"><button type="button" class="carousel-dot" aria-label="Tabs and bookmarks"></button><button type="button" class="carousel-dot" aria-label="Reading mode"></button><button type="button" class="carousel-dot" aria-label="Image hover zoom"></button><button type="button" class="carousel-dot" aria-label="Ad blocking"></button></div>
-            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
             <button type="button" class="carousel-toggle" aria-label="Pause" data-pause="Pause" data-play="Play"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg></button>
           </div>
         </div>
@@ -728,35 +731,35 @@
         <div class="carousel" role="group" aria-labelledby="title-library">
           <div class="carousel-track">
             <article class="feature-slide" id="feature-library-list-table" data-item="0" aria-labelledby="feature-library-list-table-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/library/list-table.avif?v=d09a70e6"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/library/list-table-phone.avif?v=d9d43da0" width="1200" height="1200"><img src="screenshots/en/library/list-table.avif?v=d09a70e6" width="2640" height="1650" alt="The list layout for managing notes" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/library/list-table.avif?v=352ce063"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/library/list-table-phone.avif?v=c7a6e4c6" width="1200" height="1200"><img src="screenshots/en/library/list-table.avif?v=352ce063" width="2640" height="1650" alt="The list layout for managing notes" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-library-list-table-title">List and table</h4>
                 <p class="detail-description">Browse folders in a list, or compare status, revisit dates and flashcard counts in a table.</p>
               </div>
             </article>
             <article class="feature-slide" data-item="0" aria-labelledby="feature-library-list-table-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/library/list-table-2.avif?v=c037c774"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/library/list-table-2-phone.avif?v=587598a7" width="1200" height="1200"><img src="screenshots/en/library/list-table-2.avif?v=c037c774" width="2640" height="1650" alt="The table layout for managing notes" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/library/list-table-2.avif?v=6ebadb32"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/library/list-table-2-phone.avif?v=587598a7" width="1200" height="1200"><img src="screenshots/en/library/list-table-2.avif?v=6ebadb32" width="2640" height="1650" alt="The table layout for managing notes" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption" aria-hidden="true">
                 <h4>List and table</h4>
                 <p class="detail-description">Browse folders in a list, or compare status, revisit dates and flashcard counts in a table.</p>
               </div>
             </article>
             <article class="feature-slide" id="feature-library-board" data-item="1" aria-labelledby="feature-library-board-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/library/board.avif?v=c0bf42ae"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/library/board-phone.avif?v=d1f5efa8" width="1200" height="1200"><img src="screenshots/en/library/board.avif?v=c0bf42ae" width="2640" height="1650" alt="Board" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/library/board.avif?v=1fbcf9f2"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/library/board-phone.avif?v=95b41df0" width="1200" height="1200"><img src="screenshots/en/library/board.avif?v=1fbcf9f2" width="2640" height="1650" alt="Board" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-library-board-title">Board</h4>
                 <p class="detail-description">Notes are grouped by status. Drag one to another column to change its status.</p>
               </div>
             </article>
             <article class="feature-slide" id="feature-library-calendar" data-item="2" aria-labelledby="feature-library-calendar-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/library/calendar.avif?v=1be5be46"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/library/calendar-phone.avif?v=e4ab4689" width="1200" height="1200"><img src="screenshots/en/library/calendar.avif?v=1be5be46" width="2640" height="1650" alt="Calendar" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/library/calendar.avif?v=4784bac9"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/library/calendar-phone.avif?v=e4ab4689" width="1200" height="1200"><img src="screenshots/en/library/calendar.avif?v=4784bac9" width="2640" height="1650" alt="Calendar" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-library-calendar-title">Calendar</h4>
                 <p class="detail-description">See notes on their revisit dates and drag them to another day to reschedule. Add a time to get a reminder.</p>
               </div>
             </article>
             <article class="feature-slide" id="feature-library-properties" data-item="3" aria-labelledby="feature-library-properties-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/library/properties.avif?v=d7966885"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/library/properties-phone.avif?v=4f2424a9" width="1200" height="1200"><img src="screenshots/en/library/properties.avif?v=d7966885" width="2640" height="1650" alt="Note properties" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/library/properties.avif?v=877118d9"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/library/properties-phone.avif?v=b5d3b974" width="1200" height="1200"><img src="screenshots/en/library/properties.avif?v=877118d9" width="2640" height="1650" alt="Note properties" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-library-properties-title">Note properties</h4>
                 <p class="detail-description">Besides status and revisit date, add your own options and checkboxes.</p>
@@ -764,9 +767,9 @@
             </article>
           </div>
           <div class="carousel-controls" hidden>
-            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
             <div class="carousel-dots"><button type="button" class="carousel-dot" aria-label="List and table"></button><button type="button" class="carousel-dot" aria-label="Board"></button><button type="button" class="carousel-dot" aria-label="Calendar"></button><button type="button" class="carousel-dot" aria-label="Note properties"></button></div>
-            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
             <button type="button" class="carousel-toggle" aria-label="Pause" data-pause="Pause" data-play="Play"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg></button>
           </div>
         </div>
@@ -791,21 +794,21 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-tags-paragraphs" data-item="1" aria-labelledby="feature-tags-paragraphs-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/tags/paragraphs.avif?v=8f80071f"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/tags/paragraphs-phone.avif?v=d5dfe8d1" width="1200" height="1200"><img src="screenshots/en/tags/paragraphs.avif?v=8f80071f" width="2640" height="1650" alt="Tag paragraphs and cards" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/tags/paragraphs.avif?v=8cccd52b"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/tags/paragraphs-phone.avif?v=d5dfe8d1" width="1200" height="1200"><img src="screenshots/en/tags/paragraphs.avif?v=8cccd52b" width="2640" height="1650" alt="Tag paragraphs and cards" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-tags-paragraphs-title">Tag paragraphs and cards</h4>
                 <p class="detail-description">Add one or more tags to a paragraph or flashcard.</p>
               </div>
             </article>
             <article class="feature-slide" id="feature-tags-collection" data-item="2" aria-labelledby="feature-tags-collection-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/tags/collection.avif?v=5dbd77d4"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/tags/collection-phone.avif?v=3647ae09" width="1200" height="1200"><img src="screenshots/en/tags/collection.avif?v=5dbd77d4" width="2640" height="1650" alt="See it all together" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/tags/collection.avif?v=1c09a867"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/tags/collection-phone.avif?v=3647ae09" width="1200" height="1200"><img src="screenshots/en/tags/collection.avif?v=1c09a867" width="2640" height="1650" alt="See it all together" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-tags-collection-title">See it all together</h4>
                 <p class="detail-description">Open a tag to see every paragraph that uses it, and edit the original note alongside.</p>
               </div>
             </article>
             <article class="feature-slide" id="feature-tags-practice" data-item="3" aria-labelledby="feature-tags-practice-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/tags/practice.avif?v=163e0ef0"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/tags/practice-phone.avif?v=45067c54" width="1200" height="1200"><img src="screenshots/en/tags/practice.avif?v=163e0ef0" width="2640" height="1650" alt="Practice by tag" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/tags/practice.avif?v=1323f129"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/tags/practice-phone.avif?v=45067c54" width="1200" height="1200"><img src="screenshots/en/tags/practice.avif?v=1323f129" width="2640" height="1650" alt="Practice by tag" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-tags-practice-title">Practice by tag</h4>
                 <p class="detail-description">Practice a tag’s due flashcards to focus on one topic.</p>
@@ -813,9 +816,9 @@
             </article>
           </div>
           <div class="carousel-controls" hidden>
-            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="-1" aria-label="Previous"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-left"></use></svg></button>
             <div class="carousel-dots"><button type="button" class="carousel-dot" aria-label="Nested tags"></button><button type="button" class="carousel-dot" aria-label="Tag paragraphs and cards"></button><button type="button" class="carousel-dot" aria-label="See it all together"></button><button type="button" class="carousel-dot" aria-label="Practice by tag"></button></div>
-            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
+            <button type="button" class="carousel-arrow" data-step="1" aria-label="Next"><svg class="ui-icon flips" aria-hidden="true"><use href="#icon-chevron-right"></use></svg></button>
             <button type="button" class="carousel-toggle" aria-label="Pause" data-pause="Pause" data-play="Play"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pause"></use></svg><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg></button>
           </div>
         </div>
@@ -828,7 +831,7 @@
           <p class="eyebrow">Privacy &amp; offline</p>
           <h2 id="privacy-title">Your learning stays on your Mac.</h2>
           <p class="section-intro">No servers, no accounts. What you create stays on your Mac and in your own iCloud.</p>
-          <a class="text-link" href="privacy.html#en">Read the privacy policy<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          <a class="text-link" href="privacy.html#en">Read the privacy policy<svg class="ui-icon flips" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
         </div>
         <ul class="privacy-list">
           <li>
@@ -860,7 +863,7 @@
       <h2 id="closing-title">Ready to try a lesson?</h2>
       <p class="section-intro">Start with a video or audio file you already know. The support guide walks you through opening it, adding subtitles, and saving your first phrase.</p>
       <div class="actions">
-          <a class="button" href="support.html#en">Open the getting-started guide<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          <a class="button" href="support.html#en">Open the getting-started guide<svg class="ui-icon flips" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
       </div>
       <p class="requirements">macOS 15.6, iOS 26, iPadOS 26 or later</p>
     </section>
@@ -872,12 +875,12 @@
       <a class="other-app" href="../snipmark/#en" data-app="snipmark">
         <img src="../snipmark/icon-180.png" width="64" height="64" alt="" loading="lazy">
         <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">Capture, annotate and pin, from the menu bar</span></span>
-        <span class="other-app-more">Learn more<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+        <span class="other-app-more">Learn more<svg class="ui-icon flips" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
       </a>
       <a class="other-app" href="../renamery/#en" data-app="renamery">
         <img src="../renamery/icon-180.png" width="64" height="64" alt="" loading="lazy">
         <span class="other-app-text"><span class="other-app-name">Renamery</span><span class="other-app-tagline">Batch rename files on your Mac</span></span>
-        <span class="other-app-more">Learn more<svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
+        <span class="other-app-more">Learn more<svg class="ui-icon flips" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></span>
       </a>
     </div>
   </aside>

@@ -13,7 +13,9 @@
         const [previous, next] = root.querySelectorAll(".carousel-arrow");
         const toggle = root.querySelector(".carousel-toggle");
         const firstSlide = dots.map((_, item) => slides.findIndex((slide) => Number(slide.dataset.item) === item));
-        const carousel = { root, visible: false, update };
+        // In right-to-left languages the row starts at the right, and its scroll position is negative.
+        const direction = getComputedStyle(track).direction === "rtl" ? -1 : 1;
+        const carousel = { root, visible: false, update, position, moveTo };
         let current = -1;
         let target = -1;
         let manual = false;
@@ -32,10 +34,18 @@
             update();
         }
 
+        function position() {
+            return Math.round(track.scrollLeft * direction / track.clientWidth);
+        }
+
+        function moveTo(index, behavior) {
+            track.scrollTo({ left: index * track.clientWidth * direction, behavior });
+        }
+
         function go(index, behavior = reducedMotion.matches ? "instant" : "smooth") {
             if (index === current || index < 0 || index >= slides.length) return;
             target = index;
-            track.scrollTo({ left: index * track.clientWidth, behavior });
+            moveTo(index, behavior);
         }
 
         function stop() {
@@ -70,7 +80,7 @@
         // Decide once the row has come to rest: where it stopped tells whether the visitor moved it. Deciding on
         // each scroll event let a page scroll that drifted sideways during a slide change count as a swipe.
         function settle() {
-            const index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+            const index = Math.max(0, Math.min(slides.length - 1, position()));
             if (index !== (target >= 0 ? target : current)) manual = true;
             target = -1;
             mark(index);
@@ -102,7 +112,7 @@
         // A link to an item (from the header's menu or another page) has already scrolled the row to it.
         root.querySelector(".carousel-controls").hidden = false;
         root.classList.add("is-ready");
-        mark(Math.round(track.scrollLeft / track.clientWidth));
+        mark(position());
         return carousel;
     }
 
@@ -127,11 +137,9 @@
         const slide = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
         const root = slide?.closest(".carousel");
         if (!root) return;
-        const track = root.querySelector(".carousel-track");
-        const index = Array.prototype.indexOf.call(track.children, slide);
-        if (Math.round(track.scrollLeft / track.clientWidth) !== index) {
-            track.scrollTo({ left: index * track.clientWidth, behavior: "instant" });
-        }
+        const carousel = carousels.find((item) => item.root === root);
+        const index = Array.prototype.indexOf.call(slide.parentElement.children, slide);
+        if (carousel.position() !== index) carousel.moveTo(index, "instant");
         const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
         const box = root.getBoundingClientRect();
         const space = Math.max(0, (innerHeight - header - box.height) / 2);

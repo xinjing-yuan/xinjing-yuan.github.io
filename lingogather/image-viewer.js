@@ -13,7 +13,9 @@
         stage.classList.toggle("is-zoomed", zoom);
         scaleButton.textContent = zoom ? scaleButton.dataset.fit : scaleButton.dataset.zoom;
         scaleButton.setAttribute("aria-pressed", String(zoom));
-        stage.scrollLeft = zoom ? (stage.scrollWidth - stage.clientWidth) / 2 : 0;
+        // In right-to-left languages the scroll position is negative.
+        const direction = getComputedStyle(stage).direction === "rtl" ? -1 : 1;
+        stage.scrollLeft = zoom ? direction * (stage.scrollWidth - stage.clientWidth) / 2 : 0;
         stage.scrollTop = zoom ? (stage.scrollHeight - stage.clientHeight) / 2 : 0;
     }
 

@@ -10,7 +10,7 @@
     --line: rgb(255 255 255 / .1);
     --line-strong: rgb(255 255 255 / .17);
     /* The app icon's grains, ripening from the base of the ear to its tip: one color for each learning step. */
-    --spectrum: linear-gradient(90deg, #6cc24a 0%, #a9d13f 25%, #edd23c 50%, #f6b53a 75%, #f08f2e 100%);
+    --spectrum: linear-gradient(var(--forward), #6cc24a 0%, #a9d13f 25%, #edd23c 50%, #f6b53a 75%, #f08f2e 100%);
     --header-height: 4.5rem; /* the bar and the gap above it */
     --header-offset: var(--header-height);
     --gutter: clamp(1.5rem, 3vw, 4rem);
@@ -18,7 +18,14 @@
     --bar-width: 73.75rem; /* header, other apps and footer, as on the rest of xinjing.app */
     --card-radius: 1.5rem;
     --tint: var(--accent);
+    /* Where a line starts and ends, for gradients and clip paths, which have no logical directions. */
+    --start: 0%;
+    --end: 100%;
+    --forward: 90deg;
 }
+/* Right-to-left languages. The rest of the styles use logical properties, so they mirror by themselves. */
+[dir="rtl"] { --start: 100%; --end: 0%; --forward: 270deg; }
+[dir="rtl"] .flips { transform: scaleX(-1); }  /* arrows that point along the line */
 
 /* Each feature takes a color from the app icon: the five learning steps its grains, in order,
    and the other features the indigo light at its top. Its pictures use the same one (promo/pictures.css). */
@@ -58,6 +65,9 @@ a { color: var(--accent); text-underline-offset: .2em; }
 p, h1, h2, h3, h4 { margin: 0; }
 /* Chinese headings break at punctuation and spaces instead of mid-phrase. */
 :is(h1, h2, h3):lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+/* Arabic letters join, so they can't be moved closer together or apart, and they need taller lines. */
+:lang(ar) { letter-spacing: 0 !important; }
+:is(h1, h2, h3, h4):lang(ar) { line-height: 1.4 !important; }
 
 .wrap {
     width: min(110rem, calc(100% - 2 * var(--gutter)));
@@ -68,7 +78,7 @@ p, h1, h2, h3, h4 { margin: 0; }
     position: absolute;
     z-index: 30;
     top: .75rem;
-    left: .75rem;
+    inset-inline-start: .75rem;
     padding: .5rem 1rem;
     border-radius: .6rem;
     background: var(--raised);
@@ -177,7 +187,7 @@ p, h1, h2, h3, h4 { margin: 0; }
 }
 .feature-menu-list {
     top: calc(100% + .5rem);
-    right: 0;
+    inset-inline-end: 0;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.4rem 1.5rem;
@@ -215,7 +225,7 @@ p, h1, h2, h3, h4 { margin: 0; }
 .apps-glyph { display: none; font-size: 1.05rem; }
 .apps-menu-panel {
     top: calc(100% + 1.25rem); /* .5rem below the bar */
-    left: 0;
+    inset-inline-start: 0;
     width: 23rem; /* the longest tagline (SnipMark's English one) on one line */
     max-width: calc(100vw - 2rem);
     padding: .35rem;
@@ -253,7 +263,7 @@ p, h1, h2, h3, h4 { margin: 0; }
 .languages summary .ui-icon { font-size: 1.05rem; }
 .languages nav {
     top: calc(100% + 1.25rem); /* .5rem below the bar */
-    right: 0;
+    inset-inline-end: 0;
     display: grid;
     width: max-content;
     min-width: 10rem;
@@ -336,7 +346,7 @@ p, h1, h2, h3, h4 { margin: 0; }
     border: 1px solid var(--line);
     border-radius: var(--card-radius);
     background:
-        radial-gradient(90% 150% at 0% 0%, color-mix(in oklab, var(--tint) 16%, transparent), transparent 65%),
+        radial-gradient(90% 150% at var(--start) 0%, color-mix(in oklab, var(--tint) 16%, transparent), transparent 65%),
         var(--raised);
     color: var(--ink);
     text-decoration: none;
@@ -398,7 +408,7 @@ p, h1, h2, h3, h4 { margin: 0; }
     .apps-glyph { display: block; }
     /* Like the features menu, it opens under the whole header. */
     .apps-menu { position: static; }
-    .apps-menu-panel { top: calc(100% + .5rem); left: 0; right: 0; width: auto; max-width: none; }
+    .apps-menu-panel { top: calc(100% + .5rem); inset-inline: 0; width: auto; max-width: none; }
     .feature-menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .other-app { grid-template-columns: auto minmax(0, 1fr); gap: .35rem 1rem; padding: 1rem 1.15rem; }
     .other-app img { grid-row: span 2; width: 3.5rem; height: 3.5rem; }

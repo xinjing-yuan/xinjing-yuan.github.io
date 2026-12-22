@@ -6,6 +6,7 @@
 :root[data-language="zh-hans"] .localized:not(:lang(zh-Hans)),
 :root[data-language="zh-hant"] .localized:not(:lang(zh-Hant)),
 :root[data-language="es"] .localized:not(:lang(es)),
+:root[data-language="ar"] .localized:not(:lang(ar)),
 :root:not([data-language]) :is(header, footer) .localized:not(:lang(en)),
 :root:not([data-language]) .other-apps.localized:not(:lang(en)) { display: none; }
 
@@ -104,8 +105,8 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
     margin-top: clamp(2.5rem, 5vw, 3.75rem);
     padding: clamp(1.5rem, 3vw, 2.25rem);
     background:
-        radial-gradient(60% 120% at 0% 0%, rgb(124 130 232 / .2), transparent 65%),
-        radial-gradient(60% 120% at 100% 100%, rgb(255 194 90 / .1), transparent 65%),
+        radial-gradient(60% 120% at var(--start) 0%, rgb(124 130 232 / .2), transparent 65%),
+        radial-gradient(60% 120% at var(--end) 100%, rgb(255 194 90 / .1), transparent 65%),
         var(--raised);
 }
 .contact .badge { width: 3.5rem; height: 3.5rem; border-radius: 1rem; font-size: 1.6rem; }
@@ -149,7 +150,7 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
     transition: background-size .2s;
 }
 .questions details[open] summary::after { background-size: 100% 2px, 2px 0; }
-.questions details p { max-width: 46rem; padding: 0 2.5rem 1.5rem 0; color: var(--muted); text-wrap: pretty; }
+.questions details p { max-width: 46rem; padding-block: 0 1.5rem; padding-inline: 0 2.5rem; color: var(--muted); text-wrap: pretty; }
 
 .requirements dt { color: var(--muted); font-size: .94rem; }
 .requirements dd { margin: .4rem 0 0; font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 650; line-height: 1.3; letter-spacing: -.015em; }
@@ -176,8 +177,8 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
     margin-top: clamp(2.5rem, 5vw, 3.75rem);
     padding: clamp(1.75rem, 4.5vw, 3.5rem);
     background:
-        radial-gradient(70% 90% at 0% 0%, rgb(124 130 232 / .18), transparent 60%),
-        radial-gradient(70% 90% at 100% 100%, rgb(255 194 90 / .1), transparent 60%),
+        radial-gradient(70% 90% at var(--start) 0%, rgb(124 130 232 / .18), transparent 60%),
+        radial-gradient(70% 90% at var(--end) 100%, rgb(255 194 90 / .1), transparent 60%),
         var(--raised);
     color: var(--muted);
     font-size: clamp(1.04rem, 1.4vw, 1.18rem);
@@ -194,7 +195,8 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
     letter-spacing: -.03em;
     text-wrap: balance;
 }
-.summary strong::first-letter { text-transform: uppercase; }
+/* Arabic has no capitals, and styling its first letter would cut it off from the next one. */
+.summary strong:not(:lang(ar))::first-letter { text-transform: uppercase; }
 .policy {
     display: grid;
     grid-template-columns: 15rem minmax(0, 1fr);
@@ -205,8 +207,9 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
 .contents h2 { margin-bottom: .6rem; color: var(--faint); font-size: .85rem; font-weight: 600; letter-spacing: .02em; }
 .contents li { display: grid; }
 .contents a {
-    padding: .42rem 0 .42rem 1rem;
-    border-left: 2px solid var(--line);
+    padding-block: .42rem;
+    padding-inline: 1rem 0;
+    border-inline-start: 2px solid var(--line);
     color: var(--muted);
     font-size: .94rem;
     line-height: 1.4;
@@ -246,7 +249,7 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
 .rows h3 span:last-child { padding-top: .28rem; }
 .rows p { padding-top: .2rem; color: var(--muted); font-size: .96rem; text-wrap: pretty; }
 /* Some items continue the title's sentence. */
-.tiles p::first-letter, .rows p::first-letter { text-transform: uppercase; }
+:is(.tiles, .rows) p:not(:lang(ar))::first-letter { text-transform: uppercase; }
 
 @media (max-width: 64rem) {
     .policy { grid-template-columns: minmax(0, 1fr); }

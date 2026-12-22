@@ -5,7 +5,8 @@
 (() => {
     const key = "xinjing.language";
     const root = document.documentElement;
-    const tags = { "en": "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant", "es": "es" };
+    const tags = { "en": "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant", "es": "es", "ar": "ar" };
+    const rightToLeft = ["ar"];
     const known = (id) => Object.prototype.hasOwnProperty.call(tags, id);
 
     function preferred() {
@@ -14,6 +15,7 @@
             if (tag === "en" || tag.startsWith("en-")) return "en";
             if (tag === "zh" || tag.startsWith("zh-")) return /^zh-(tw|hk|mo|hant)\b/.test(tag) ? "zh-hant" : "zh-hans";
             if (tag === "es" || tag.startsWith("es-")) return "es";
+            if (tag === "ar" || tag.startsWith("ar-")) return "ar";
         }
         return "en";
     }
@@ -35,6 +37,7 @@
             ?? chosen() ?? previous ?? preferred();
         root.dataset.language = language;
         root.lang = tags[language];
+        root.dir = rightToLeft.includes(language) ? "rtl" : "ltr";
         const heading = document.querySelector(`#${language} h1`);
         if (heading) document.title = heading.textContent;
         return language !== previous;
