@@ -58,13 +58,18 @@ body {
 
 :lang(zh-Hans) { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
 :lang(zh-Hant) { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+:lang(ja) { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; line-break: strict; }
+/* Korean has spaces, and lines should end only there. */
+:lang(ko) { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: break-word; }
 
 a { color: var(--accent); text-underline-offset: .2em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 #main:focus { outline: none; }
 p, h1, h2, h3, h4 { margin: 0; }
-/* Chinese headings break at punctuation and spaces instead of mid-phrase. */
-:is(h1, h2, h3):lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
+/* Chinese headings break at punctuation and spaces instead of mid-phrase. Japanese ones, and
+   other short labels, have zero-width spaces (<wbr> in the support and privacy pages) where a line may end. */
+:is(h1, h2, h3):is(:lang(zh), :lang(ja), :lang(ko)),
+:is(summary, dt, dd, .contents a, .feature-menu-list a, .button):lang(ja) { word-break: keep-all; overflow-wrap: anywhere; }
 /* Arabic letters join, so they can't be moved closer together or apart, and they need taller lines. */
 :lang(ar) { letter-spacing: 0 !important; }
 :is(h1, h2, h3, h4):lang(ar) { line-height: 1.4 !important; }
@@ -268,7 +273,7 @@ p, h1, h2, h3, h4 { margin: 0; }
     width: max-content;
     min-width: 10rem;
     max-width: calc(100vw - 2rem);
-    max-height: min(20rem, 50vh);
+    max-height: min(26rem, 75vh); /* ten languages without scrolling */
     padding: .35rem;
     overflow: auto;
     border-radius: .9rem;
@@ -418,6 +423,9 @@ p, h1, h2, h3, h4 { margin: 0; }
 /* No room for the name beside the menus; the link's label still has it. */
 @media (max-width: 26.875rem) {
     .site-header .brand span { display: none; }
+    /* The longest names (フラッシュカード) stay on one line beside their icon. */
+    .feature-menu-group .feature-menu-title:is(:lang(ja), :lang(ko)) { gap: .35rem; padding-inline: 0; font-size: min(.85rem, 3.5vw); }
+    .feature-menu-group li a:lang(ja) { padding-inline: .25rem; font-size: min(.86rem, 3.9vw); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

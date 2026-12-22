@@ -9,6 +9,9 @@
 :root[data-language="ar"] .localized:not(:lang(ar)),
 :root[data-language="fr"] .localized:not(:lang(fr)),
 :root[data-language="de"] .localized:not(:lang(de)),
+:root[data-language="it"] .localized:not(:lang(it)),
+:root[data-language="ja"] .localized:not(:lang(ja)),
+:root[data-language="ko"] .localized:not(:lang(ko)),
 :root:not([data-language]) :is(header, footer) .localized:not(:lang(en)),
 :root:not([data-language]) .other-apps.localized:not(:lang(en)) { display: none; }
 
@@ -45,7 +48,7 @@ h1 {
     letter-spacing: -.035em;
     text-wrap: balance;
 }
-h1:lang(zh) { letter-spacing: -.02em; }
+h1:is(:lang(zh), :lang(ja), :lang(ko)) { letter-spacing: -.02em; }
 h2 {
     font-size: clamp(1.7rem, 3vw, 2.35rem);
     font-weight: 700;
@@ -53,7 +56,7 @@ h2 {
     letter-spacing: -.025em;
     text-wrap: balance;
 }
-h2:lang(zh) { letter-spacing: -.01em; }
+h2:is(:lang(zh), :lang(ja), :lang(ko)) { letter-spacing: -.01em; }
 h3 { font-size: 1.1rem; line-height: 1.4; }
 .lead {
     max-width: 38rem;

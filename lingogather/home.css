@@ -45,7 +45,7 @@ h1 {
     letter-spacing: -.035em;
     text-wrap: balance;
 }
-h1:lang(zh) { line-height: 1.14; letter-spacing: -.02em; }
+h1:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.14; letter-spacing: -.02em; }
 .headline-start { display: block; }
 .headline-end {
     display: inline-block;
@@ -80,7 +80,7 @@ h2 {
     letter-spacing: -.03em;
     text-wrap: balance;
 }
-h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
+h2:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.2; letter-spacing: -.015em; }
 .eyebrow + h2 { margin-top: .85rem; }
 .section-intro {
     max-width: 40rem;
@@ -194,7 +194,7 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
     line-height: 1.08;
     letter-spacing: -.035em;
 }
-.chapter-copy h3:lang(zh) { line-height: 1.15; letter-spacing: -.02em; }
+.chapter-copy h3:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.15; letter-spacing: -.02em; }
 .chapter-copy h3 > span:last-child { text-wrap: balance; }
 .chapter-badge, .more-badge {
     display: grid;
@@ -491,6 +491,8 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
 .closing h2 { margin-top: 2.25rem; }
 .closing .section-intro { margin-inline: auto; }
 
+.requirements:lang(ja) { word-break: keep-all; overflow-wrap: anywhere; }
+
 /* Screenshot viewer */
 :root:has(.image-viewer[open]) { overflow: hidden; }
 .image-viewer {
@@ -531,6 +533,7 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
     font-size: .85rem;
     cursor: pointer;
 }
+.image-viewer-bar button:is(:lang(ja), :lang(ko)) { white-space: nowrap; }
 .image-viewer-bar button:hover { background: rgb(255 255 255 / .1); }
 .image-viewer-stage { overflow: auto; max-height: calc(96svh - 4rem); background: #000; }
 .image-viewer-stage:focus-visible { outline-offset: -3px; }
@@ -566,6 +569,10 @@ h2:lang(zh) { line-height: 1.2; letter-spacing: -.015em; }
     .carousel { --frame-ratio: 1; --frame-width: min(100%, max(16rem, calc(100svh - var(--header-offset) - 16rem))); }
     .stage.is-tall .image-demo img { width: 78%; }
     .loop-steps, .privacy-list { grid-template-columns: minmax(0, 1fr); }
+    /* A headline line has nine full-width characters, and フラッシュカード eight beside its icon:
+       sized to the screen so neither leaves its last character alone on the next line. */
+    h1:lang(ja) { font-size: min(2.75rem, 9.9vw); }
+    .chapter-copy h3:lang(ja) { font-size: min(2.3rem, 9.4vw); }
 }
 
 /* Short windows: the header scrolls away to leave room for the pictures. */

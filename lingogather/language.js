@@ -5,7 +5,7 @@
 (() => {
     const key = "xinjing.language";
     const root = document.documentElement;
-    const tags = { "en": "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant", "es": "es", "ar": "ar", "fr": "fr", "de": "de" };
+    const tags = { "en": "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant", "es": "es", "ar": "ar", "fr": "fr", "de": "de", "it": "it", "ja": "ja", "ko": "ko" };
     const rightToLeft = ["ar"];
     const known = (id) => Object.prototype.hasOwnProperty.call(tags, id);
 
@@ -18,6 +18,9 @@
             if (tag === "ar" || tag.startsWith("ar-")) return "ar";
             if (tag === "fr" || tag.startsWith("fr-")) return "fr";
             if (tag === "de" || tag.startsWith("de-")) return "de";
+            if (tag === "it" || tag.startsWith("it-")) return "it";
+            if (tag === "ja" || tag.startsWith("ja-")) return "ja";
+            if (tag === "ko" || tag.startsWith("ko-")) return "ko";
         }
         return "en";
     }
