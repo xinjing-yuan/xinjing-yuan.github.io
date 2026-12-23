@@ -5,7 +5,7 @@
 (() => {
     const key = "xinjing.language";
     const root = document.documentElement;
-    const tags = { "en": "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant", "es": "es", "ar": "ar", "fr": "fr", "de": "de", "it": "it", "ja": "ja", "ko": "ko", "th": "th" };
+    const tags = { "en": "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant", "es": "es", "ar": "ar", "fr": "fr", "de": "de", "it": "it", "ja": "ja", "ko": "ko", "th": "th", "pt": "pt", "ru": "ru", "id": "id", "vi": "vi", "tr": "tr", "pl": "pl", "nl": "nl", "hi": "hi", "uk": "uk", "cs": "cs", "sv": "sv", "da": "da", "ro": "ro", "el": "el", "hu": "hu", "fi": "fi", "nb": "nb", "ms": "ms", "sk": "sk", "hr": "hr", "sr-latn": "sr-Latn" };
     const rightToLeft = ["ar"];
     const known = (id) => Object.prototype.hasOwnProperty.call(tags, id);
 
@@ -22,6 +22,27 @@
             if (tag === "ja" || tag.startsWith("ja-")) return "ja";
             if (tag === "ko" || tag.startsWith("ko-")) return "ko";
             if (tag === "th" || tag.startsWith("th-")) return "th";
+            if (tag === "pt" || tag.startsWith("pt-")) return "pt";
+            if (tag === "ru" || tag.startsWith("ru-")) return "ru";
+            if (tag === "id" || tag.startsWith("id-") || tag === "in" || tag.startsWith("in-")) return "id";  // in is the old code
+            if (tag === "vi" || tag.startsWith("vi-")) return "vi";
+            if (tag === "tr" || tag.startsWith("tr-")) return "tr";
+            if (tag === "pl" || tag.startsWith("pl-")) return "pl";
+            if (tag === "nl" || tag.startsWith("nl-")) return "nl";
+            if (tag === "hi" || tag.startsWith("hi-")) return "hi";
+            if (tag === "uk" || tag.startsWith("uk-")) return "uk";
+            if (tag === "cs" || tag.startsWith("cs-")) return "cs";
+            if (tag === "sv" || tag.startsWith("sv-")) return "sv";
+            if (tag === "da" || tag.startsWith("da-")) return "da";
+            if (tag === "ro" || tag.startsWith("ro-")) return "ro";
+            if (tag === "el" || tag.startsWith("el-")) return "el";
+            if (tag === "hu" || tag.startsWith("hu-")) return "hu";
+            if (tag === "fi" || tag.startsWith("fi-")) return "fi";
+            if (/^(nb|nn|no)(-|$)/.test(tag)) return "nb";  // no and nn: Norwegian without or with the other spelling
+            if (tag === "ms" || tag.startsWith("ms-")) return "ms";
+            if (tag === "sk" || tag.startsWith("sk-")) return "sk";
+            if (tag === "hr" || tag.startsWith("hr-") || tag === "bs" || tag.startsWith("bs-")) return "hr";
+            if (tag === "sr" || tag.startsWith("sr-") || tag === "sh" || tag.startsWith("sh-")) return "sr-latn";
         }
         return "en";
     }

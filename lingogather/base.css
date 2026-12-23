@@ -77,6 +77,9 @@ p, h1, h2, h3, h4 { margin: 0; }
 /* Thai puts vowels and tone marks above and below the letters. */
 :lang(th) { letter-spacing: 0 !important; }
 :is(h1, h2, h3, h4):lang(th) { line-height: 1.4 !important; }
+/* Devanagari letters hang from one line, which letter spacing would cut; vowel signs above and below need room. */
+:lang(hi) { letter-spacing: 0 !important; }
+:is(h1, h2, h3, h4):lang(hi) { line-height: 1.4 !important; }
 
 .wrap {
     width: min(110rem, calc(100% - 2 * var(--gutter)));
@@ -273,17 +276,20 @@ p, h1, h2, h3, h4 { margin: 0; }
 .languages nav {
     top: calc(100% + 1.25rem); /* .5rem below the bar */
     inset-inline-end: 0;
-    display: grid;
-    width: max-content;
-    min-width: 10rem;
-    max-width: calc(100vw - 2rem);
-    max-height: min(28.75rem, 75vh); /* eleven languages without scrolling */
+    width: min(31rem, 100vw - 2rem);
+    max-height: calc(100vh - var(--header-height) - 1.5rem);
+    max-height: calc(100svh - var(--header-height) - 1.5rem);
     padding: .35rem;
     overflow: auto;
+    overscroll-behavior: contain;
     border-radius: .9rem;
 }
+/* As many columns as fit, up to three, each read from top to bottom, so more languages need no changes here.
+   They are inside the nav because a limited height on the columns themselves would add columns at the side. */
+.language-list { columns: 8.25rem 3; column-gap: .25rem; }
 .languages a {
     display: block;
+    break-inside: avoid;
     padding: .45rem .7rem;
     border-radius: .5rem;
     color: var(--ink);
@@ -415,9 +421,12 @@ p, h1, h2, h3, h4 { margin: 0; }
         clip-path: inset(50%);
     }
     .apps-glyph { display: block; }
-    /* Like the features menu, it opens under the whole header. */
+    /* Like the features menu, they open under the whole header. */
     .apps-menu { position: static; }
     .apps-menu-panel { top: calc(100% + .5rem); inset-inline: 0; width: auto; max-width: none; }
+    .languages { position: static; }
+    .languages nav { top: calc(100% + .5rem); inset-inline: 0; width: auto; }
+    .languages a { padding-inline: .5rem; } /* Bahasa Indonesia on one line at 320 px */
     .feature-menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .other-app { grid-template-columns: auto minmax(0, 1fr); gap: .35rem 1rem; padding: 1rem 1.15rem; }
     .other-app img { grid-row: span 2; width: 3.5rem; height: 3.5rem; }
@@ -428,7 +437,7 @@ p, h1, h2, h3, h4 { margin: 0; }
 @media (max-width: 26.875rem) {
     .site-header .brand span { display: none; }
     /* The longest names (フラッシュカード) stay on one line beside their icon. */
-    .feature-menu-group .feature-menu-title:is(:lang(ja), :lang(ko), :lang(th)) { gap: .35rem; padding-inline: 0; font-size: min(.85rem, 3.5vw); }
+    .feature-menu-group .feature-menu-title:is(:lang(ja), :lang(ko), :lang(th), :lang(ru), :lang(id), :lang(vi), :lang(tr), :lang(pl), :lang(nl), :lang(hi), :lang(uk), :lang(cs), :lang(sv), :lang(da), :lang(ro), :lang(el), :lang(hu), :lang(fi), :lang(nb), :lang(ms), :lang(sk), :lang(hr), :lang(sr-Latn)) { gap: .35rem; padding-inline: 0; font-size: min(.85rem, 3.5vw); }
     .feature-menu-group li a:lang(ja) { padding-inline: .25rem; font-size: min(.86rem, 3.9vw); }
 }
 

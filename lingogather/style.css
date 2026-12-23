@@ -13,6 +13,27 @@
 :root[data-language="ja"] .localized:not(:lang(ja)),
 :root[data-language="ko"] .localized:not(:lang(ko)),
 :root[data-language="th"] .localized:not(:lang(th)),
+:root[data-language="pt"] .localized:not(:lang(pt)),
+:root[data-language="ru"] .localized:not(:lang(ru)),
+:root[data-language="id"] .localized:not(:lang(id)),
+:root[data-language="vi"] .localized:not(:lang(vi)),
+:root[data-language="tr"] .localized:not(:lang(tr)),
+:root[data-language="pl"] .localized:not(:lang(pl)),
+:root[data-language="nl"] .localized:not(:lang(nl)),
+:root[data-language="hi"] .localized:not(:lang(hi)),
+:root[data-language="uk"] .localized:not(:lang(uk)),
+:root[data-language="cs"] .localized:not(:lang(cs)),
+:root[data-language="sv"] .localized:not(:lang(sv)),
+:root[data-language="da"] .localized:not(:lang(da)),
+:root[data-language="ro"] .localized:not(:lang(ro)),
+:root[data-language="el"] .localized:not(:lang(el)),
+:root[data-language="hu"] .localized:not(:lang(hu)),
+:root[data-language="fi"] .localized:not(:lang(fi)),
+:root[data-language="nb"] .localized:not(:lang(nb)),
+:root[data-language="ms"] .localized:not(:lang(ms)),
+:root[data-language="sk"] .localized:not(:lang(sk)),
+:root[data-language="hr"] .localized:not(:lang(hr)),
+:root[data-language="sr-latn"] .localized:not(:lang(sr-Latn)),
 :root:not([data-language]) :is(header, footer) .localized:not(:lang(en)),
 :root:not([data-language]) .other-apps.localized:not(:lang(en)) { display: none; }
 
@@ -50,6 +71,7 @@ h1 {
     text-wrap: balance;
 }
 h1:is(:lang(zh), :lang(ja), :lang(ko)) { letter-spacing: -.02em; }
+h1:lang(vi) { line-height: 1.2; letter-spacing: -.02em; }
 h2 {
     font-size: clamp(1.7rem, 3vw, 2.35rem);
     font-weight: 700;
@@ -58,6 +80,7 @@ h2 {
     text-wrap: balance;
 }
 h2:is(:lang(zh), :lang(ja), :lang(ko)) { letter-spacing: -.01em; }
+h2:lang(vi) { letter-spacing: -.01em; }
 h3 { font-size: 1.1rem; line-height: 1.4; }
 .lead {
     max-width: 38rem;

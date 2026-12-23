@@ -46,6 +46,8 @@ h1 {
     text-wrap: balance;
 }
 h1:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.14; letter-spacing: -.02em; }
+/* Vietnamese stacks marks above and below the letters. */
+h1:lang(vi) { line-height: 1.2; letter-spacing: -.02em; }
 .headline-start { display: block; }
 .headline-end {
     display: inline-block;
@@ -81,6 +83,7 @@ h2 {
     text-wrap: balance;
 }
 h2:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.2; letter-spacing: -.015em; }
+h2:lang(vi) { line-height: 1.22; letter-spacing: -.015em; }
 .eyebrow + h2 { margin-top: .85rem; }
 .section-intro {
     max-width: 40rem;
@@ -96,6 +99,7 @@ h2:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.2; letter-spacing: -.015
 .loop.wrap, .privacy.wrap { width: min(var(--bar-width), calc(100% - 2 * var(--gutter))); }
 .loop { text-align: center; }
 .loop .section-intro { margin-inline: auto; }
+.loop .section-intro:lang(ru) { max-width: none; }
 /* Steps 1–3 above, 4 and 5 centred below them, so each card gets a third of the width and reads in order. */
 .loop-steps {
     display: grid;
@@ -195,6 +199,7 @@ h2:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.2; letter-spacing: -.015
     letter-spacing: -.035em;
 }
 .chapter-copy h3:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.15; letter-spacing: -.02em; }
+.chapter-copy h3:lang(vi) { line-height: 1.22; letter-spacing: -.02em; }
 .chapter-copy h3 > span:last-child { text-wrap: balance; }
 .chapter-badge, .more-badge {
     display: grid;
@@ -569,6 +574,7 @@ h2:is(:lang(zh), :lang(ja), :lang(ko)) { line-height: 1.2; letter-spacing: -.015
     .carousel { --frame-ratio: 1; --frame-width: min(100%, max(16rem, calc(100svh - var(--header-offset) - 16rem))); }
     .stage.is-tall .image-demo img { width: 78%; }
     .loop-steps, .privacy-list { grid-template-columns: minmax(0, 1fr); }
+    .loop-step h3:lang(ru) { font-size: min(1.9rem, 8.6vw); }
     /* A headline line has nine full-width characters, and フラッシュカード eight beside its icon:
        sized to the screen so neither leaves its last character alone on the next line. */
     h1:lang(ja) { font-size: min(2.75rem, 9.9vw); }

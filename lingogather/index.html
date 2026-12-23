@@ -10,14 +10,15 @@
     // build.py puts this into the head of the English homepage (index.html), which is also the page for every
     // address without a language. Before the page is drawn, it sends visitors to the page they asked for
     // or prefer. The rules and the saved choice are the same on all of xinjing.app (SnipMark's redirect.js):
-    //   #zh-hant, #zh-hans, #es, #ar, #fr, #de, #it, #ja, #ko or #th in the address,
+    //   #zh-hant, #zh-hans, #es, #ar, #fr, #de, #it, #ja, #ko, #th, #pt, #ru, #id, #vi, #tr, #pl, #nl, #hi, #uk, #cs, #sv, #da, #ro, #el, #hu, #fi, #nb, #ms, #sk, #hr or #sr-latn in the address,
     //   else the language they last chose in a language menu on xinjing.app (kept in their own browser only),
     //   else the browser's language: zh-TW, zh-HK, zh-MO and zh-Hant are Traditional, any other zh is Simplified,
-    //   es is Spanish, ar is Arabic, fr is French, de is German, it is Italian, ja is Japanese, ko is Korean and th is Thai.
+    //   es is Spanish, ar is Arabic, fr is French, de is German, it is Italian, ja is Japanese, ko is Korean, th is Thai,
+    //   pt is Portuguese (one page, in Brazilian Portuguese, for pt-BR and pt-PT), ru is Russian, id (once in) is Indonesian, vi is Vietnamese, tr is Turkish, pl is Polish, nl is Dutch, hi is Hindi, uk is Ukrainian, cs is Czech, sv is Swedish, da is Danish, ro is Romanian, el is Greek, hu is Hungarian, fi is Finnish, nb is Norwegian, ms is Malay, sk is Slovak, hr is Croatian and sr-latn is Serbian.
     // #en stays in English and remembers it. Other anchors (#features) go along to the other page.
     (() => {
         const key = "xinjing.language";
-        const pages = new Map([["zh-hant", "zh-hant.html"], ["zh-hans", "zh-hans.html"], ["es", "es.html"], ["ar", "ar.html"], ["fr", "fr.html"], ["de", "de.html"], ["it", "it.html"], ["ja", "ja.html"], ["ko", "ko.html"], ["th", "th.html"]]);
+        const pages = new Map([["zh-hant", "zh-hant.html"], ["zh-hans", "zh-hans.html"], ["es", "es.html"], ["ar", "ar.html"], ["fr", "fr.html"], ["de", "de.html"], ["it", "it.html"], ["ja", "ja.html"], ["ko", "ko.html"], ["th", "th.html"], ["pt", "pt.html"], ["ru", "ru.html"], ["id", "id.html"], ["vi", "vi.html"], ["tr", "tr.html"], ["pl", "pl.html"], ["nl", "nl.html"], ["hi", "hi.html"], ["uk", "uk.html"], ["cs", "cs.html"], ["sv", "sv.html"], ["da", "da.html"], ["ro", "ro.html"], ["el", "el.html"], ["hu", "hu.html"], ["fi", "fi.html"], ["nb", "nb.html"], ["ms", "ms.html"], ["sk", "sk.html"], ["hr", "hr.html"], ["sr-latn", "sr-latn.html"]]);
         const hash = location.hash.slice(1).toLowerCase();
         let chosen = null;
         try { chosen = localStorage.getItem(key); } catch {}
@@ -48,6 +49,27 @@
                 if (tag === "ja" || tag.startsWith("ja-")) return "ja";
                 if (tag === "ko" || tag.startsWith("ko-")) return "ko";
                 if (tag === "th" || tag.startsWith("th-")) return "th";
+                if (tag === "pt" || tag.startsWith("pt-")) return "pt";
+                if (tag === "ru" || tag.startsWith("ru-")) return "ru";
+                if (tag === "id" || tag.startsWith("id-") || tag === "in" || tag.startsWith("in-")) return "id";  // in is the old code
+                if (tag === "vi" || tag.startsWith("vi-")) return "vi";
+                if (tag === "tr" || tag.startsWith("tr-")) return "tr";
+                if (tag === "pl" || tag.startsWith("pl-")) return "pl";
+                if (tag === "nl" || tag.startsWith("nl-")) return "nl";
+                if (tag === "hi" || tag.startsWith("hi-")) return "hi";
+                if (tag === "uk" || tag.startsWith("uk-")) return "uk";
+                if (tag === "cs" || tag.startsWith("cs-")) return "cs";
+                if (tag === "sv" || tag.startsWith("sv-")) return "sv";
+                if (tag === "da" || tag.startsWith("da-")) return "da";
+                if (tag === "ro" || tag.startsWith("ro-")) return "ro";
+                if (tag === "el" || tag.startsWith("el-")) return "el";
+                if (tag === "hu" || tag.startsWith("hu-")) return "hu";
+                if (tag === "fi" || tag.startsWith("fi-")) return "fi";
+                if (/^(nb|nn|no)(-|$)/.test(tag)) return "nb";  // no and nn: Norwegian without or with the other spelling
+                if (tag === "ms" || tag.startsWith("ms-")) return "ms";
+                if (tag === "sk" || tag.startsWith("sk-")) return "sk";
+                if (tag === "hr" || tag.startsWith("hr-") || tag === "bs" || tag.startsWith("bs-")) return "hr";
+                if (tag === "sr" || tag.startsWith("sr-") || tag === "sh" || tag.startsWith("sh-")) return "sr-latn";
             }
             return null;
         }
@@ -58,13 +80,34 @@
   <link rel="canonical" href="https://xinjing.app/lingogather/">
   <link rel="alternate" hreflang="en" href="https://xinjing.app/lingogather/">
   <link rel="alternate" hreflang="ar" href="https://xinjing.app/lingogather/ar.html">
+  <link rel="alternate" hreflang="cs" href="https://xinjing.app/lingogather/cs.html">
+  <link rel="alternate" hreflang="da" href="https://xinjing.app/lingogather/da.html">
   <link rel="alternate" hreflang="de" href="https://xinjing.app/lingogather/de.html">
+  <link rel="alternate" hreflang="el" href="https://xinjing.app/lingogather/el.html">
   <link rel="alternate" hreflang="es" href="https://xinjing.app/lingogather/es.html">
+  <link rel="alternate" hreflang="fi" href="https://xinjing.app/lingogather/fi.html">
   <link rel="alternate" hreflang="fr" href="https://xinjing.app/lingogather/fr.html">
+  <link rel="alternate" hreflang="hi" href="https://xinjing.app/lingogather/hi.html">
+  <link rel="alternate" hreflang="hr" href="https://xinjing.app/lingogather/hr.html">
+  <link rel="alternate" hreflang="hu" href="https://xinjing.app/lingogather/hu.html">
+  <link rel="alternate" hreflang="id" href="https://xinjing.app/lingogather/id.html">
   <link rel="alternate" hreflang="it" href="https://xinjing.app/lingogather/it.html">
   <link rel="alternate" hreflang="ja" href="https://xinjing.app/lingogather/ja.html">
   <link rel="alternate" hreflang="ko" href="https://xinjing.app/lingogather/ko.html">
+  <link rel="alternate" hreflang="ms" href="https://xinjing.app/lingogather/ms.html">
+  <link rel="alternate" hreflang="nb" href="https://xinjing.app/lingogather/nb.html">
+  <link rel="alternate" hreflang="nl" href="https://xinjing.app/lingogather/nl.html">
+  <link rel="alternate" hreflang="pl" href="https://xinjing.app/lingogather/pl.html">
+  <link rel="alternate" hreflang="pt" href="https://xinjing.app/lingogather/pt.html">
+  <link rel="alternate" hreflang="ro" href="https://xinjing.app/lingogather/ro.html">
+  <link rel="alternate" hreflang="ru" href="https://xinjing.app/lingogather/ru.html">
+  <link rel="alternate" hreflang="sk" href="https://xinjing.app/lingogather/sk.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://xinjing.app/lingogather/sr-latn.html">
+  <link rel="alternate" hreflang="sv" href="https://xinjing.app/lingogather/sv.html">
   <link rel="alternate" hreflang="th" href="https://xinjing.app/lingogather/th.html">
+  <link rel="alternate" hreflang="tr" href="https://xinjing.app/lingogather/tr.html">
+  <link rel="alternate" hreflang="uk" href="https://xinjing.app/lingogather/uk.html">
+  <link rel="alternate" hreflang="vi" href="https://xinjing.app/lingogather/vi.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://xinjing.app/lingogather/zh-hans.html">
   <link rel="alternate" hreflang="zh-Hant" href="https://xinjing.app/lingogather/zh-hant.html">
   <link rel="alternate" hreflang="x-default" href="https://xinjing.app/lingogather/">
@@ -76,9 +119,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon-256.png?v=3b2b6661" sizes="256x256" type="image/png">
   <link rel="apple-touch-icon" href="icon-180.png?v=a0aab9bc">
-  <link rel="stylesheet" href="base.css?v=0bed635c">
-  <link rel="stylesheet" href="home.css?v=a12f6871">
-  <script src="menus.js?v=1bff2d7c" defer></script>
+  <link rel="stylesheet" href="base.css?v=c00aed05">
+  <link rel="stylesheet" href="home.css?v=772a9a0d">
+  <script src="menus.js?v=36388c38" defer></script>
   <script src="carousel.js?v=974928c5" defer></script>
   <script src="image-viewer.js?v=70e17ac2" defer></script>
 </head>
@@ -234,17 +277,40 @@
       <details class="languages">
         <summary><svg class="ui-icon" aria-hidden="true"><use href="#icon-globe"></use></svg><span class="visually-hidden">Language </span><span class="language-name" lang="en">English</span></summary>
         <nav aria-label="Language">
-          <a href="./#en" lang="en" hreflang="en" data-language="en" aria-current="page">English</a>
-          <a href="ar.html" lang="ar" hreflang="ar" data-language="ar">العربية</a>
-          <a href="de.html" lang="de" hreflang="de" data-language="de">Deutsch</a>
-          <a href="es.html" lang="es" hreflang="es" data-language="es">Español</a>
-          <a href="fr.html" lang="fr" hreflang="fr" data-language="fr">Français</a>
-          <a href="it.html" lang="it" hreflang="it" data-language="it">Italiano</a>
-          <a href="ja.html" lang="ja" hreflang="ja" data-language="ja">日本語</a>
-          <a href="ko.html" lang="ko" hreflang="ko" data-language="ko">한국어</a>
-          <a href="th.html" lang="th" hreflang="th" data-language="th">ไทย</a>
-          <a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a>
-          <a href="zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a>
+          <div class="language-list">
+            <a href="./#en" lang="en" hreflang="en" data-language="en" aria-current="page">English</a>
+            <a href="ar.html" lang="ar" hreflang="ar" data-language="ar">العربية</a>
+            <a href="cs.html" lang="cs" hreflang="cs" data-language="cs">Čeština</a>
+            <a href="da.html" lang="da" hreflang="da" data-language="da">Dansk</a>
+            <a href="de.html" lang="de" hreflang="de" data-language="de">Deutsch</a>
+            <a href="el.html" lang="el" hreflang="el" data-language="el">Ελληνικά</a>
+            <a href="es.html" lang="es" hreflang="es" data-language="es">Español</a>
+            <a href="fi.html" lang="fi" hreflang="fi" data-language="fi">Suomi</a>
+            <a href="fr.html" lang="fr" hreflang="fr" data-language="fr">Français</a>
+            <a href="hi.html" lang="hi" hreflang="hi" data-language="hi">हिन्दी</a>
+            <a href="hr.html" lang="hr" hreflang="hr" data-language="hr">Hrvatski</a>
+            <a href="hu.html" lang="hu" hreflang="hu" data-language="hu">Magyar</a>
+            <a href="id.html" lang="id" hreflang="id" data-language="id">Bahasa Indonesia</a>
+            <a href="it.html" lang="it" hreflang="it" data-language="it">Italiano</a>
+            <a href="ja.html" lang="ja" hreflang="ja" data-language="ja">日本語</a>
+            <a href="ko.html" lang="ko" hreflang="ko" data-language="ko">한국어</a>
+            <a href="ms.html" lang="ms" hreflang="ms" data-language="ms">Bahasa Melayu</a>
+            <a href="nb.html" lang="nb" hreflang="nb" data-language="nb">Norsk bokmål</a>
+            <a href="nl.html" lang="nl" hreflang="nl" data-language="nl">Nederlands</a>
+            <a href="pl.html" lang="pl" hreflang="pl" data-language="pl">Polski</a>
+            <a href="pt.html" lang="pt" hreflang="pt" data-language="pt">Português</a>
+            <a href="ro.html" lang="ro" hreflang="ro" data-language="ro">Română</a>
+            <a href="ru.html" lang="ru" hreflang="ru" data-language="ru">Русский</a>
+            <a href="sk.html" lang="sk" hreflang="sk" data-language="sk">Slovenčina</a>
+            <a href="sr-latn.html" lang="sr-Latn" hreflang="sr-Latn" data-language="sr-latn">Srpski</a>
+            <a href="sv.html" lang="sv" hreflang="sv" data-language="sv">Svenska</a>
+            <a href="th.html" lang="th" hreflang="th" data-language="th">ไทย</a>
+            <a href="tr.html" lang="tr" hreflang="tr" data-language="tr">Türkçe</a>
+            <a href="uk.html" lang="uk" hreflang="uk" data-language="uk">Українська</a>
+            <a href="vi.html" lang="vi" hreflang="vi" data-language="vi">Tiếng Việt</a>
+            <a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a>
+            <a href="zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a>
+          </div>
         </nav>
       </details>
     </div>
@@ -332,7 +398,7 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-player-sense-groups" data-item="2" aria-labelledby="feature-player-sense-groups-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/player/sense-groups.avif?v=9a19cd78"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/sense-groups-phone.avif?v=c0bd9570" width="1200" height="1200"><img src="screenshots/en/player/sense-groups.avif?v=9a19cd78" width="2880" height="1800" alt="The player highlighting the current sense group, with the subtitle models in Preferences" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/player/sense-groups.avif?v=ffd29d48"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/sense-groups-phone.avif?v=5c2ed039" width="1200" height="1200"><img src="screenshots/en/player/sense-groups.avif?v=ffd29d48" width="2880" height="1800" alt="The player highlighting the current sense group, with the subtitle models in Preferences" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-player-sense-groups-title">Sense groups</h4>
                 <p class="detail-description">Split long subtitles into sense groups and follow the highlight as you listen. Use an AI model, or rules that run on your Mac.</p><p class="detail-note">The models shown are from 2026. We update them from time to time, so the app may offer different ones; the picture is for reference only.</p>
@@ -353,7 +419,7 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-player-subtitle-controls" data-item="5" aria-labelledby="feature-player-subtitle-controls-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/player/subtitle-controls.avif?v=eac1d57f"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/subtitle-controls-phone.avif?v=e1049836" width="1200" height="1200"><img src="screenshots/en/player/subtitle-controls.avif?v=eac1d57f" width="2880" height="1800" alt="Subtitle display and notes" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/player/subtitle-controls.avif?v=25ac9125"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/player/subtitle-controls-phone.avif?v=dc2cd0b2" width="1200" height="1200"><img src="screenshots/en/player/subtitle-controls.avif?v=25ac9125" width="2880" height="1800" alt="Subtitle display and notes" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-player-subtitle-controls-title">Subtitle display and notes</h4>
                 <p class="detail-description">Adjust text size, show or hide the translation, swap the order of both languages, and toggle timecodes. Highlight a line, apply bold, italics, underline or strikethrough, and add a note.</p>
@@ -460,7 +526,7 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-shadowing-feedback" data-item="3" aria-labelledby="feature-shadowing-feedback-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/shadowing/feedback.avif?v=a565ad2c"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/feedback-phone.avif?v=8422769c" width="1200" height="1200"><img src="screenshots/en/shadowing/feedback.avif?v=a565ad2c" width="2880" height="1800" alt="Scores, grades and AI feedback" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/shadowing/feedback.avif?v=dc84b5c5"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/shadowing/feedback-phone.avif?v=8422769c" width="1200" height="1200"><img src="screenshots/en/shadowing/feedback.avif?v=dc84b5c5" width="2880" height="1800" alt="Scores, grades and AI feedback" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-shadowing-feedback-title">Scores, grades and AI feedback</h4>
                 <p class="detail-description">Connect a speech service for pronunciation scores and grades, including accuracy and fluency. With a configured AI service, get feedback on a line or an overall assessment.</p>
@@ -560,7 +626,7 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-assist-bilingual" data-item="1" aria-labelledby="feature-assist-bilingual-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/bilingual.avif?v=4f27e2cd"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/bilingual-phone.avif?v=7c182a00" width="1200" height="1200"><img src="screenshots/en/assist/bilingual.avif?v=4f27e2cd" width="2880" height="1800" alt="Bilingual pages" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/bilingual.avif?v=c8aeaa94"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/bilingual-phone.avif?v=7c182a00" width="1200" height="1200"><img src="screenshots/en/assist/bilingual.avif?v=c8aeaa94" width="2880" height="1800" alt="Bilingual pages" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-assist-bilingual-title">Bilingual pages</h4>
                 <p class="detail-description">On web pages, each translation appears below its original paragraph. For PDFs, the original is on the left and the translation is on the right, in the same layout. Scanned pages need text recognition first.</p><span class="places"><b>Available in:</b><span>Web pages</span><span>PDFs</span></span>
@@ -574,7 +640,7 @@
               </div>
             </article>
             <article class="feature-slide" data-item="2" aria-labelledby="feature-assist-read-aloud-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/read-aloud-2.avif?v=9825d4b1"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/read-aloud-2-phone.avif?v=64205fc2" width="1200" height="1200"><img src="screenshots/en/assist/read-aloud-2.avif?v=9825d4b1" width="2880" height="1800" alt="Reading mode highlighting the sentence being read, with the read-aloud settings" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/assist/read-aloud-2.avif?v=9a89b67f"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/assist/read-aloud-2-phone.avif?v=64205fc2" width="1200" height="1200"><img src="screenshots/en/assist/read-aloud-2.avif?v=9a89b67f" width="2880" height="1800" alt="Reading mode highlighting the sentence being read, with the read-aloud settings" loading="lazy" decoding="async" style="--image-width: 1920px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption" aria-hidden="true">
                 <h4>Read aloud</h4>
                 <p class="detail-description">Select text in a note, PDF or AI chat, then click the read-aloud button. In the browser’s reading mode, click a sentence to start there. You can also hear your flashcards, and choose a voice for each language.</p><span class="places"><b>Available in:</b><span>Notes</span><span>Web pages</span><span>PDFs</span><span>AI chat</span><span>Flashcard practice</span></span>
@@ -658,7 +724,7 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-pdf-ocr" data-item="2" aria-labelledby="feature-pdf-ocr-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/pdf/ocr.avif?v=f6b428bb"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/pdf/ocr-phone.avif?v=46223a18" width="1200" height="1200"><img src="screenshots/en/pdf/ocr.avif?v=f6b428bb" width="2640" height="1650" alt="Text recognition" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/pdf/ocr.avif?v=92b87da4"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/pdf/ocr-phone.avif?v=00cef3ee" width="1200" height="1200"><img src="screenshots/en/pdf/ocr.avif?v=92b87da4" width="2640" height="1650" alt="Text recognition" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-pdf-ocr-title">Text recognition</h4>
                 <p class="detail-description">Recognize the text in scanned pages on your Mac, then select, search and translate it.</p>
@@ -707,7 +773,7 @@
               </div>
             </article>
             <article class="feature-slide" id="feature-browser-reading-mode" data-item="1" aria-labelledby="feature-browser-reading-mode-title">
-              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/browser/reading-mode.avif?v=f072e059"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/browser/reading-mode-phone.avif?v=29dace86" width="1200" height="1200"><img src="screenshots/en/browser/reading-mode.avif?v=f072e059" width="2640" height="1650" alt="Reading mode" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
+              <div class="demo has-phone stage is-full"><a class="image-demo" href="screenshots/en/browser/reading-mode.avif?v=f6b5b33c"><picture><source media="(max-width: 40rem)" srcset="screenshots/en/browser/reading-mode-phone.avif?v=bf15e745" width="1200" height="1200"><img src="screenshots/en/browser/reading-mode.avif?v=f6b5b33c" width="2640" height="1650" alt="Reading mode" loading="lazy" decoding="async" style="--image-width: 1760px"></picture><span class="image-zoom-mark" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#icon-zoom"></use></svg></span></a></div>
               <div class="detail-caption">
                 <h4 id="feature-browser-reading-mode-title">Reading mode</h4>
                 <p class="detail-description">Show only the article. Change its font, text size and background color, or have it read aloud sentence by sentence.</p>

@@ -8,6 +8,12 @@
     const menus = Array.from(document.querySelectorAll(".site-header details"));
     const linksIn = (menu) => Array.from(menu.querySelectorAll("summary ~ * a"));
 
+    // Focusing alone does not scroll a long menu when the link is already partly in view.
+    function focusLink(link) {
+        link.focus();
+        link.scrollIntoView({ block: "nearest" });
+    }
+
     function close(menu, focusSummary) {
         if (!menu.open) return;
         menu.open = false;
@@ -32,10 +38,10 @@
                 menu.open = true;
                 const step = event.key === "ArrowDown" ? 1 : -1;
                 const next = index < 0 ? (step > 0 ? 0 : links.length - 1) : (index + step + links.length) % links.length;
-                links[next].focus();
+                focusLink(links[next]);
             } else if ((event.key === "Home" || event.key === "End") && index >= 0) {
                 event.preventDefault();
-                links[event.key === "Home" ? 0 : links.length - 1].focus();
+                focusLink(links[event.key === "Home" ? 0 : links.length - 1]);
             }
         });
 
