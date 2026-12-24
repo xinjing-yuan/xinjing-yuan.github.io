@@ -191,6 +191,31 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
     padding: clamp(1.5rem, 3vw, 2.25rem);
 }
 
+/* Tips and Tricks */
+.tip { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); align-items: center; overflow: clip; }
+.tip :is(img, video) { display: block; width: 100%; height: auto; }
+.tip > div { padding: clamp(1.5rem, 3vw, 2.5rem); }
+.tip h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.3; text-wrap: balance; }
+.tip p { margin-top: .8rem; color: var(--muted); text-wrap: pretty; }
+.tip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4rem); padding-inline: clamp(0rem, 2vw, 1.5rem) !important; }
+.tip-list > li { padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+.tip-list p { margin-top: .4rem; color: var(--muted); font-size: .96rem; text-wrap: pretty; }
+.page :is(kbd, code) {
+    display: inline-block;
+    padding: .05em .42em;
+    border: 1px solid var(--line-strong);
+    border-radius: .35em;
+    background: rgb(255 255 255 / .07);
+    color: var(--ink);
+    font-size: .88em;
+    line-height: 1.45;
+    white-space: nowrap;
+}
+.page kbd { min-width: 1.75em; font-family: inherit; text-align: center; }
+.page code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.tips-end { margin-top: clamp(3rem, 6vw, 4.5rem) !important; color: var(--muted); text-align: center; }
+.to-tips { margin-top: 1.75rem; text-align: center; }
+
 /* Privacy */
 .effective {
     display: inline-flex;
@@ -287,6 +312,7 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
 }
 
 @media (max-width: 48rem) {
+    .tip, .tip-list { grid-template-columns: minmax(0, 1fr); }
     .steps { grid-template-columns: minmax(0, 1fr); max-width: 30rem; margin-inline: auto; }
     .questions, .requirements, .rows > li { grid-template-columns: minmax(0, 1fr); }
     .questions > h2 { position: static; }
