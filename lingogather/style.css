@@ -200,8 +200,8 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
 .tip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4rem); padding-inline: clamp(0rem, 2vw, 1.5rem) !important; }
 .tip-list > li { padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
 .tip-list p { margin-top: .4rem; color: var(--muted); font-size: .96rem; text-wrap: pretty; }
+/* Inline, not inline-block: punctuation after a key then stays on its line. */
 .page :is(kbd, code) {
-    display: inline-block;
     padding: .05em .42em;
     border: 1px solid var(--line-strong);
     border-radius: .35em;
@@ -211,7 +211,7 @@ h3 { font-size: 1.1rem; line-height: 1.4; }
     line-height: 1.45;
     white-space: nowrap;
 }
-.page kbd { min-width: 1.75em; font-family: inherit; text-align: center; }
+.page kbd { padding-inline: .5em; font-family: inherit; }
 .page code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 .tips-end { margin-top: clamp(3rem, 6vw, 4.5rem) !important; color: var(--muted); text-align: center; }
 .to-tips { margin-top: 1.75rem; text-align: center; }
