@@ -56,20 +56,12 @@
         }
     }
 
-    // A page written in only some languages lists them (<html data-languages="en zh-hans">). The others see
-    // English, and Traditional Chinese readers the Simplified Chinese one.
-    function written(language) {
-        const languages = root.dataset.languages?.split(" ") ?? [language];
-        if (languages.includes(language)) return language;
-        return language === "zh-hant" && languages.includes("zh-hans") ? "zh-hans" : "en";
-    }
-
     function show() {
         // A section's anchor starts with its language, like #zh-hans-icloud.
         const anchor = location.hash.slice(1).toLowerCase();
         const previous = root.dataset.language;
-        const language = written(Object.keys(tags).find((id) => anchor === id || anchor.startsWith(`${id}-`))
-            ?? chosen() ?? previous ?? preferred());
+        const language = Object.keys(tags).find((id) => anchor === id || anchor.startsWith(`${id}-`))
+            ?? chosen() ?? previous ?? preferred();
         root.dataset.language = language;
         root.lang = tags[language];
         root.dir = rightToLeft.includes(language) ? "rtl" : "ltr";
