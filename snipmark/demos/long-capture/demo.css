@@ -263,7 +263,7 @@
 .long-thumb .long-main { left: 0; }
 .long-panel-size { height: calc(16 * var(--u)); font-size: calc(12 * var(--u)); font-weight: 600; font-variant-numeric: tabular-nums; }
 .long-panel-size small { margin-left: calc(3 * var(--u)); font-size: calc(9 * var(--u)); opacity: 0.6; }
-.long-hint { display: grid; width: calc(156 * var(--u)); height: calc(30 * var(--u)); font-size: calc(10 * var(--u)); line-height: 1.4; text-align: center; opacity: 0.75; }
+.long-hint { display: grid; width: calc(156 * var(--u)); min-height: calc(30 * var(--u)); font-size: calc(10 * var(--u)); line-height: 1.4; text-align: center; opacity: 0.75; }
 .long-hint > span { grid-area: 1 / 1; transition: opacity 0.25s ease; }
 .long-hint-shots, .long-hint[data-hint="shots"] .long-hint-scroll { opacity: 0; }
 .long-hint[data-hint="shots"] .long-hint-shots { opacity: 1; }

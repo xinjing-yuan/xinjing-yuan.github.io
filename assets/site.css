@@ -46,6 +46,9 @@
     "PingFang TC", "PingFang SC", "Noto Sans TC", "Noto Sans SC", "Microsoft JhengHei", "Microsoft YaHei", sans-serif;
   --font-hant: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --font-hans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-hk: -apple-system, BlinkMacSystemFont, "PingFang HK", "PingFang TC", "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-ja: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  --font-ko: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -107,7 +110,10 @@ body {
 }
 
 :lang(zh-Hant) { font-family: var(--font-hant); }
+:lang(zh-HK) { font-family: var(--font-hk); }
 :lang(zh-Hans) { font-family: var(--font-hans); }
+:lang(ja) { font-family: var(--font-ja); line-break: strict; word-break: auto-phrase; }
+:lang(ko) { font-family: var(--font-ko); }
 
 main { flex: 1; outline: none; }
 
@@ -160,7 +166,7 @@ kbd {
 .skip-link {
   position: absolute;
   top: 8px;
-  left: 8px;
+  inset-inline-start: 8px;
   z-index: 100;
   padding: 10px 16px;
   border-radius: 12px;
@@ -231,7 +237,7 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-right: 10px;
+  margin-inline-end: 10px;
   color: var(--text);
   font-size: 17px;
   font-weight: 650;
@@ -251,7 +257,7 @@ kbd {
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .header-link,
@@ -283,14 +289,14 @@ kbd {
 .menu > summary { list-style: none; user-select: none; -webkit-user-select: none; }
 .menu > summary::-webkit-details-marker { display: none; }
 .menu > summary .icon { width: 17px; height: 17px; }
-.menu .caret { width: 13px; height: 13px; margin-left: -1px; opacity: 0.65; transition: transform 0.2s ease; }
+.menu .caret { width: 13px; height: 13px; margin-inline-start: -1px; opacity: 0.65; transition: transform 0.2s ease; }
 .menu[open] .caret { transform: rotate(180deg); }
 .apps-glyph { display: none; }
 
 .menu-panel {
   position: absolute;
   top: calc(100% + 12px);
-  left: 0;
+  inset-inline-start: 0;
   z-index: 60;
   min-width: 270px;
   padding: 8px;
@@ -302,7 +308,7 @@ kbd {
   box-shadow: var(--shadow-2);
 }
 .header-end .menu-panel,
-.apps-menu .menu-panel { left: auto; right: 0; }
+.apps-menu .menu-panel { inset-inline: auto 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .menu[open] .menu-panel { animation: menu-in 0.16s ease-out; }
@@ -332,7 +338,7 @@ kbd {
 .app-item-text { display: grid; gap: 1px; min-width: 0; }
 .app-item-name { font-weight: 600; }
 .app-item-tagline { color: var(--muted); font-size: 13px; line-height: 1.35; }
-.app-item-check { width: 17px; height: 17px; margin-left: auto; color: var(--accent); }
+.app-item-check { width: 17px; height: 17px; margin-inline-start: auto; color: var(--accent); }
 
 .menu-panel .menu-footer {
   justify-content: space-between;
@@ -346,8 +352,12 @@ kbd {
 }
 .menu-footer .icon { width: 16px; height: 16px; }
 
-.language-list { min-width: 190px; }
-.language-list .icon { width: 16px; height: 16px; margin-left: auto; color: var(--accent); }
+/* Thirty-three languages: columns, read down one after another, and a scroll bar when the window is low. */
+.language-menu .menu-panel { max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; }
+.language-list { columns: 3; column-gap: 4px; width: min(560px, calc(100vw - 48px)); }
+.language-list li { break-inside: avoid; }
+.language-list a { white-space: nowrap; }
+.language-list .icon { width: 16px; height: 16px; margin-inline-start: auto; color: var(--accent); }
 
 @media (max-width: 860px) {
   .header-link { display: none; }
@@ -370,7 +380,7 @@ kbd {
   :root { --gutter: 16px; }
   .site-header { padding-top: 8px; }
   .header-bar { height: 54px; padding: 0 6px 0 10px; border-radius: 16px; }
-  .brand { margin-right: 2px; font-size: 16px; }
+  .brand { margin-inline-end: 2px; font-size: 16px; }
   .brand img { width: 30px; height: 30px; }
   .header-link, .menu > summary { padding: 0 8px; }
   /* No room for the header's download button on a phone, and a Mac app isn't installed from one: the home page
@@ -380,9 +390,18 @@ kbd {
   .menu { position: static; }
   .menu-panel,
   .header-end .menu-panel,
-  .apps-menu .menu-panel { left: 6px; right: 6px; min-width: 0; }
+  .apps-menu .menu-panel { inset-inline: 6px; min-width: 0; }
   .feature-list { min-width: 0; grid-template-columns: 1fr 1fr; }
   .app-list { width: auto; }
+  .language-list { columns: 2; width: auto; }
+}
+
+/* Long words for "Features" (French, Greek, Finnish): the two icons go without their arrows, or the word runs
+   into the app's name. */
+@media (max-width: 420px) {
+  .apps-menu .caret, .language-menu .caret { display: none; }
+  .brand { flex: none; }
+  .header-nav .menu > summary { font-size: 14px; }
 }
 
 /* MARK: Buttons, chips, tags */
@@ -631,19 +650,28 @@ button.tag:hover { border-color: var(--line-strong); color: var(--text); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .footer-links a { color: var(--muted); }
 .footer-links a:hover, .footer-links a[aria-current="page"] { color: var(--text); }
-.copyright { margin-left: auto; }
+.copyright { margin-inline-start: auto; }
 
 @media (max-width: 720px) {
-  .copyright { margin-left: 0; width: 100%; }
+  .copyright { margin-inline-start: 0; width: 100%; }
 }
 
 /* MARK: Pages that hold every language (the support page, the privacy policy) */
 
-/* src/scripts/document-language.js sets data-language before the page is drawn; the header and footer
-   of the other languages hide. Without JavaScript only the English ones show. */
-html:not([data-language]) .localized:not([lang="en"]),
-html[data-language="en"] .localized:not([lang="en"]),
-html[data-language="zh-hant"] .localized:not([lang="zh-Hant"]),
-html[data-language="zh-hans"] .localized:not([lang="zh-Hans"]) {
-  display: none;
-}
+/* MARK: Scripts and directions (D-1251) */
+
+/* Joined or stacked letters: no tightening, and more room between the lines. !important because every
+   heading sets its own. */
+:is(h1, h2, h3, .brand):is(:lang(ar), :lang(hi), :lang(th)) { letter-spacing: 0 !important; }
+:is(h1, h2):is(:lang(ar), :lang(hi), :lang(th), :lang(vi)) { line-height: 1.32 !important; }
+:is(h1, h2, h3):is(:lang(ja), :lang(ko), :lang(zh-HK)) { letter-spacing: 0.005em; }
+:is(h1, h2):is(:lang(ja), :lang(ko)) { line-height: 1.25 !important; }
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+
+/* From right to left: arrows point the other way; the drawn screens keep the app's own layout, with each
+   text in its own direction. */
+[dir="rtl"] .icon:has(> use[href="#i-arrow-right"]) { transform: scaleX(-1); }
+[dir="rtl"] .text-link:hover .icon { transform: scaleX(-1) translateX(2px); }
+[dir="rtl"] :is(.stage, .demo-frame, .bento-visual) { direction: ltr; }
+[dir="rtl"] :is(.stage, .demo-frame, .bento-visual) * { unicode-bidi: plaintext; }
+[dir="rtl"] :is(kbd, .doc-address) { direction: ltr; unicode-bidi: isolate; }

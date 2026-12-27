@@ -255,6 +255,12 @@
 .an-scene [data-face="kai-tc"] { font-family: "Kaiti TC", BiauKai, DFKai-SB, serif; }
 .an-scene [data-face="ping-tc"] { font-family: "PingFang TC", sans-serif; }
 .an-scene [data-face="song-tc"] { font-family: "Songti TC", PMingLiU, serif; }
+.an-scene [data-face="klee"] { font-family: Klee, "Klee One", cursive; }
+.an-scene [data-face="hiragino-sans"] { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; }
+.an-scene [data-face="hiragino-mincho"] { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+.an-scene [data-face="nanum-pen"] { font-family: "Nanum Pen Script", cursive; }
+.an-scene [data-face="apple-sd-gothic"] { font-family: "Apple SD Gothic Neo", sans-serif; }
+.an-scene [data-face="nanum-myeongjo"] { font-family: "Nanum Myeongjo", AppleMyungjo, serif; }
 .an-typing.is-editing { border-color: var(--m-selection-blue); }
 .an-caret { display: none; height: calc(20 * var(--u)); background: var(--m-red); }
 .an-typing.is-editing .an-caret { display: inline-block; animation: an-blink 1s steps(1) infinite; }

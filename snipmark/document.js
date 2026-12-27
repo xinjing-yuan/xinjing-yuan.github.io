@@ -1,7 +1,6 @@
 // SnipMark's support page and privacy policy (D-1186, D-1187). The contents beside the text mark the part
 // being read, a link to a question (support.html#en-device-control) opens it, and the folded contents of a
-// narrow window close once a part is picked. src/scripts/document-language.js has already chosen the
-// language. Without JavaScript the contents and the questions work the same, only nothing is marked.
+// narrow window close once a part is picked. Without JavaScript the contents and the questions work the same, only nothing is marked.
 (function () {
   "use strict";
 
@@ -9,11 +8,6 @@
   // A heading this close to the top, just under the header (html's scroll-padding-top is 96px), is the
   // part being read.
   var LINE = 112;
-
-  function shownPart() {
-    var language = root.getAttribute("data-language");
-    return language ? document.getElementById(language) : null;
-  }
 
   function target() {
     var id = location.hash.slice(1);
@@ -33,9 +27,7 @@
 
   function mark() {
     waiting = false;
-    var part = shownPart();
-    if (!part) return;
-    var headings = part.querySelectorAll(".doc-body > h2[id], .doc-body > h3[id]");
+    var headings = document.querySelectorAll(".doc-body > h2[id], .doc-body > h3[id]");
     var current = null;
     for (var i = 0; i < headings.length; i++) {
       if (headings[i].getBoundingClientRect().top > LINE) break;
@@ -47,7 +39,7 @@
       current = headings[headings.length - 1];
     }
     var href = current ? "#" + current.id : null;
-    var links = part.querySelectorAll(".contents a, .contents-fold a");
+    var links = document.querySelectorAll(".contents a, .contents-fold a");
     for (var j = 0; j < links.length; j++) {
       if (links[j].getAttribute("href") === href) links[j].setAttribute("aria-current", "location");
       else links[j].removeAttribute("aria-current");

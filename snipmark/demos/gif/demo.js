@@ -6,6 +6,9 @@
 (function () {
   "use strict";
 
+  // 3.4 or 3,4, as the page's language writes it, always in these digits.
+  const numbers = document.documentElement.lang + "-u-nu-latn";
+
   const root = document.querySelector('[data-demo="gif"]');
   if (!root || !window.Demo) return;
   const stage = root.querySelector(".gif-stage");
@@ -197,7 +200,7 @@
     kept.b = b;
     trim.style.setProperty("--a", a.toFixed(4));
     trim.style.setProperty("--b", b.toFixed(4));
-    length.textContent = lengthFormat.replace("%@", ((b - a) * LENGTH).toFixed(1));
+    length.textContent = lengthFormat.replace("%@", ((b - a) * LENGTH).toLocaleString(numbers, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
   }
 
   // The GIF is made again after a change: the spinner, then the new size.

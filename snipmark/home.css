@@ -42,12 +42,7 @@
 }
 .feature-head.centered { justify-items: center; margin-inline: auto; text-align: center; }
 
-:lang(zh-Hant) .feature-head h2,
-:lang(zh-Hans) .feature-head h2,
-:lang(zh-Hant) .hero h1,
-:lang(zh-Hans) .hero h1,
-:lang(zh-Hant) .closing h2,
-:lang(zh-Hans) .closing h2 {
+:lang(zh) :is(.feature-head h2, .hero h1, .closing h2) {
   letter-spacing: 0.005em;
   line-height: 1.22;
   /* Break only between phrases: build.py's heading filter marks where. */
@@ -104,7 +99,7 @@
   color: var(--accent);
 }
 .fact-icon .icon { width: 19px; height: 19px; }
-.fact-title { color: var(--text); font-size: 16px; font-weight: 650; line-height: 1.35; }
+.fact-title { color: var(--text); font-size: 16px; font-weight: 650; line-height: 1.35; hyphens: auto; overflow-wrap: anywhere; }
 .fact-text { color: var(--muted); font-size: 15px; line-height: 1.55; }
 .facts.compact .fact { padding: 13px 16px; border-radius: 16px; }
 .feature-head + .facts { margin-top: 26px; }

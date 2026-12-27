@@ -15,7 +15,10 @@
   display: flex;
   flex-direction: column;
   gap: calc(2 * var(--u));
-  width: calc(210 * var(--u));
+  /* As wide as its longest row, like the app's. */
+  width: max-content;
+  min-width: calc(210 * var(--u));
+  max-width: calc(262 * var(--u));
   flex: none;
   padding: calc(16 * var(--u)) calc(10 * var(--u));
   background: var(--m-sidebar);
@@ -509,14 +512,14 @@
   border-top: calc(0.6 * var(--u)) solid var(--m-line);
   color: var(--m-ink-2);
   font-size: calc(11.5 * var(--u));
-  white-space: nowrap;
+  line-height: 1.25;
   flex: none;
 }
 .gal-footer .icon { width: calc(13 * var(--u)); height: calc(13 * var(--u)); flex: none; }
 .gal-feet { display: grid; flex: 1; min-width: 0; }
 .gal-foot { display: flex; grid-area: 1 / 1; align-items: center; gap: calc(12 * var(--u)); min-width: 0; opacity: 0; transition: opacity 0.3s ease; }
 .gal-foot.is-on { opacity: 1; }
-.gal-keep { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.gal-keep { flex: 1; min-width: 0; text-wrap: balance; }
 .gal-info { font-variant-numeric: tabular-nums; }
 
 /* MARK: An image pinned again, floating above everything */

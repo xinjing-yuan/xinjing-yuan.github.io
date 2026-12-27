@@ -265,8 +265,9 @@
 }
 .rec-side p { margin: 0; }
 .rec-options { display: flex; flex: none; align-items: center; gap: calc(10 * var(--u)); white-space: nowrap; }
-:lang(en) .rec-options { gap: calc(8 * var(--u)); }
-:lang(en) .rec-options .m-check { font-size: calc(10 * var(--u)); }
+/* Only Chinese, Japanese and Korean are short enough for the full size. */
+.rec-options:not(:lang(zh), :lang(ja), :lang(ko)) { flex-wrap: wrap; gap: calc(4 * var(--u)) calc(8 * var(--u)); }
+.rec-options:not(:lang(zh), :lang(ja), :lang(ko)) .m-check { font-size: calc(10 * var(--u)); }
 .rec-engine { position: relative; margin-left: auto; }
 .rec-engine b { font-weight: inherit; }
 .rec-engine-google { display: none; }

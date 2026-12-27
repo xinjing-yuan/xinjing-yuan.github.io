@@ -1,9 +1,8 @@
 /*
-  SnipMark's support page and privacy policy (D-1185 ~ D-1189). Each holds every language (#en, #zh-hant,
-  #zh-hans, D-080); src/scripts/document-language.js shows one. Without JavaScript all three show, one
-  after another.
+  SnipMark's support page and privacy policy (D-1185 ~ D-1189). A page per
+  language (D-1251).
 
-  A language's part: a head (.doc-head: icon, title, a sentence, then the email button or the date), a row
+  A page: a head (.doc-head: icon, title, a sentence, then the email button or the date), a row
   of cards (.doc-band: the support page's steps, the privacy policy's "In short"), then the contents
   beside the text (.doc-columns). build.py writes the contents from the headings twice: .contents beside
   the text in a wide window, .contents-fold (a <details>) above it in a narrow one. snipmark/document.js
@@ -16,22 +15,10 @@
   padding-bottom: clamp(40px, 6vw, 72px);
 }
 
-html[data-language="en"] .document > section:not(#en),
-html[data-language="zh-hant"] .document > section:not(#zh-hant),
-html[data-language="zh-hans"] .document > section:not(#zh-hans) {
-  display: none;
-}
-
-html:not([data-language]) .document > section + section {
-  margin-top: 72px;
-  padding-top: 56px;
-  border-top: 1px solid var(--line);
-}
-
 /* MARK: Head */
 
 .doc-head { max-width: 760px; }
-.doc-icon { width: 76px; height: 76px; margin: 0 0 18px -3px; }
+.doc-icon { width: 76px; height: 76px; margin-block: 0 18px; margin-inline: -3px 0; }
 .doc-head h1 {
   font-size: clamp(34px, 4.6vw, 50px);
   letter-spacing: -0.03em;
@@ -116,7 +103,7 @@ html:not([data-language]) .document > section + section {
   content: counter(step);
   position: absolute;
   top: 19px;
-  right: 20px;
+  inset-inline-end: 20px;
   color: var(--faint);
   font-size: 15px;
   font-weight: 650;
@@ -139,8 +126,8 @@ html:not([data-language]) .document > section + section {
   }
   .doc-card-icon { grid-row: span 2; width: 36px; height: 36px; margin: 0; border-radius: 11px; }
   .doc-card-icon .icon { width: 19px; height: 19px; }
-  .steps h3 { padding-right: 20px; }
-  .steps > li::after { top: 15px; right: 18px; }
+  .steps h3 { padding-inline-end: 20px; }
+  .steps > li::after { top: 15px; inset-inline-end: 18px; }
 }
 
 /* MARK: Contents beside the text */
@@ -167,16 +154,17 @@ html:not([data-language]) .document > section + section {
 .contents-fold ol { margin: 0; padding: 0; list-style: none; }
 .contents a {
   display: block;
-  padding: 5px 10px 5px 14px;
-  border-left: 2px solid var(--line);
+  padding-block: 5px;
+  padding-inline: 14px 10px;
+  border-inline-start: 2px solid var(--line);
   color: var(--muted);
   font-size: 14.5px;
   line-height: 1.4;
 }
-.contents ol ol a { padding-left: 27px; font-size: 14px; }
+.contents ol ol a { padding-inline-start: 27px; font-size: 14px; }
 .contents a:hover { color: var(--text); text-decoration: none; }
 .contents a:focus-visible { outline-offset: -2px; }
-.contents a[aria-current] { border-left-color: var(--accent); color: var(--accent); font-weight: 600; }
+.contents a[aria-current] { border-inline-start-color: var(--accent); color: var(--accent); font-weight: 600; }
 /* The part a marked question group is in. */
 .contents li:has(a[aria-current]) > a:not([aria-current]) { color: var(--text); }
 
@@ -203,10 +191,10 @@ html:not([data-language]) .document > section + section {
 }
 .contents-fold summary::-webkit-details-marker { display: none; }
 .contents-fold summary .icon { width: 18px; height: 18px; color: var(--accent); }
-.contents-fold summary .caret { width: 15px; height: 15px; margin-left: auto; color: var(--muted); transition: transform 0.2s ease; }
+.contents-fold summary .caret { width: 15px; height: 15px; margin-inline-start: auto; color: var(--muted); transition: transform 0.2s ease; }
 .contents-fold details[open] .caret { transform: rotate(180deg); }
 .contents-fold details > ol { padding: 6px 8px 10px; border-top: 1px solid var(--line); }
-.contents-fold ol ol { padding-left: 16px; }
+.contents-fold ol ol { padding-inline-start: 16px; }
 .contents-fold a {
   display: block;
   padding: 8px 10px;
@@ -241,7 +229,7 @@ html:not([data-language]) .document > section + section {
 .doc-body ul,
 .doc-body ol { margin: 0 0 16px; color: var(--text-2); line-height: 1.75; }
 .doc-body ul,
-.doc-body ol { padding-left: 1.3em; }
+.doc-body ol { padding-inline-start: 1.3em; }
 .doc-body li + li { margin-top: 8px; }
 .doc-body li::marker { color: var(--muted); }
 .doc-body a { text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
@@ -260,7 +248,8 @@ html:not([data-language]) .document > section + section {
 .faq summary {
   position: relative;
   display: block;
-  padding: 15px 40px 15px 2px;
+  padding-block: 15px;
+  padding-inline: 2px 40px;
   color: var(--text);
   font-size: 17px;
   font-weight: 600;
@@ -274,7 +263,7 @@ html:not([data-language]) .document > section + section {
   content: "";
   position: absolute;
   top: 22px;
-  right: 10px;
+  inset-inline-end: 10px;
   width: 8px;
   height: 8px;
   border-right: 2px solid var(--muted);
