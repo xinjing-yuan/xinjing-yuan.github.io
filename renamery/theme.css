@@ -1,7 +1,6 @@
 /*
   Renamery's colors on top of assets/site.css, for every Renamery page. From its icon: graphite, white
-  paper and the yellow-orange pencil. Plus the Spanish pages: site.css hides the other languages' header
-  and footer only for en, zh-hant and zh-hans.
+  paper and the yellow-orange pencil.
 */
 
 :root {
@@ -28,10 +27,11 @@
   }
 }
 
+/* Variables and patterns read left to right in every language. */
+[dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+
 .button-primary { box-shadow: 0 6px 18px rgba(217, 72, 15, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
 .button-primary:hover { box-shadow: 0 10px 26px rgba(217, 72, 15, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
-
-html[data-language="es"] .localized:not([lang="es"]) { display: none; }
 
 /* On a phone the bar has no room for the name beside the Features menu and the two icon menus (Spanish
    "Funciones" pushed it under the menu), so only the icon shows; the name stays for screen readers. */

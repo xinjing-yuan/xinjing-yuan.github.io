@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Made by Renamery's website/build.py from its content files. -->
-<html lang="en">
+<html lang="en" data-language="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,58 +10,98 @@
   <title>Renamery Privacy Policy</title>
   <meta name="description" content="Renamery collects no data. Everything happens on your Mac; only place-name lookups, when you use them, go to Apple.">
   <link rel="canonical" href="https://xinjing.app/renamery/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://xinjing.app/renamery/privacy.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://xinjing.app/renamery/privacy-zh-hans.html">
+  <link rel="alternate" hreflang="zh-HK" href="https://xinjing.app/renamery/privacy-zh-hk.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://xinjing.app/renamery/privacy-zh-hant.html">
+  <link rel="alternate" hreflang="fr" href="https://xinjing.app/renamery/privacy-fr.html">
+  <link rel="alternate" hreflang="de" href="https://xinjing.app/renamery/privacy-de.html">
+  <link rel="alternate" hreflang="es" href="https://xinjing.app/renamery/privacy-es.html">
+  <link rel="alternate" hreflang="ja" href="https://xinjing.app/renamery/privacy-ja.html">
+  <link rel="alternate" hreflang="ko" href="https://xinjing.app/renamery/privacy-ko.html">
+  <link rel="alternate" hreflang="th" href="https://xinjing.app/renamery/privacy-th.html">
+  <link rel="alternate" hreflang="vi" href="https://xinjing.app/renamery/privacy-vi.html">
+  <link rel="alternate" hreflang="ms" href="https://xinjing.app/renamery/privacy-ms.html">
+  <link rel="alternate" hreflang="id" href="https://xinjing.app/renamery/privacy-id.html">
+  <link rel="alternate" hreflang="hi" href="https://xinjing.app/renamery/privacy-hi.html">
+  <link rel="alternate" hreflang="it" href="https://xinjing.app/renamery/privacy-it.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://xinjing.app/renamery/privacy-pt.html">
+  <link rel="alternate" hreflang="nl" href="https://xinjing.app/renamery/privacy-nl.html">
+  <link rel="alternate" hreflang="sv" href="https://xinjing.app/renamery/privacy-sv.html">
+  <link rel="alternate" hreflang="nb" href="https://xinjing.app/renamery/privacy-nb.html">
+  <link rel="alternate" hreflang="da" href="https://xinjing.app/renamery/privacy-da.html">
+  <link rel="alternate" hreflang="fi" href="https://xinjing.app/renamery/privacy-fi.html">
+  <link rel="alternate" hreflang="ru" href="https://xinjing.app/renamery/privacy-ru.html">
+  <link rel="alternate" hreflang="pl" href="https://xinjing.app/renamery/privacy-pl.html">
+  <link rel="alternate" hreflang="uk" href="https://xinjing.app/renamery/privacy-uk.html">
+  <link rel="alternate" hreflang="cs" href="https://xinjing.app/renamery/privacy-cs.html">
+  <link rel="alternate" hreflang="sk" href="https://xinjing.app/renamery/privacy-sk.html">
+  <link rel="alternate" hreflang="hr" href="https://xinjing.app/renamery/privacy-hr.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://xinjing.app/renamery/privacy-sr-latn.html">
+  <link rel="alternate" hreflang="hu" href="https://xinjing.app/renamery/privacy-hu.html">
+  <link rel="alternate" hreflang="ro" href="https://xinjing.app/renamery/privacy-ro.html">
+  <link rel="alternate" hreflang="el" href="https://xinjing.app/renamery/privacy-el.html">
+  <link rel="alternate" hreflang="tr" href="https://xinjing.app/renamery/privacy-tr.html">
+  <link rel="alternate" hreflang="ar" href="https://xinjing.app/renamery/privacy-ar.html">
+  <link rel="alternate" hreflang="x-default" href="https://xinjing.app/renamery/privacy.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Renamery Privacy Policy">
   <meta property="og:description" content="Renamery collects no data. Everything happens on your Mac; only place-name lookups, when you use them, go to Apple.">
   <meta property="og:url" content="https://xinjing.app/renamery/privacy.html">
   <link rel="icon" href="icon-256.png?v=6290c214" sizes="256x256" type="image/png">
   <link rel="apple-touch-icon" href="icon-180.png?v=4bd53148">
-  <link rel="stylesheet" href="../assets/site.css?v=2c8b0701">
-  <link rel="stylesheet" href="theme.css?v=26491bd5">
-  <link rel="stylesheet" href="document.css?v=635c702f">
+  <link rel="stylesheet" href="../assets/site.css?v=d8e6cced">
+  <link rel="stylesheet" href="theme.css?v=5b22814a">
+  <link rel="stylesheet" href="document.css?v=6642099a">
   <script>
-    // The support page and the privacy policy hold every language (#en, #zh-hans, #zh-hant, #es). This
-    // shows one at a time: the one in the address (Renamery's Help menu opens support.html#es and the
-    // like; #es-folder-access opens a question in Spanish), else the one chosen in a menu before (kept in
-    // the visitor's own browser), else the browser's. It runs before the page is drawn. Without
-    // JavaScript every language shows, one after another.
+    // The English page is also the one every address without a language lands on. Before it's drawn, this
+    // sends visitors to the page in the language they asked for or prefer:
+    //   #zh-hant or #de in the address (Renamery's Help menu opens support.html#de; support.html#es-folder-access
+    //   opens a question in Spanish),
+    //   else the language they chose in a language menu before (kept in their own browser only, the key the
+    //   whole site shares),
+    //   else the browser's language.
+    // #en keeps English and remembers it, #en-folder-access opens a question in English. Other anchors
+    // (#rules) go along. The same rules as the site's other pages.
     (function () {
-      var key = "xinjing.language", root = document.documentElement;
-      var tags = { "en": "en", "zh-hans": "zh-Hans", "zh-hant": "zh-Hant", "es": "es" };
+      var key = "xinjing.language", pages = {"zh-hans": "privacy-zh-hans.html", "zh-hk": "privacy-zh-hk.html", "zh-hant": "privacy-zh-hant.html", "fr": "privacy-fr.html", "de": "privacy-de.html", "es": "privacy-es.html", "ja": "privacy-ja.html", "ko": "privacy-ko.html", "th": "privacy-th.html", "vi": "privacy-vi.html", "ms": "privacy-ms.html", "id": "privacy-id.html", "hi": "privacy-hi.html", "it": "privacy-it.html", "pt": "privacy-pt.html", "nl": "privacy-nl.html", "sv": "privacy-sv.html", "nb": "privacy-nb.html", "da": "privacy-da.html", "fi": "privacy-fi.html", "ru": "privacy-ru.html", "pl": "privacy-pl.html", "uk": "privacy-uk.html", "cs": "privacy-cs.html", "sk": "privacy-sk.html", "hr": "privacy-hr.html", "sr-latn": "privacy-sr-latn.html", "hu": "privacy-hu.html", "ro": "privacy-ro.html", "el": "privacy-el.html", "tr": "privacy-tr.html", "ar": "privacy-ar.html"};
+      var hash = location.hash.slice(1), low = hash.toLowerCase(), chosen = null;
+      try { chosen = localStorage.getItem(key); } catch (error) {}
+      if (low === "en") {
+        try { localStorage.setItem(key, "en"); } catch (error) {}
+        history.replaceState(null, "", location.pathname + location.search);
+        return;
+      }
+      if (low.indexOf("en-") === 0) return;
+      for (var id in pages) {
+        if (low === id) return go(id, "");
+        if (low.indexOf(id + "-") === 0) return go(id, location.hash);
+      }
+      if (chosen === "en") return;
+      var target = known(chosen) ? chosen : preferred();
+      if (target) go(target, location.hash);
+
+      function go(language, anchor) {
+        location.replace(pages[language] + location.search + anchor);
+      }
+
+      // Only the names above: #constructor must not find something on Object.prototype.
+      function known(name) {
+        return Object.prototype.hasOwnProperty.call(pages, name);
+      }
 
       function preferred() {
         var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+        // Old codes, Norwegian's two spellings, and languages whose readers read one of ours.
+        var same = { "in": "id", "no": "nb", "nn": "nb", "bs": "hr", "sr": "sr-latn", "sh": "sr-latn" };
         for (var i = 0; i < languages.length; i++) {
-          var tag = String(languages[i]).toLowerCase();
-          if (tag === "en" || tag.indexOf("en-") === 0) return "en";
-          if (tag === "zh" || tag.indexOf("zh-") === 0) return /^zh-(tw|hk|mo|hant)\b/.test(tag) ? "zh-hant" : "zh-hans";
-          if (tag === "es" || tag.indexOf("es-") === 0) return "es";
+          var tag = String(languages[i]).toLowerCase(), first = tag.split("-")[0], found = same[first] || first;
+          if (first === "en") return null;
+          if (first === "zh") found = /^zh-(hant-)?(hk|mo)\b/.test(tag) ? "zh-hk" : /^zh-(tw|hant)\b/.test(tag) ? "zh-hant" : "zh-hans";
+          if (known(found)) return found;
         }
-        return "en";
+        return null;
       }
-
-      function show() {
-        var hash = location.hash.slice(1).toLowerCase(), chosen = null, language = null;
-        for (var id in tags) if (hash === id || hash.indexOf(id + "-") === 0) language = id;
-        if (!language) {
-          try { chosen = localStorage.getItem(key); } catch (error) {}
-          var known = chosen !== null && Object.prototype.hasOwnProperty.call(tags, chosen);
-          language = known ? chosen : root.getAttribute("data-language") || preferred();
-        }
-        var changed = language !== root.getAttribute("data-language");
-        root.setAttribute("data-language", language);
-        root.lang = tags[language];
-        var heading = document.querySelector("#" + language + " h1");
-        if (heading) document.title = heading.textContent;
-        return changed;
-      }
-
-      show();
-      document.addEventListener("DOMContentLoaded", show);
-      window.addEventListener("hashchange", function () {
-        // The browser couldn't scroll to a part that was hidden a moment ago.
-        if (show()) window.scrollTo(0, 0);
-      });
     })();
   </script>
   <script src="../assets/site.js?v=679dd86a" defer></script>
@@ -98,7 +138,7 @@
   </svg>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="header-bar localized" lang="en">
+    <div class="header-bar">
       <a class="brand" href="./#en"><img src="icon-256.png?v=6290c214" width="30" height="30" alt=""><span>Renamery</span></a>
       <nav class="header-nav" aria-label="Main navigation">
         <details class="menu features-menu">
@@ -112,14 +152,14 @@
             </ul>
           </div>
         </details>
-        <a class="header-link" href="support.html#en">Support</a>
+        <a class="header-link" href="support.html">Support</a>
         <details class="menu apps-menu">
           <summary><span class="menu-label">More apps</span><svg class="icon apps-glyph" aria-hidden="true" focusable="false"><use href="#i-apps"></use></svg><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
           <div class="menu-panel">
             <ul class="app-list">
               <li><a class="app-item" href="./#en" aria-current="true"><img src="icon-256.png?v=6290c214" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">Renamery</span><span class="app-item-tagline">Batch rename files on your Mac</span></span><svg class="icon app-item-check" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
               <li><a class="app-item" href="../snipmark/#en"><img src="../snipmark/icon-256.png?v=f84606c9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">Capture, annotate and pin, from the menu bar</span></span></a></li>
-              <li><a class="app-item" href="../lingogather/#en"><img src="../assets/apps/lingogather.png?v=483abfa9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">Language learning for Mac, iPhone and iPad</span></span></a></li>
+              <li><a class="app-item" href="../lingogather/#en"><img src="../assets/apps/lingogather.png?v=9c1b648c" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">Language learning for Mac, iPhone and iPad</span></span></a></li>
             </ul>
             <a class="menu-footer" href="../#en">All apps<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
           </div>
@@ -130,136 +170,39 @@
           <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg><span class="visually-hidden">Language </span><span class="language-name">English</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
           <div class="menu-panel">
             <ul class="language-list">
-              <li><a href="#en" lang="en" hreflang="en" data-language="en" aria-current="true">English<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
-              <li><a href="#zh-hans" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a></li>
-              <li><a href="#zh-hant" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></li>
-              <li><a href="#es" lang="es" hreflang="es" data-language="es">Español</a></li>
-            </ul>
-          </div>
-        </details>
-      </div>
-    </div>
-
-    <div class="header-bar localized" lang="zh-Hans">
-      <a class="brand" href="zh-hans.html"><img src="icon-256.png?v=6290c214" width="30" height="30" alt=""><span>Renamery</span></a>
-      <nav class="header-nav" aria-label="主导航">
-        <details class="menu features-menu">
-          <summary><span class="menu-label">功能</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-          <div class="menu-panel">
-            <ul class="feature-list">
-              <li><a href="zh-hans.html#rules"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg>规则</a></li>
-              <li><a href="zh-hans.html#preview"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg>预览和撤销</a></li>
-              <li><a href="zh-hans.html#file-info"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tag"></use></svg>文件信息</a></li>
-              <li><a href="zh-hans.html#organize"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-folder-tree"></use></svg>整理</a></li>
-            </ul>
-          </div>
-        </details>
-        <a class="header-link" href="support.html#zh-hans">支持</a>
-        <details class="menu apps-menu">
-          <summary><span class="menu-label">更多 App</span><svg class="icon apps-glyph" aria-hidden="true" focusable="false"><use href="#i-apps"></use></svg><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-          <div class="menu-panel">
-            <ul class="app-list">
-              <li><a class="app-item" href="zh-hans.html" aria-current="true"><img src="icon-256.png?v=6290c214" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">Renamery</span><span class="app-item-tagline">在 Mac 上批量重新命名文件</span></span><svg class="icon app-item-check" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
-              <li><a class="app-item" href="../snipmark/zh-hans.html"><img src="../snipmark/icon-256.png?v=f84606c9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">在菜单栏截图、标注、贴图</span></span></a></li>
-              <li><a class="app-item" href="../lingogather/zh-hans.html"><img src="../assets/apps/lingogather.png?v=483abfa9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">适用于 Mac、iPhone 和 iPad 的语言学习工具</span></span></a></li>
-            </ul>
-            <a class="menu-footer" href="../zh-hans.html">所有 App<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
-          </div>
-        </details>
-      </nav>
-      <div class="header-end">
-        <details class="menu language-menu">
-          <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg><span class="visually-hidden">语言 </span><span class="language-name">简体中文</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-          <div class="menu-panel">
-            <ul class="language-list">
-              <li><a href="#en" lang="en" hreflang="en" data-language="en">English</a></li>
-              <li><a href="#zh-hans" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans" aria-current="true">简体中文<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
-              <li><a href="#zh-hant" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></li>
-              <li><a href="#es" lang="es" hreflang="es" data-language="es">Español</a></li>
-            </ul>
-          </div>
-        </details>
-      </div>
-    </div>
-
-    <div class="header-bar localized" lang="zh-Hant">
-      <a class="brand" href="zh-hant.html"><img src="icon-256.png?v=6290c214" width="30" height="30" alt=""><span>Renamery</span></a>
-      <nav class="header-nav" aria-label="主導覽">
-        <details class="menu features-menu">
-          <summary><span class="menu-label">功能</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-          <div class="menu-panel">
-            <ul class="feature-list">
-              <li><a href="zh-hant.html#rules"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg>規則</a></li>
-              <li><a href="zh-hant.html#preview"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg>預覽和還原</a></li>
-              <li><a href="zh-hant.html#file-info"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tag"></use></svg>檔案資訊</a></li>
-              <li><a href="zh-hant.html#organize"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-folder-tree"></use></svg>整理</a></li>
-            </ul>
-          </div>
-        </details>
-        <a class="header-link" href="support.html#zh-hant">支援</a>
-        <details class="menu apps-menu">
-          <summary><span class="menu-label">更多 App</span><svg class="icon apps-glyph" aria-hidden="true" focusable="false"><use href="#i-apps"></use></svg><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-          <div class="menu-panel">
-            <ul class="app-list">
-              <li><a class="app-item" href="zh-hant.html" aria-current="true"><img src="icon-256.png?v=6290c214" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">Renamery</span><span class="app-item-tagline">在 Mac 上批次重新命名檔案</span></span><svg class="icon app-item-check" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
-              <li><a class="app-item" href="../snipmark/zh-hant.html"><img src="../snipmark/icon-256.png?v=f84606c9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">在選單列截圖、標註、釘選</span></span></a></li>
-              <li><a class="app-item" href="../lingogather/zh-hant.html"><img src="../assets/apps/lingogather.png?v=483abfa9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">適用於 Mac、iPhone 和 iPad 的語言學習工具</span></span></a></li>
-            </ul>
-            <a class="menu-footer" href="../zh-hant.html">所有 App<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
-          </div>
-        </details>
-      </nav>
-      <div class="header-end">
-        <details class="menu language-menu">
-          <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg><span class="visually-hidden">語言 </span><span class="language-name">繁體中文</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-          <div class="menu-panel">
-            <ul class="language-list">
-              <li><a href="#en" lang="en" hreflang="en" data-language="en">English</a></li>
-              <li><a href="#zh-hans" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a></li>
-              <li><a href="#zh-hant" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant" aria-current="true">繁體中文<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
-              <li><a href="#es" lang="es" hreflang="es" data-language="es">Español</a></li>
-            </ul>
-          </div>
-        </details>
-      </div>
-    </div>
-
-    <div class="header-bar localized" lang="es">
-      <a class="brand" href="es.html"><img src="icon-256.png?v=6290c214" width="30" height="30" alt=""><span>Renamery</span></a>
-      <nav class="header-nav" aria-label="Navegación principal">
-        <details class="menu features-menu">
-          <summary><span class="menu-label">Funciones</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-          <div class="menu-panel">
-            <ul class="feature-list">
-              <li><a href="es.html#rules"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"></use></svg>Reglas</a></li>
-              <li><a href="es.html#preview"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"></use></svg>Vista previa y deshacer</a></li>
-              <li><a href="es.html#file-info"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tag"></use></svg>Datos de archivo</a></li>
-              <li><a href="es.html#organize"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-folder-tree"></use></svg>Organizar</a></li>
-            </ul>
-          </div>
-        </details>
-        <a class="header-link" href="support.html#es">Soporte</a>
-        <details class="menu apps-menu">
-          <summary><span class="menu-label">Más apps</span><svg class="icon apps-glyph" aria-hidden="true" focusable="false"><use href="#i-apps"></use></svg><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-          <div class="menu-panel">
-            <ul class="app-list">
-              <li><a class="app-item" href="es.html" aria-current="true"><img src="icon-256.png?v=6290c214" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">Renamery</span><span class="app-item-tagline">Renombra archivos en lote en tu Mac</span></span><svg class="icon app-item-check" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
-              <li><a class="app-item" href="../snipmark/#en"><img src="../snipmark/icon-256.png?v=f84606c9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">SnipMark</span><span class="app-item-tagline">Captura, anota y fija imágenes desde la barra de menús</span></span></a></li>
-              <li><a class="app-item" href="../lingogather/#en"><img src="../assets/apps/lingogather.png?v=483abfa9" width="40" height="40" alt=""><span class="app-item-text"><span class="app-item-name">LingoGather</span><span class="app-item-tagline">Aprendizaje de idiomas para Mac, iPhone y iPad</span></span></a></li>
-            </ul>
-            <a class="menu-footer" href="../#en">Todas las apps<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
-          </div>
-        </details>
-      </nav>
-      <div class="header-end">
-        <details class="menu language-menu">
-          <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"></use></svg><span class="visually-hidden">Idioma </span><span class="language-name">Español</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-          <div class="menu-panel">
-            <ul class="language-list">
-              <li><a href="#en" lang="en" hreflang="en" data-language="en">English</a></li>
-              <li><a href="#zh-hans" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a></li>
-              <li><a href="#zh-hant" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></li>
-              <li><a href="#es" lang="es" hreflang="es" data-language="es" aria-current="true">Español<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
+              <li><a href="privacy.html#en" lang="en" hreflang="en" data-language="en" aria-current="true">English<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></a></li>
+              <li><a href="privacy-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh-hans">简体中文</a></li>
+              <li><a href="privacy-zh-hk.html" lang="zh-HK" hreflang="zh-HK" data-language="zh-hk">繁體中文（香港）</a></li>
+              <li><a href="privacy-zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" data-language="zh-hant">繁體中文</a></li>
+              <li><a href="privacy-fr.html" lang="fr" hreflang="fr" data-language="fr">Français</a></li>
+              <li><a href="privacy-de.html" lang="de" hreflang="de" data-language="de">Deutsch</a></li>
+              <li><a href="privacy-es.html" lang="es" hreflang="es" data-language="es">Español</a></li>
+              <li><a href="privacy-ja.html" lang="ja" hreflang="ja" data-language="ja">日本語</a></li>
+              <li><a href="privacy-ko.html" lang="ko" hreflang="ko" data-language="ko">한국어</a></li>
+              <li><a href="privacy-th.html" lang="th" hreflang="th" data-language="th">ไทย</a></li>
+              <li><a href="privacy-vi.html" lang="vi" hreflang="vi" data-language="vi">Tiếng Việt</a></li>
+              <li><a href="privacy-ms.html" lang="ms" hreflang="ms" data-language="ms">Bahasa Melayu</a></li>
+              <li><a href="privacy-id.html" lang="id" hreflang="id" data-language="id">Bahasa Indonesia</a></li>
+              <li><a href="privacy-hi.html" lang="hi" hreflang="hi" data-language="hi">हिन्दी</a></li>
+              <li><a href="privacy-it.html" lang="it" hreflang="it" data-language="it">Italiano</a></li>
+              <li><a href="privacy-pt.html" lang="pt-BR" hreflang="pt-BR" data-language="pt">Português</a></li>
+              <li><a href="privacy-nl.html" lang="nl" hreflang="nl" data-language="nl">Nederlands</a></li>
+              <li><a href="privacy-sv.html" lang="sv" hreflang="sv" data-language="sv">Svenska</a></li>
+              <li><a href="privacy-nb.html" lang="nb" hreflang="nb" data-language="nb">Norsk bokmål</a></li>
+              <li><a href="privacy-da.html" lang="da" hreflang="da" data-language="da">Dansk</a></li>
+              <li><a href="privacy-fi.html" lang="fi" hreflang="fi" data-language="fi">Suomi</a></li>
+              <li><a href="privacy-ru.html" lang="ru" hreflang="ru" data-language="ru">Русский</a></li>
+              <li><a href="privacy-pl.html" lang="pl" hreflang="pl" data-language="pl">Polski</a></li>
+              <li><a href="privacy-uk.html" lang="uk" hreflang="uk" data-language="uk">Українська</a></li>
+              <li><a href="privacy-cs.html" lang="cs" hreflang="cs" data-language="cs">Čeština</a></li>
+              <li><a href="privacy-sk.html" lang="sk" hreflang="sk" data-language="sk">Slovenčina</a></li>
+              <li><a href="privacy-hr.html" lang="hr" hreflang="hr" data-language="hr">Hrvatski</a></li>
+              <li><a href="privacy-sr-latn.html" lang="sr-Latn" hreflang="sr-Latn" data-language="sr-latn">Srpski</a></li>
+              <li><a href="privacy-hu.html" lang="hu" hreflang="hu" data-language="hu">Magyar</a></li>
+              <li><a href="privacy-ro.html" lang="ro" hreflang="ro" data-language="ro">Română</a></li>
+              <li><a href="privacy-el.html" lang="el" hreflang="el" data-language="el">Ελληνικά</a></li>
+              <li><a href="privacy-tr.html" lang="tr" hreflang="tr" data-language="tr">Türkçe</a></li>
+              <li><a href="privacy-ar.html" lang="ar" hreflang="ar" data-language="ar">العربية</a></li>
             </ul>
           </div>
         </details>
@@ -269,12 +212,12 @@
   </header>
   <main id="main" tabindex="-1">
     <div class="document document-privacy wrap">
-<section id="en" lang="en">
+<section id="en">
   <header class="doc-head">
     <img class="doc-icon" src="icon-256.png?v=6290c214" width="76" height="76" alt="">
     <h1>Renamery Privacy Policy</h1>
     <p class="doc-lead">Renamery, a batch file renamer for macOS by xinjing, collects no data.</p>
-    <p class="doc-date">Effective December 11, 2026</p>
+    <p class="doc-date">Effective January 1, 2027</p>
   </header>
 
   <section class="doc-band" aria-labelledby="en-in-short">
@@ -339,7 +282,7 @@
       <p>Renamery runs in Apple’s App Sandbox and works only with the files and folders you give it. What it keeps, it keeps on your Mac, in its own sandbox container:</p>
       <dl class="terms">
         <dt>Your files</dt>
-        <dd>Renamery reads the names of the items you add and, when a rule or the sort order needs it, information inside them: dates, a photo’s EXIF and location, video and audio details, document properties, Spotlight attributes such as Finder tags, and the text in images and PDFs. It uses this to show the new names and doesn’t keep it, except for the place names below. Files are changed only when you click Rename, and only their names and, if you choose, their folders; Copy to a Folder leaves the originals as they are. Unless you turn off Remember original names in Settings, each renamed item also keeps its old name in an extended attribute on the item itself.</dd>
+        <dd>Renamery reads the names of the items you add and, when a rule or the sort order needs it, information inside them: dates, a photo’s EXIF and location, video and audio details, document properties, Spotlight attributes such as Finder tags, and the text in images and PDFs. It uses this to show the new names and doesn’t keep it, except for the place names below. Files are changed only when you click Rename: their names and, if you choose, their folders. Changing an extension to another format of the same kind also makes a converted file beside the original, on your Mac. Conversion never changes an original, and Copy to a Folder leaves the originals as they are. Unless you turn off Remember original names in Settings, each renamed item also keeps its old name in an extended attribute on the item itself.</dd>
 
         <dt>Rules, presets and settings</dt>
         <dd>The rules you set up, the presets you save, counters that continue from one rename to the next, and your settings. A preset you export is a file you save where you choose.</dd>
@@ -381,352 +324,13 @@
     </div>
   </div>
 </section>
-
-<section id="zh-hans" lang="zh-Hans">
-  <header class="doc-head">
-    <img class="doc-icon" src="icon-256.png?v=6290c214" width="76" height="76" alt="">
-    <h1>Renamery 隐私政策</h1>
-    <p class="doc-lead">Renamery 是 xinjing 开发的 macOS 批量重新命名工具，不收集任何数据。</p>
-    <p class="doc-date">2026 年 12 月 11 日起生效</p>
-  </header>
-
-  <section class="doc-band" aria-labelledby="zh-hans-in-short">
-    <h2 id="zh-hans-in-short">简单来说</h2>
-    <ul class="doc-cards">
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"></use></svg></span>
-        <h3>一切都在你的 Mac 上完成</h3>
-        <p>你的文件、文件名、规则和重新命名历史记录都留在你的 Mac 上。</p>
-      </li>
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye-off"></use></svg></span>
-        <h3>不收集、不追踪、没有广告</h3>
-        <p>没有统计分析、广告、追踪或崩溃报告代码，也没有账户。</p>
-      </li>
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cpu"></use></svg></span>
-        <h3>文字在你的 Mac 上识别</h3>
-        <p>图片和 PDF 里的文字和条码，用 Apple 的 Vision 在你的 Mac 上读取。</p>
-      </li>
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-place"></use></svg></span>
-        <h3>唯一的例外：地名</h3>
-        <p>只有用到地点变量时，照片取整后的位置才会发给 Apple，用来查询地名。</p>
-      </li>
-    </ul>
-  </section>
-
-  <div class="doc-columns">
-    <nav class="contents" aria-label="目录">
-      <p class="contents-title" aria-hidden="true">目录</p>
-      <ol>
-        <li><a href="#zh-hans-on-your-mac">留在你 Mac 上的内容</a></li>
-        <li><a href="#zh-hans-places">地名</a></li>
-        <li><a href="#zh-hans-recognition">文字和条码识别</a></li>
-        <li><a href="#zh-hans-does-not">Renamery 不做的事</a></li>
-        <li><a href="#zh-hans-testflight">通过 TestFlight 参加测试</a></li>
-        <li><a href="#zh-hans-crash-reports">来自 Apple 的崩溃报告</a></li>
-        <li><a href="#zh-hans-children">儿童</a></li>
-        <li><a href="#zh-hans-changes">变更</a></li>
-        <li><a href="#zh-hans-contact">联系我们</a></li>
-      </ol>
-    </nav>
-    <nav class="contents-fold" aria-label="目录">
-      <details>
-        <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>目录</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-        <ol>
-          <li><a href="#zh-hans-on-your-mac">留在你 Mac 上的内容</a></li>
-          <li><a href="#zh-hans-places">地名</a></li>
-          <li><a href="#zh-hans-recognition">文字和条码识别</a></li>
-          <li><a href="#zh-hans-does-not">Renamery 不做的事</a></li>
-          <li><a href="#zh-hans-testflight">通过 TestFlight 参加测试</a></li>
-          <li><a href="#zh-hans-crash-reports">来自 Apple 的崩溃报告</a></li>
-          <li><a href="#zh-hans-children">儿童</a></li>
-          <li><a href="#zh-hans-changes">变更</a></li>
-          <li><a href="#zh-hans-contact">联系我们</a></li>
-        </ol>
-      </details>
-    </nav>
-    <div class="doc-body">
-      <h2 id="zh-hans-on-your-mac">留在你 Mac 上的内容</h2>
-      <p>Renamery 运行在 Apple 的 App 沙盒里，只处理你交给它的文件和文件夹。它保存的东西都存在你的 Mac 上、它自己的沙盒容器里：</p>
-      <dl class="terms">
-        <dt>你的文件</dt>
-        <dd>Renamery 读取你添加的项目的名称；当规则或排序需要时，也读取文件里的信息：日期、照片的 EXIF 和位置、视频和音频信息、文档属性、访达标签等聚焦属性，以及图片和 PDF 里的文字。这些信息只用来显示新名称，不会保存，下面说的地名除外。只有在你点按“重新命名”时文件才会被更改，而且只改名称，以及你选择时所在的文件夹；“拷贝到文件夹”不会改动原文件。除非你在“设置”中关闭“记住原始名称”，每个改过名的项目还会把原来的名称记在它自己的扩展属性里。</dd>
-
-        <dt>规则、预置和设置</dt>
-        <dd>你设置的规则、存储的预置、跨批次接着数的计数器，以及你的设置。导出的预置是你自己选位置存储的文件。</dd>
-
-        <dt>重新命名历史记录</dt>
-        <dd>为了能撤销，Renamery 会记录每一批：新旧名称和项目所在的位置。它保留最近 200 批。</dd>
-
-        <dt>原始名称</dt>
-        <dd>Renamery 会把每个项目第一次被改名前的名称存进文件本身的扩展属性，“恢复原始名称”才能把它找回来。这项功能默认打开，可以在设置里关闭“记住原始名称”。这个属性跟着文件走。</dd>
-
-        <dt>文件夹访问权限</dt>
-        <dd>你允许 Renamery 更改的文件夹以安全范围书签的形式记住。设置里列出了它们，你可以移除其中任何一个。</dd>
-      </dl>
-
-      <h2 id="zh-hans-places">地名</h2>
-      <p>这是 Renamery 唯一会联网的情况。当名称模板或子文件夹模式用到地点变量，比如 <code>{place}</code> 或 <code>{place:city}</code>，Renamery 会读取每张照片或每段视频里记录的位置，取整到约 100 米（0.001°），连同你选的语言一起发给 Apple 的地理编码服务（Core Location 的 CLGeocoder），以取得地名。不会发送文件的其他任何信息，Renamery 也不会发送任何东西给我们。</p>
-      <p>查询结果缓存在你 Mac 上 Renamery 的容器里，同一个地点不会重复查询。Apple 收到的信息适用 Apple 的隐私政策。如果你不用地点变量，任何位置都不会离开你的 Mac。</p>
-
-      <h2 id="zh-hans-recognition">文字和条码识别</h2>
-      <p><code>{text}</code>、<code>{match}</code> 和 <code>{barcode}</code> 变量用 Apple 的 Vision 框架在你的 Mac 上读取图片和 PDF 的第一页，不会上传任何东西。识别结果只在 Renamery 打开期间保存在内存里，只用来填写你放在规则里的变量。</p>
-
-      <h2 id="zh-hans-does-not">Renamery 不做的事</h2>
-      <p>Renamery 不包含任何统计分析、广告、追踪或崩溃报告代码，也没有账户。它不使用 AI 服务，也不会自己编名称。我们不会接收、出售或分享任何关于你或你文件的信息。</p>
-
-      <h2 id="zh-hans-testflight">通过 TestFlight 参加测试</h2>
-      <p>如果你通过 Apple 的 TestFlight 测试 Renamery 的测试版，Apple 可能会把 TestFlight 为开发者收集的信息提供给我们，例如崩溃报告、你选择发送的反馈和截图，以及测试版的安装和使用次数。这些信息适用 Apple 的 TestFlight 条款和隐私政策；我们只用它来改进 Renamery。</p>
-
-      <h2 id="zh-hans-crash-reports">来自 Apple 的崩溃报告</h2>
-      <p>如果你选择了与 App 开发者共享分析数据（“系统设置”›“隐私与安全性”›“分析与改进”›“与 App 开发者共享”），Apple 可能会向我们提供 Renamery 的崩溃报告和匿名使用统计。这些信息适用 Apple 的隐私政策；我们只用它来修复问题。</p>
-
-      <h2 id="zh-hans-children">儿童</h2>
-      <p>Renamery 不收集任何人的信息，包括儿童。</p>
-
-      <h2 id="zh-hans-changes">变更</h2>
-      <p>如果本政策有变更，新版本会以新的日期发布在本页。</p>
-
-      <h2 id="zh-hans-contact">联系我们</h2>
-      <p>有关隐私的问题：<a href="mailto:support@xinjing.app">support@xinjing.app</a>。</p>
-    </div>
-  </div>
-</section>
-
-<section id="zh-hant" lang="zh-Hant">
-  <header class="doc-head">
-    <img class="doc-icon" src="icon-256.png?v=6290c214" width="76" height="76" alt="">
-    <h1>Renamery 隱私權政策</h1>
-    <p class="doc-lead">Renamery 是 xinjing 開發的 macOS 批次重新命名工具，不收集任何資料。</p>
-    <p class="doc-date">2026 年 12 月 11 日起生效</p>
-  </header>
-
-  <section class="doc-band" aria-labelledby="zh-hant-in-short">
-    <h2 id="zh-hant-in-short">簡單來說</h2>
-    <ul class="doc-cards">
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"></use></svg></span>
-        <h3>一切都在你的 Mac 上完成</h3>
-        <p>你的檔案、檔名、規則和重新命名記錄都留在你的 Mac 上。</p>
-      </li>
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye-off"></use></svg></span>
-        <h3>不收集、不追蹤、沒有廣告</h3>
-        <p>沒有分析、廣告、追蹤或當機報告程式碼，也沒有帳號。</p>
-      </li>
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cpu"></use></svg></span>
-        <h3>文字在你的 Mac 上辨識</h3>
-        <p>圖片和 PDF 裡的文字和條碼，用 Apple 的 Vision 在你的 Mac 上讀取。</p>
-      </li>
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-place"></use></svg></span>
-        <h3>唯一的例外：地名</h3>
-        <p>只有用到地點變數時，照片取整後的位置才會傳給 Apple，用來查詢地名。</p>
-      </li>
-    </ul>
-  </section>
-
-  <div class="doc-columns">
-    <nav class="contents" aria-label="目錄">
-      <p class="contents-title" aria-hidden="true">目錄</p>
-      <ol>
-        <li><a href="#zh-hant-on-your-mac">留在你 Mac 上的內容</a></li>
-        <li><a href="#zh-hant-places">地名</a></li>
-        <li><a href="#zh-hant-recognition">文字和條碼辨識</a></li>
-        <li><a href="#zh-hant-does-not">Renamery 不做的事</a></li>
-        <li><a href="#zh-hant-testflight">透過 TestFlight 參加測試</a></li>
-        <li><a href="#zh-hant-crash-reports">來自 Apple 的當機報告</a></li>
-        <li><a href="#zh-hant-children">兒童</a></li>
-        <li><a href="#zh-hant-changes">變更</a></li>
-        <li><a href="#zh-hant-contact">聯絡我們</a></li>
-      </ol>
-    </nav>
-    <nav class="contents-fold" aria-label="目錄">
-      <details>
-        <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>目錄</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-        <ol>
-          <li><a href="#zh-hant-on-your-mac">留在你 Mac 上的內容</a></li>
-          <li><a href="#zh-hant-places">地名</a></li>
-          <li><a href="#zh-hant-recognition">文字和條碼辨識</a></li>
-          <li><a href="#zh-hant-does-not">Renamery 不做的事</a></li>
-          <li><a href="#zh-hant-testflight">透過 TestFlight 參加測試</a></li>
-          <li><a href="#zh-hant-crash-reports">來自 Apple 的當機報告</a></li>
-          <li><a href="#zh-hant-children">兒童</a></li>
-          <li><a href="#zh-hant-changes">變更</a></li>
-          <li><a href="#zh-hant-contact">聯絡我們</a></li>
-        </ol>
-      </details>
-    </nav>
-    <div class="doc-body">
-      <h2 id="zh-hant-on-your-mac">留在你 Mac 上的內容</h2>
-      <p>Renamery 在 Apple 的 App 沙盒裡執行，只處理你交給它的檔案和檔案夾。它保存的東西都存在你的 Mac 上、它自己的沙盒容器裡：</p>
-      <dl class="terms">
-        <dt>你的檔案</dt>
-        <dd>Renamery 讀取你加入的項目的名稱；當規則或排序需要時，也讀取檔案裡的資訊：日期、照片的 EXIF 和位置、影片和音訊資訊、文件屬性、Finder 標籤等 Spotlight 屬性，以及圖片和 PDF 裡的文字。這些資訊只用來顯示新名稱，不會保存，下面說的地名除外。只有在你按下「重新命名」時檔案才會被更改，而且只改名稱，以及你選擇時所在的檔案夾；「拷貝到檔案夾」不會改動原始檔。除非你在「設定」裡關閉「記住原始名稱」，每個改過名的項目還會把原來的名稱記在它自己的延伸屬性裡。</dd>
-
-        <dt>規則、預設組和設定</dt>
-        <dd>你設定的規則、儲存的預設組、跨批次接著數的計數器，以及你的設定。輸出的預設組是你自己選位置儲存的檔案。</dd>
-
-        <dt>重新命名記錄</dt>
-        <dd>為了能還原，Renamery 會記錄每一批：新舊名稱和項目所在的位置。它保留最近 200 批。</dd>
-
-        <dt>原始名稱</dt>
-        <dd>Renamery 會把每個項目第一次被改名前的名稱存進檔案本身的延伸屬性，「回復原始名稱」才能把它找回來。這項功能預設打開，可以在「設定」裡關閉「記住原始名稱」。這個屬性跟著檔案走。</dd>
-
-        <dt>檔案夾取用權限</dt>
-        <dd>你允許 Renamery 更改的檔案夾以安全範圍書籤的形式記住。設定裡列出了它們，你可以移除其中任何一個。</dd>
-      </dl>
-
-      <h2 id="zh-hant-places">地名</h2>
-      <p>這是 Renamery 唯一會連上網路的情況。當名稱樣板或子檔案夾模式用到地點變數，例如 <code>{place}</code> 或 <code>{place:city}</code>，Renamery 會讀取每張照片或每段影片裡記錄的位置，取整到約 100 公尺（0.001°），連同你選的語言一起傳給 Apple 的地理編碼服務（Core Location 的 CLGeocoder），以取得地名。不會傳送檔案的其他任何資訊，Renamery 也不會傳送任何東西給我們。</p>
-      <p>查詢結果快取在你 Mac 上 Renamery 的容器裡，同一個地點不會重複查詢。Apple 收到的資訊適用 Apple 的隱私權政策。如果你不用地點變數，任何位置都不會離開你的 Mac。</p>
-
-      <h2 id="zh-hant-recognition">文字和條碼辨識</h2>
-      <p><code>{text}</code>、<code>{match}</code> 和 <code>{barcode}</code> 變數用 Apple 的 Vision 框架在你的 Mac 上讀取圖片和 PDF 的第一頁，不會上傳任何東西。辨識結果只在 Renamery 開著時保存在記憶體裡，只用來填寫你放在規則裡的變數。</p>
-
-      <h2 id="zh-hant-does-not">Renamery 不做的事</h2>
-      <p>Renamery 不包含任何分析、廣告、追蹤或當機報告程式碼，也沒有帳號。它不使用 AI 服務，也不會自己編名稱。我們不會接收、出售或分享任何關於你或你檔案的資訊。</p>
-
-      <h2 id="zh-hant-testflight">透過 TestFlight 參加測試</h2>
-      <p>如果你透過 Apple 的 TestFlight 測試 Renamery 的測試版，Apple 可能會把 TestFlight 為開發者收集的資訊提供給我們，例如當機報告、你選擇傳送的意見回饋和截圖，以及測試版的安裝和使用次數。這些資訊適用 Apple 的 TestFlight 條款和隱私權政策；我們只用它來改進 Renamery。</p>
-
-      <h2 id="zh-hant-crash-reports">來自 Apple 的當機報告</h2>
-      <p>如果你選擇了與 App 開發者分享分析資料（「系統設定」›「隱私權與安全性」›「分析與改進」›「與 App 開發者分享」），Apple 可能會提供我們 Renamery 的當機報告和匿名使用統計。這些資訊適用 Apple 的隱私權政策；我們只用它來修正問題。</p>
-
-      <h2 id="zh-hant-children">兒童</h2>
-      <p>Renamery 不收集任何人的資訊，包括兒童。</p>
-
-      <h2 id="zh-hant-changes">變更</h2>
-      <p>如果本政策有變更，新版本會以新的日期公布在本頁。</p>
-
-      <h2 id="zh-hant-contact">聯絡我們</h2>
-      <p>有關隱私的問題：<a href="mailto:support@xinjing.app">support@xinjing.app</a>。</p>
-    </div>
-  </div>
-</section>
-
-<section id="es" lang="es">
-  <header class="doc-head">
-    <img class="doc-icon" src="icon-256.png?v=6290c214" width="76" height="76" alt="">
-    <h1>Política de privacidad de Renamery</h1>
-    <p class="doc-lead">Renamery, una app de xinjing para renombrar archivos en lote en macOS, no recopila datos.</p>
-    <p class="doc-date">En vigor desde el 11 de diciembre de 2026</p>
-  </header>
-
-  <section class="doc-band" aria-labelledby="es-in-short">
-    <h2 id="es-in-short">En resumen</h2>
-    <ul class="doc-cards">
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-laptop"></use></svg></span>
-        <h3>Todo ocurre en tu Mac</h3>
-        <p>Tus archivos, sus nombres, tus reglas y el historial de renombrado se quedan en tu Mac.</p>
-      </li>
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye-off"></use></svg></span>
-        <h3>Sin recopilar, sin rastrear, sin anuncios</h3>
-        <p>Sin código de analíticas, publicidad, rastreo ni informes de fallos, y sin cuentas.</p>
-      </li>
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cpu"></use></svg></span>
-        <h3>El texto se reconoce en tu Mac</h3>
-        <p>El texto y los códigos de imágenes y PDF se leen con Vision de Apple, en tu Mac.</p>
-      </li>
-      <li class="doc-card">
-        <span class="doc-card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-place"></use></svg></span>
-        <h3>Una excepción: los lugares</h3>
-        <p>Solo si usas una variable de lugar, la ubicación redondeada de una foto va a Apple para saber su nombre.</p>
-      </li>
-    </ul>
-  </section>
-
-  <div class="doc-columns">
-    <nav class="contents" aria-label="En esta página">
-      <p class="contents-title" aria-hidden="true">En esta página</p>
-      <ol>
-        <li><a href="#es-on-your-mac">Lo que se queda en tu Mac</a></li>
-        <li><a href="#es-places">Nombres de lugares</a></li>
-        <li><a href="#es-recognition">Reconocimiento de texto y códigos</a></li>
-        <li><a href="#es-does-not">Lo que Renamery no hace</a></li>
-        <li><a href="#es-testflight">Pruebas beta con TestFlight</a></li>
-        <li><a href="#es-crash-reports">Informes de fallos de Apple</a></li>
-        <li><a href="#es-children">Niños</a></li>
-        <li><a href="#es-changes">Cambios</a></li>
-        <li><a href="#es-contact">Contacto</a></li>
-      </ol>
-    </nav>
-    <nav class="contents-fold" aria-label="En esta página">
-      <details>
-        <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><span>En esta página</span><svg class="icon caret" aria-hidden="true" focusable="false"><use href="#i-chevron-down"></use></svg></summary>
-        <ol>
-          <li><a href="#es-on-your-mac">Lo que se queda en tu Mac</a></li>
-          <li><a href="#es-places">Nombres de lugares</a></li>
-          <li><a href="#es-recognition">Reconocimiento de texto y códigos</a></li>
-          <li><a href="#es-does-not">Lo que Renamery no hace</a></li>
-          <li><a href="#es-testflight">Pruebas beta con TestFlight</a></li>
-          <li><a href="#es-crash-reports">Informes de fallos de Apple</a></li>
-          <li><a href="#es-children">Niños</a></li>
-          <li><a href="#es-changes">Cambios</a></li>
-          <li><a href="#es-contact">Contacto</a></li>
-        </ol>
-      </details>
-    </nav>
-    <div class="doc-body">
-      <h2 id="es-on-your-mac">Lo que se queda en tu Mac</h2>
-      <p>Renamery funciona dentro del App Sandbox de Apple y solo trabaja con los archivos y carpetas que le das. Lo que guarda, lo guarda en tu Mac, en su propio contenedor:</p>
-      <dl class="terms">
-        <dt>Tus archivos</dt>
-        <dd>Renamery lee los nombres de los ítems que añades y, cuando una regla o el orden lo necesitan, datos que contienen: fechas, el EXIF y la ubicación de una foto, datos de vídeo y audio, propiedades de documentos, atributos de Spotlight como las etiquetas del Finder, y el texto de imágenes y PDF. Los usa para mostrar los nombres nuevos y no los guarda, salvo los nombres de lugares que se explican abajo. Los archivos solo cambian cuando haces clic en Renombrar, y solo cambian su nombre y, si lo eliges, su carpeta; Copiar en una carpeta deja los originales como están. Salvo que desactives Recordar nombres originales en Ajustes, cada ítem renombrado guarda además su nombre anterior en un atributo extendido del propio ítem.</dd>
-
-        <dt>Reglas, preajustes y ajustes</dt>
-        <dd>Las reglas que configuras, los preajustes que guardas, los contadores que siguen de un renombrado al siguiente y tus ajustes. Un preajuste que exportas es un archivo que guardas donde quieras.</dd>
-
-        <dt>Historial de renombrado</dt>
-        <dd>Para que puedas deshacer, Renamery guarda un registro de cada lote: los nombres antiguos y nuevos y dónde están los ítems. Conserva los últimos 200 lotes.</dd>
-
-        <dt>Nombres originales</dt>
-        <dd>Renamery guarda el nombre que tenía cada ítem antes de su primer renombrado en un atributo extendido del propio archivo, para que Restaurar nombres originales pueda recuperarlo. Está activado salvo que desactives Recordar nombres originales en Ajustes. El atributo se queda con el archivo.</dd>
-
-        <dt>Acceso a carpetas</dt>
-        <dd>Las carpetas que permites cambiar a Renamery se recuerdan como marcadores con ámbito de seguridad. Ajustes las muestra y puedes quitar cualquiera.</dd>
-      </dl>
-
-      <h2 id="es-places">Nombres de lugares</h2>
-      <p>Es la única vez que Renamery usa internet. Cuando una Plantilla de nombre o un patrón de subcarpetas usa una variable de lugar, como <code>{place}</code> o <code>{place:city}</code>, Renamery lee la ubicación guardada en cada foto o vídeo, la redondea a unos 100 metros (0,001°) y la envía, con el idioma que elegiste, al servicio de geocodificación de Apple (CLGeocoder de Core Location) para obtener el nombre del lugar. No se envía nada más del archivo, y Renamery no nos envía nada a nosotros.</p>
-      <p>Los resultados se guardan en caché en el contenedor de Renamery en tu Mac, para no buscar dos veces el mismo lugar. La política de privacidad de Apple cubre lo que recibe Apple. Si no usas variables de lugar, ninguna ubicación sale de tu Mac.</p>
-
-      <h2 id="es-recognition">Reconocimiento de texto y códigos</h2>
-      <p>Las variables <code>{text}</code>, <code>{match}</code> y <code>{barcode}</code> leen imágenes y la primera página de los PDF con el framework Vision de Apple, en tu Mac. No se sube nada. Lo reconocido se guarda solo en memoria mientras Renamery está abierta, y solo se usa para rellenar las variables que pones en tus reglas.</p>
-
-      <h2 id="es-does-not">Lo que Renamery no hace</h2>
-      <p>Renamery no contiene código de analíticas, publicidad, rastreo ni informes de fallos, y no tiene cuentas. No usa servicios de IA ni se inventa nombres. No recibimos, vendemos ni compartimos información sobre ti ni sobre tus archivos.</p>
-
-      <h2 id="es-testflight">Pruebas beta con TestFlight</h2>
-      <p>Si pruebas una beta de Renamery con TestFlight de Apple, Apple puede compartir con nosotros lo que TestFlight recopila para los desarrolladores, como informes de fallos, los comentarios y capturas que decidas enviar, e información sobre instalaciones y sesiones de la beta. Los términos y la política de privacidad de TestFlight de Apple cubren esa información; solo la usamos para mejorar Renamery.</p>
-
-      <h2 id="es-crash-reports">Informes de fallos de Apple</h2>
-      <p>Si elegiste compartir análisis con los desarrolladores de apps (Ajustes del Sistema › Privacidad y seguridad › Análisis y mejoras › Compartir con desarrolladores de apps), Apple puede darnos informes de fallos y estadísticas de uso anónimas de Renamery. La política de privacidad de Apple cubre esa información; solo la usamos para corregir problemas.</p>
-
-      <h2 id="es-children">Niños</h2>
-      <p>Renamery no recopila información de nadie, tampoco de niños.</p>
-
-      <h2 id="es-changes">Cambios</h2>
-      <p>Si esta política cambia, la nueva versión aparecerá en esta página con una nueva fecha.</p>
-
-      <h2 id="es-contact">Contacto</h2>
-      <p>Preguntas sobre privacidad: <a href="mailto:support@xinjing.app">support@xinjing.app</a>.</p>
-    </div>
-  </div>
-</section>
     </div>
 
   </main>
   <footer class="site-footer">
-    <div class="footer-inner localized" lang="en">
-    <section class="other-apps" aria-labelledby="other-apps-en">
-      <h2 id="other-apps-en">Other apps from xinjing</h2>
+    <div class="footer-inner">
+    <section class="other-apps" aria-labelledby="other-apps-title">
+      <h2 id="other-apps-title">Other apps from xinjing</h2>
       <div class="other-app-cards">
         <a class="other-app" href="../snipmark/#en">
           <img src="../snipmark/icon-256.png?v=f84606c9" width="64" height="64" alt="" loading="lazy">
@@ -734,7 +338,7 @@
           <span class="other-app-more">Learn more<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>
         <a class="other-app" href="../lingogather/#en">
-          <img src="../assets/apps/lingogather.png?v=483abfa9" width="64" height="64" alt="" loading="lazy">
+          <img src="../assets/apps/lingogather.png?v=9c1b648c" width="64" height="64" alt="" loading="lazy">
           <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">Language learning for Mac, iPhone and iPad</span></span>
           <span class="other-app-more">Learn more<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
         </a>
@@ -743,94 +347,10 @@
       <div class="footer-bar">
         <a class="brand" href="./#en"><img src="icon-256.png?v=6290c214" width="24" height="24" alt="" loading="lazy"><span>Renamery</span></a>
         <nav class="footer-links" aria-label="Footer">
-          <a href="support.html#en">Support</a>
-          <a href="privacy.html#en" aria-current="page">Privacy Policy</a>
+          <a href="support.html">Support</a>
+          <a href="privacy.html" aria-current="page">Privacy Policy</a>
           <a href="mailto:support@xinjing.app">support@xinjing.app</a>
           <a href="../#en">All apps</a>
-        </nav>
-        <p class="copyright">© 2026 xinjing</p>
-      </div>
-    </div>
-
-    <div class="footer-inner localized" lang="zh-Hans">
-    <section class="other-apps" aria-labelledby="other-apps-zh-hans">
-      <h2 id="other-apps-zh-hans">来自 xinjing 的其他 App</h2>
-      <div class="other-app-cards">
-        <a class="other-app" href="../snipmark/zh-hans.html">
-          <img src="../snipmark/icon-256.png?v=f84606c9" width="64" height="64" alt="" loading="lazy">
-          <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">在菜单栏截图、标注、贴图</span></span>
-          <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
-        </a>
-        <a class="other-app" href="../lingogather/zh-hans.html">
-          <img src="../assets/apps/lingogather.png?v=483abfa9" width="64" height="64" alt="" loading="lazy">
-          <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">适用于 Mac、iPhone 和 iPad 的语言学习工具</span></span>
-          <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
-        </a>
-      </div>
-    </section>
-      <div class="footer-bar">
-        <a class="brand" href="zh-hans.html"><img src="icon-256.png?v=6290c214" width="24" height="24" alt="" loading="lazy"><span>Renamery</span></a>
-        <nav class="footer-links" aria-label="页脚">
-          <a href="support.html#zh-hans">支持</a>
-          <a href="privacy.html#zh-hans" aria-current="page">隐私政策</a>
-          <a href="mailto:support@xinjing.app">support@xinjing.app</a>
-          <a href="../zh-hans.html">所有 App</a>
-        </nav>
-        <p class="copyright">© 2026 xinjing</p>
-      </div>
-    </div>
-
-    <div class="footer-inner localized" lang="zh-Hant">
-    <section class="other-apps" aria-labelledby="other-apps-zh-hant">
-      <h2 id="other-apps-zh-hant">來自 xinjing 的其他 App</h2>
-      <div class="other-app-cards">
-        <a class="other-app" href="../snipmark/zh-hant.html">
-          <img src="../snipmark/icon-256.png?v=f84606c9" width="64" height="64" alt="" loading="lazy">
-          <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">在選單列截圖、標註、釘選</span></span>
-          <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
-        </a>
-        <a class="other-app" href="../lingogather/zh-hant.html">
-          <img src="../assets/apps/lingogather.png?v=483abfa9" width="64" height="64" alt="" loading="lazy">
-          <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">適用於 Mac、iPhone 和 iPad 的語言學習工具</span></span>
-          <span class="other-app-more">了解更多<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
-        </a>
-      </div>
-    </section>
-      <div class="footer-bar">
-        <a class="brand" href="zh-hant.html"><img src="icon-256.png?v=6290c214" width="24" height="24" alt="" loading="lazy"><span>Renamery</span></a>
-        <nav class="footer-links" aria-label="頁尾">
-          <a href="support.html#zh-hant">支援</a>
-          <a href="privacy.html#zh-hant" aria-current="page">隱私權政策</a>
-          <a href="mailto:support@xinjing.app">support@xinjing.app</a>
-          <a href="../zh-hant.html">所有 App</a>
-        </nav>
-        <p class="copyright">© 2026 xinjing</p>
-      </div>
-    </div>
-
-    <div class="footer-inner localized" lang="es">
-    <section class="other-apps" aria-labelledby="other-apps-es">
-      <h2 id="other-apps-es">Otras apps de xinjing</h2>
-      <div class="other-app-cards">
-        <a class="other-app" href="../snipmark/#en">
-          <img src="../snipmark/icon-256.png?v=f84606c9" width="64" height="64" alt="" loading="lazy">
-          <span class="other-app-text"><span class="other-app-name">SnipMark</span><span class="other-app-tagline">Captura, anota y fija imágenes desde la barra de menús</span></span>
-          <span class="other-app-more">Más información<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
-        </a>
-        <a class="other-app" href="../lingogather/#en">
-          <img src="../assets/apps/lingogather.png?v=483abfa9" width="64" height="64" alt="" loading="lazy">
-          <span class="other-app-text"><span class="other-app-name">LingoGather</span><span class="other-app-tagline">Aprendizaje de idiomas para Mac, iPhone y iPad</span></span>
-          <span class="other-app-more">Más información<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></span>
-        </a>
-      </div>
-    </section>
-      <div class="footer-bar">
-        <a class="brand" href="es.html"><img src="icon-256.png?v=6290c214" width="24" height="24" alt="" loading="lazy"><span>Renamery</span></a>
-        <nav class="footer-links" aria-label="Pie de página">
-          <a href="support.html#es">Soporte</a>
-          <a href="privacy.html#es" aria-current="page">Política de privacidad</a>
-          <a href="mailto:support@xinjing.app">support@xinjing.app</a>
-          <a href="../#en">Todas las apps</a>
         </nav>
         <p class="copyright">© 2026 xinjing</p>
       </div>

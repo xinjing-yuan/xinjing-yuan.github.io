@@ -42,12 +42,9 @@
 }
 .feature-head.centered { justify-items: center; margin-inline: auto; text-align: center; }
 
-:lang(zh-Hant) .feature-head h2,
-:lang(zh-Hans) .feature-head h2,
-:lang(zh-Hant) .hero h1,
-:lang(zh-Hans) .hero h1,
-:lang(zh-Hant) .closing h2,
-:lang(zh-Hans) .closing h2 {
+:lang(zh) .feature-head h2,
+:lang(zh) .hero h1,
+:lang(zh) .closing h2 {
   letter-spacing: 0.005em;
   line-height: 1.22;
   /* Break only between phrases: build.py's heading filter marks where. */
@@ -207,7 +204,7 @@
 .jobs-toggle:hover,
 .jobs-arrow:hover { border-color: var(--line-strong); color: var(--text); }
 /* Beside the tabs, without moving them when it appears. */
-.jobs-toggle { width: 34px; height: 34px; margin-right: -40px; }
+.jobs-toggle { width: 34px; height: 34px; margin-inline-end: -40px; }
 .jobs-toggle .icon { width: 15px; height: 15px; }
 .jobs:not(.is-paused) .jobs-toggle .icon:last-child,
 .jobs.is-paused .jobs-toggle .icon:first-child { display: none; }
@@ -492,3 +489,10 @@
 /* A line for each half of the headline, rather than a break inside "archivos en lote". */
 :lang(es) .hero h1 .accent { display: block; width: fit-content; margin-inline: auto; }
 :lang(es) .hero h1 { max-width: 16em; }
+
+/* Arabic. The pictures move by scrollLeft (carousel.js), so their track stays left to right, with the words
+   in it right to left. Names in examples keep their own direction, and the arrow points the reading way. */
+[dir="rtl"] .jobs-track { direction: ltr; }
+[dir="rtl"] .job-text { direction: rtl; }
+[dir="rtl"] :is(.example-old, .example-new > span, .example-line) { unicode-bidi: plaintext; text-align: right; }
+[dir="rtl"] .example-new::before { content: "←"; }
